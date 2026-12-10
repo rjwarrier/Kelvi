@@ -50,9 +50,6 @@ import voice.features.settings.views.IslandSwitchRow
 import voice.features.settings.views.SettingsIcon
 import voice.features.settings.views.TimePickerDialog
 
-/**
- * Turning it on turns the island into a night sky with twinkling stars, whatever the app's theme.
- */
 @Composable
 internal fun AutoSleepTimerSection(
   viewState: SettingsViewState.AutoSleepTimerViewState,
@@ -160,6 +157,12 @@ private fun TimeTile(
       size = 40.dp,
     )
     Spacer(Modifier.height(12.dp))
+    Text(
+      text = label,
+      style = MaterialTheme.typography.labelMedium,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(Modifier.height(4.dp))
     val style = MaterialTheme.typography.headlineMediumEmphasized
     Text(
       text = timeFormatter.format(time),

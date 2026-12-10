@@ -35,6 +35,7 @@ internal enum class SettingsPage(
   @param:StringRes val title: Int,
   @param:DrawableRes val icon: Int,
   val keywords: List<Int>,
+  val searchTerms: List<Int> = emptyList(),
 ) {
   Library(
     StringsR.string.settings_library_title,
@@ -42,6 +43,12 @@ internal enum class SettingsPage(
     listOf(
       StringsR.string.settings_library_folders_summary,
       StringsR.string.settings_library_audiobookshelf_summary,
+    ),
+    listOf(
+      StringsR.string.library_folders_title,
+      StringsR.string.audiobookshelf_title,
+      StringsR.string.settings_library_layout_list,
+      StringsR.string.settings_library_layout_grid,
     ),
   ),
   Appearance(
@@ -52,6 +59,22 @@ internal enum class SettingsPage(
       StringsR.string.settings_appearance_color_scheme_title,
       StringsR.string.settings_appearance_cover_colors_title,
     ),
+    listOf(
+      StringsR.string.settings_appearance_theme_follow_system,
+      StringsR.string.settings_appearance_theme_light,
+      StringsR.string.settings_appearance_theme_dark,
+      StringsR.string.settings_appearance_pure_black_title,
+      StringsR.string.settings_appearance_pure_black_summary,
+      StringsR.string.settings_appearance_color_scheme_voice_blue,
+      StringsR.string.settings_appearance_color_scheme_dynamic,
+      StringsR.string.settings_appearance_color_scheme_dynamic_summary,
+      StringsR.string.settings_appearance_color_scheme_lagoon,
+      StringsR.string.settings_appearance_color_scheme_forest,
+      StringsR.string.settings_appearance_color_scheme_sunset,
+      StringsR.string.settings_appearance_color_scheme_berry,
+      StringsR.string.settings_appearance_color_scheme_lavender,
+      StringsR.string.settings_appearance_cover_colors_summary,
+    ),
   ),
   Listening(
     StringsR.string.settings_listening_title,
@@ -60,6 +83,11 @@ internal enum class SettingsPage(
       StringsR.string.settings_playback_seek_time_title,
       StringsR.string.settings_playback_auto_rewind_title,
       StringsR.string.settings_playback_lock_screen_slider_title,
+    ),
+    listOf(
+      StringsR.string.settings_playback_seek_time_summary,
+      StringsR.string.settings_playback_auto_rewind_summary,
+      StringsR.string.settings_playback_lock_screen_slider_summary,
     ),
   ),
   SleepTimer(
@@ -70,6 +98,7 @@ internal enum class SettingsPage(
       StringsR.string.settings_auto_sleep_timer_start_label,
       StringsR.string.settings_auto_sleep_timer_end_label,
     ),
+    listOf(StringsR.string.sleep_timer_dialog_shake_hint),
   ),
   Help(
     StringsR.string.settings_support_title,
@@ -79,6 +108,11 @@ internal enum class SettingsPage(
       StringsR.string.settings_support_report_issue_title,
       StringsR.string.settings_support_suggest_idea_title,
     ),
+    listOf(
+      StringsR.string.settings_support_get_support_title,
+      StringsR.string.settings_analytics_consent_title,
+      StringsR.string.settings_analytics_consent_description,
+    ),
   ),
   About(
     StringsR.string.settings_about_title,
@@ -87,6 +121,14 @@ internal enum class SettingsPage(
       StringsR.string.settings_about_kelvi_name,
       StringsR.string.settings_about_kelvi_original,
       StringsR.string.settings_about_kelvi_license,
+    ),
+    listOf(
+      StringsR.string.settings_about_app_version_title,
+      StringsR.string.settings_about_kelvi_source,
+      StringsR.string.settings_about_kelvi_releases,
+      StringsR.string.settings_about_kelvi_maker,
+      StringsR.string.settings_about_kelvi_made_in,
+      StringsR.string.settings_about_kelvi_original_source,
     ),
   ),
 }
@@ -111,15 +153,23 @@ internal fun SettingsHome(
     SettingsPage.entries.associateWith { page ->
       page.keywords.joinToString(" · ") { resources.getString(it) }
     }
+  val searchable =
+    SettingsPage.entries.associateWith { page ->
+      (listOf(page.title) + page.keywords + page.searchTerms).joinToString(" ") {
+        resources.getString(it)
+      }
+    }
   val visibleGroups =
     groups
       .map { group ->
         group.filter { page ->
           query.isBlank() ||
-            (labels.getValue(page) + " " + summaries.getValue(page)).contains(
-              query.trim(),
-              ignoreCase = true,
-            )
+            searchable
+              .getValue(page)
+              .contains(
+                query.trim(),
+                ignoreCase = true,
+              )
         }
       }
       .filter { it.isNotEmpty() }

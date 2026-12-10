@@ -280,7 +280,7 @@ private fun SettingsTopBar(
       IconButton(onClick = onClose) {
         Icon(
           painter = painterResource(UiR.drawable.ic_arrow_back),
-          contentDescription = stringResource(StringsR.string.common_action_close),
+          contentDescription = stringResource(StringsR.string.common_action_back),
         )
       }
     },

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
@@ -72,7 +73,7 @@ internal fun LibrarySection(
     )
     Spacer(Modifier.height(12.dp))
     FlowRow(
-      modifier = Modifier.padding(horizontal = IslandContentPadding),
+      modifier = Modifier.padding(horizontal = IslandContentPadding).selectableGroup(),
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
       SettingsChoiceChip(

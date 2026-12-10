@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
@@ -49,7 +50,8 @@ internal fun AppearanceSection(
   ) {
     IslandLabel(stringResource(StringsR.string.settings_appearance_theme_title))
     FlowRow(
-      modifier = Modifier.padding(horizontal = IslandContentPadding, vertical = 8.dp),
+      modifier =
+        Modifier.padding(horizontal = IslandContentPadding, vertical = 8.dp).selectableGroup(),
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
       ThemeMode.entries.forEach { mode ->
@@ -72,7 +74,8 @@ internal fun AppearanceSection(
     Spacer(Modifier.height(16.dp))
     IslandLabel(stringResource(StringsR.string.settings_appearance_color_scheme_title))
     FlowRow(
-      modifier = Modifier.padding(horizontal = IslandContentPadding, vertical = 8.dp),
+      modifier =
+        Modifier.padding(horizontal = IslandContentPadding, vertical = 8.dp).selectableGroup(),
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
       ThemeColorScheme.entries
