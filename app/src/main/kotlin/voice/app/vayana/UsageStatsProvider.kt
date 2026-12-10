@@ -15,6 +15,8 @@ import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.OutputStreamWriter
 import java.security.MessageDigest
+import java.time.Instant
+import java.time.ZoneOffset
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -73,7 +75,7 @@ class UsageStatsProvider : ContentProvider() {
             cover?.takeIf { it.isFile }?.inputStream()?.use { it.copyTo(stream) }
           } else {
             JsonWriter(OutputStreamWriter(stream, Charsets.UTF_8)).use { writer ->
-              runBlocking { writeSnapshot(writer) }
+              runBlocking { writeSnapshot(writer, exportSince(uri.getQueryParameter("since"))) }
             }
           }
         }
@@ -85,7 +87,7 @@ class UsageStatsProvider : ContentProvider() {
     }
   }
 
-  private suspend fun writeSnapshot(writer: JsonWriter) {
+  private suspend fun writeSnapshot(writer: JsonWriter, since: Long?) {
     val graph = rootGraphAs<UsageStatsGraph>()
     val descriptions = graph.usageDescriptions.data.first()
     val preferences = requireNotNull(context).getSharedPreferences("vayana_usage", 0)
@@ -100,6 +102,7 @@ class UsageStatsProvider : ContentProvider() {
     writer.name("schemaVersion").value(1)
     writer.name("sourceId").value(source)
     writer.name("exportedAt").value(System.currentTimeMillis())
+    writer.name("since").value(since)
     writer.name("books").beginArray()
     for (content in graph.usageContents.all()) {
       val book = graph.usageBooks.get(content.id) ?: continue
@@ -128,20 +131,24 @@ class UsageStatsProvider : ContentProvider() {
     }
     writer.endArray()
     val database = graph.usageDatabase
+    val from = since ?: 0L
     writer.rows(
       database,
       "sessions",
-      "SELECT id, bookId, startedAtMillis, endedAtMillis, listenedMillis, audioMillis, utcOffsetSeconds, reachedEnd FROM listening_session ORDER BY id",
+      "SELECT id, bookId, startedAtMillis, endedAtMillis, listenedMillis, audioMillis, utcOffsetSeconds, reachedEnd FROM listening_session WHERE endedAtMillis >= ? ORDER BY id",
+      from,
     )
     writer.rows(
       database,
       "events",
-      "SELECT id, bookId, type, source, atMillis, chapterId, time, toChapterId, toTime FROM listening_event ORDER BY id",
+      "SELECT id, bookId, type, source, atMillis, chapterId, time, toChapterId, toTime FROM listening_event WHERE atMillis >= ? ORDER BY id",
+      from,
     )
     writer.rows(
       database,
       "tallies",
-      "SELECT day, bookId, name, number FROM listening_tally ORDER BY day, bookId, name",
+      "SELECT day, bookId, name, number FROM listening_tally WHERE day >= ? ORDER BY day, bookId, name",
+      sinceDay(from),
     )
     writer.endObject()
   }
@@ -168,9 +175,9 @@ class UsageStatsProvider : ContentProvider() {
     throw UnsupportedOperationException("Read only")
 }
 
-private fun JsonWriter.rows(database: AppDb, name: String, sql: String) {
+private fun JsonWriter.rows(database: AppDb, name: String, sql: String, from: Any) {
   name(name).beginArray()
-  database.openHelper.readableDatabase.query(sql).use { cursor ->
+  database.openHelper.readableDatabase.query(sql, arrayOf(from)).use { cursor ->
     while (cursor.moveToNext()) {
       beginObject()
       cursor.columnNames.forEachIndexed { index, column ->
@@ -188,6 +195,12 @@ private fun JsonWriter.rows(database: AppDb, name: String, sql: String) {
   }
   endArray()
 }
+
+internal fun exportSince(value: String?): Long? = value?.toLongOrNull()?.takeIf { it > 0 }
+
+// Counters have a local date and no time, so one day earlier covers every time zone.
+internal fun sinceDay(since: Long): String =
+  Instant.ofEpochMilli(since).atOffset(ZoneOffset.UTC).toLocalDate().minusDays(1).toString()
 
 internal fun usageId(value: String): String =
   MessageDigest.getInstance("SHA-256").digest(value.toByteArray(Charsets.UTF_8)).joinToString("") {

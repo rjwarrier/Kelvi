@@ -6,6 +6,11 @@ No account or network connection is needed for the transfer.
 The endpoint is `content://com.mj.kelvi.usage/snapshot`.
 It returns a JSON stream with schema version 1.
 Only `com.vayana.app` can open it.
+
+Add `?since=<epoch millis>` to get only the sessions and events that end at or after that time.
+Counters then start one day earlier, because they store a local date only.
+Books are always complete.
+The `since` field in the result is null for a full snapshot.
 The `com.mj.kelvi.permission.READ_USAGE_STATS` permission also requires the same signing key.
 
 ## Shared data
@@ -28,6 +33,8 @@ Vayana also retains each source's full snapshot under its private `files/kelvi-u
 Detailed counters and history are retained there; they have no dedicated Vayana charts yet.
 
 Vayana checks at launch, on foreground entry, and after Kelvi signals database changes.
+Kelvi sends that signal 30 seconds after the last change, so playback does not cause a sync each time it saves.
+Vayana reads a full snapshot once a day and incremental snapshots at other times.
 A background job checks every 15 minutes, subject to Android scheduling.
 An app that was force-stopped must be opened before Android runs its jobs again.
 
