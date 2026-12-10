@@ -522,6 +522,13 @@
     <string name="series.start_book">Почни со книга %s</string>
     <string name="series.up_next">Следно</string>
     <string name="settings.about.app_version.title">Верзија на апликацијата</string>
+    <string name="settings.about.kelvi.tagline">Ваш придружник за аудио книги</string>
+    <string name="settings.about.kelvi.summary">Аудио книги, обележувачи, тајмер за спиење и статистика за слушањето со Vayana.</string>
+    <string name="settings.about.kelvi.source">Изворен код</string>
+    <string name="settings.about.kelvi.releases">Изданија</string>
+    <string name="settings.about.kelvi.original">Се заснова на Voice од Paul Woitaschek и соработниците.</string>
+    <string name="settings.about.kelvi.original_source">Оригиналниот проект Voice</string>
+    <string name="settings.about.kelvi.made_in">Создадено во 🇮🇳</string>
     <string name="settings.action.open">Поставки</string>
     <string name="settings.analytics_consent.description">Дозволете анонимно собирање податоци за користење за да се подобри апликацијата</string>
     <string name="settings.analytics_consent.title">Аналитика</string>

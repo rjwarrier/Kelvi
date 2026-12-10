@@ -594,6 +594,13 @@
     <string name="series.start_book">Zacznij książkę %s</string>
     <string name="series.up_next">Następna</string>
     <string name="settings.about.app_version.title">Wersja aplikacji</string>
+    <string name="settings.about.kelvi.tagline">Twój towarzysz audiobooków</string>
+    <string name="settings.about.kelvi.summary">Audiobooki, zakładki, wyłącznik czasowy i statystyki słuchania z aplikacją Vayana.</string>
+    <string name="settings.about.kelvi.source">Kod źródłowy</string>
+    <string name="settings.about.kelvi.releases">Wydania</string>
+    <string name="settings.about.kelvi.original">Na podstawie Voice. Autorzy: Paul Woitaschek i współtwórcy.</string>
+    <string name="settings.about.kelvi.original_source">Oryginalny projekt Voice</string>
+    <string name="settings.about.kelvi.made_in">Stworzono w 🇮🇳</string>
     <string name="settings.action.open">Ustawienia</string>
     <string name="settings.analytics_consent.description">Zezwól na gromadzenie anonimowych danych dotyczących użytkowania, aby pomóc ulepszyć aplikację</string>
     <string name="settings.analytics_consent.title">Analityka</string>

@@ -594,6 +594,13 @@
     <string name="series.start_book">Začať knihu %s</string>
     <string name="series.up_next">Nasleduje</string>
     <string name="settings.about.app_version.title">Verzia aplikácie</string>
+    <string name="settings.about.kelvi.tagline">Váš spoločník pri audioknihách</string>
+    <string name="settings.about.kelvi.summary">Audioknihy, záložky, časovač spánku a prehľady počúvania s aplikáciou Vayana.</string>
+    <string name="settings.about.kelvi.source">Zdrojový kód</string>
+    <string name="settings.about.kelvi.releases">Vydania</string>
+    <string name="settings.about.kelvi.original">Vychádza z aplikácie Voice, ktorú vytvorili Paul Woitaschek a ďalší prispievatelia.</string>
+    <string name="settings.about.kelvi.original_source">Pôvodný projekt Voice</string>
+    <string name="settings.about.kelvi.made_in">Vytvorené v 🇮🇳</string>
     <string name="settings.action.open">Nastavenia</string>
     <string name="settings.analytics_consent.description">Povoliť zber anonymných údajov o používaní s cieľom ďalej vylepšovať aplikáciu</string>
     <string name="settings.analytics_consent.title">Analytické údaje</string>

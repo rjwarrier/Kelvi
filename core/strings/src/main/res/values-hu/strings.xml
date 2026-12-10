@@ -522,6 +522,13 @@
     <string name="series.start_book">%s. könyv elkezdése</string>
     <string name="series.up_next">Következő</string>
     <string name="settings.about.app_version.title">Alkalmazásverzió</string>
+    <string name="settings.about.kelvi.tagline">Az Ön hangoskönyves társa</string>
+    <string name="settings.about.kelvi.summary">Hangoskönyvek, könyvjelzők, alvásidőzítő és hallgatási statisztikák a Vayana segítségével.</string>
+    <string name="settings.about.kelvi.source">Forráskód</string>
+    <string name="settings.about.kelvi.releases">Kiadások</string>
+    <string name="settings.about.kelvi.original">Paul Woitaschek és a közreműködők Voice alkalmazásán alapul.</string>
+    <string name="settings.about.kelvi.original_source">Eredeti Voice projekt</string>
+    <string name="settings.about.kelvi.made_in">Készült: 🇮🇳</string>
     <string name="settings.action.open">Beállítások</string>
     <string name="settings.analytics_consent.description">Névtelen használati adatok gyűjtésének engedélyezése az alkalmazás fejlesztéséhez</string>
     <string name="settings.analytics_consent.title">Analitika</string>

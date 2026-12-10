@@ -558,6 +558,13 @@
     <string name="series.start_book">Începe cartea %s</string>
     <string name="series.up_next">Urmează</string>
     <string name="settings.about.app_version.title">Versiune aplicație</string>
+    <string name="settings.about.kelvi.tagline">Compania ta pentru cărți audio</string>
+    <string name="settings.about.kelvi.summary">Cărți audio, semne de carte, oprire temporizată și statistici de ascultare cu Vayana.</string>
+    <string name="settings.about.kelvi.source">Cod sursă</string>
+    <string name="settings.about.kelvi.releases">Versiuni</string>
+    <string name="settings.about.kelvi.original">Bazat pe Voice, creat de Paul Woitaschek și colaboratori.</string>
+    <string name="settings.about.kelvi.original_source">Proiectul Voice original</string>
+    <string name="settings.about.kelvi.made_in">Creat în 🇮🇳</string>
     <string name="settings.action.open">Setări</string>
     <string name="settings.analytics_consent.description">Permite colectarea de date anonime de utilizare pentru a îmbunătăți aplicația</string>
     <string name="settings.analytics_consent.title">Statistici de utilizare</string>

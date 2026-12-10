@@ -11,9 +11,9 @@ trail:
     recording:
       android:
         - android_forceStop:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
         - openApp:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
         - tapOnElementBySelector:
             nodeSelector:
               containsChild:
@@ -61,7 +61,7 @@ trail:
     recording:
       android:
         - openApp:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
         - assertVisibleBySelector:
             nodeSelector:
               androidAccessibility:

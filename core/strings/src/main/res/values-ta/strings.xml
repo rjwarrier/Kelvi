@@ -522,6 +522,13 @@
     <string name="series.start_book">புத்தகம் %s-ஐத் தொடங்கு</string>
     <string name="series.up_next">அடுத்தது</string>
     <string name="settings.about.app_version.title">பயன்பாட்டு பதிப்பு</string>
+    <string name="settings.about.kelvi.tagline">உங்கள் ஒலிநூல் துணை</string>
+    <string name="settings.about.kelvi.summary">ஒலிநூல்கள், புத்தகக்குறிகள், உறக்க நேரக்கருவி மற்றும் Vayana உடன் கேட்கும் புள்ளிவிவரங்கள்.</string>
+    <string name="settings.about.kelvi.source">மூலக் குறியீடு</string>
+    <string name="settings.about.kelvi.releases">வெளியீடுகள்</string>
+    <string name="settings.about.kelvi.made_in">🇮🇳 இல் உருவாக்கப்பட்டது</string>
+    <string name="settings.about.kelvi.original">Paul Woitaschek மற்றும் பங்களிப்பாளர்களின் Voice செயலியை அடிப்படையாகக் கொண்டது.</string>
+    <string name="settings.about.kelvi.original_source">அசல் Voice திட்டம்</string>
     <string name="settings.action.open">அமைப்புகள்</string>
     <string name="settings.analytics_consent.description">பயன்பாட்டை மேம்படுத்த உதவ அநாமதேய பயன்பாட்டுத் தரவு சேகரிப்பை அனுமதி</string>
     <string name="settings.analytics_consent.title">பகுப்பாய்வு</string>

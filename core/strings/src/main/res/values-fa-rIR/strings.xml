@@ -522,6 +522,13 @@
     <string name="series.start_book">شروع کتاب %s</string>
     <string name="series.up_next">بعدی</string>
     <string name="settings.about.app_version.title">ورژن اپلیکیشن</string>
+    <string name="settings.about.kelvi.tagline">همراه کتاب‌های صوتی شما</string>
+    <string name="settings.about.kelvi.summary">کتاب‌های صوتی، نشانک‌ها، زمان‌سنج خواب و آمار شنیدن با Vayana.</string>
+    <string name="settings.about.kelvi.source">کد منبع</string>
+    <string name="settings.about.kelvi.releases">نسخه‌ها</string>
+    <string name="settings.about.kelvi.made_in">ساخت 🇮🇳</string>
+    <string name="settings.about.kelvi.original">بر پایهٔ Voice، ساختهٔ Paul Woitaschek و مشارکت‌کنندگان.</string>
+    <string name="settings.about.kelvi.original_source">پروژهٔ اصلی Voice</string>
     <string name="settings.action.open">تنظیمات</string>
     <string name="settings.analytics_consent.description">اجازه بدهید برای بهبود دادن برنامه اطلاعات استفاده شما به شکل ناشناس گردآوری شود</string>
     <string name="settings.analytics_consent.title">تجزیه‌وتحلیل آماری</string>

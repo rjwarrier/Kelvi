@@ -13,9 +13,9 @@ trail:
         - android_adbShell:
             command: [settings, put, secure, accessibility_interactive_ui_timeout_ms, "600000"]
         - android_forceStop:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
         - openApp:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
 
   - step: "Open the book El Guitarrero, which has three chapters"
     recording:

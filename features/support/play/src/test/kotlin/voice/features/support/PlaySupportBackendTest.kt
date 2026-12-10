@@ -38,7 +38,7 @@ class PlaySupportBackendTest {
   private val updates = MutableSharedFlow<PurchaseUpdate>()
   private val billing =
     mockk<Billing> {
-      every { packageName } returns "de.ph1b.audiobook"
+      every { packageName } returns "com.mj.kelvi"
       every { purchaseUpdates } returns updates
       coEvery { products() } returns
         SupportProducts.subscriptions.keys.map { BillingProduct(it, "€2") } +
@@ -273,7 +273,7 @@ class PlaySupportBackendTest {
     verify {
       navigator.goTo(
         Destination.Website(
-          "https://play.google.com/store/account/subscriptions?sku=supporter_tea_monthly&package=de.ph1b.audiobook",
+          "https://play.google.com/store/account/subscriptions?sku=supporter_tea_monthly&package=com.mj.kelvi",
         ),
       )
     }

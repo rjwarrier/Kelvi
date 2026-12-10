@@ -5,7 +5,7 @@
 .DS_Store
 .gradle/
 .transifexrc
-/.kotlin
+.kotlin/
 artifacts
 build
 captures

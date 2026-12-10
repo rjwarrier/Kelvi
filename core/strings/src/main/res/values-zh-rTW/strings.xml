@@ -486,6 +486,13 @@
     <string name="series.start_book">開始收聽第 %s 卷</string>
     <string name="series.up_next">接下來</string>
     <string name="settings.about.app_version.title">應用程式版本</string>
+    <string name="settings.about.kelvi.tagline">你的有聲書夥伴</string>
+    <string name="settings.about.kelvi.summary">有聲書、書籤、睡眠計時器，以及與 Vayana 整合的聆聽統計。</string>
+    <string name="settings.about.kelvi.source">原始碼</string>
+    <string name="settings.about.kelvi.releases">發布版本</string>
+    <string name="settings.about.kelvi.made_in">製作於 🇮🇳</string>
+    <string name="settings.about.kelvi.original">以 Paul Woitaschek 和貢獻者開發的 Voice 為基礎。</string>
+    <string name="settings.about.kelvi.original_source">原始 Voice 專案</string>
     <string name="settings.action.open">設定</string>
     <string name="settings.analytics_consent.description">允許收集匿名使用資料，幫忙改善應用程式</string>
     <string name="settings.analytics_consent.title">分析</string>

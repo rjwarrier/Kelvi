@@ -10,9 +10,9 @@ trail:
     recording:
       android:
         - android_forceStop:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
         - openApp:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
 
   - step: "Open the book Treeman"
     recording:

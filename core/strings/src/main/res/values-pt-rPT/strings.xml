@@ -558,6 +558,13 @@
     <string name="series.start_book">Começar o livro %s</string>
     <string name="series.up_next">A seguir</string>
     <string name="settings.about.app_version.title">Versão</string>
+    <string name="settings.about.kelvi.tagline">A sua companhia para os audiolivros</string>
+    <string name="settings.about.kelvi.summary">Audiolivros, marcadores, temporizador e estatísticas de escuta com Vayana.</string>
+    <string name="settings.about.kelvi.source">Código-fonte</string>
+    <string name="settings.about.kelvi.releases">Versões</string>
+    <string name="settings.about.kelvi.original">Baseado no Voice, de Paul Woitaschek e colaboradores.</string>
+    <string name="settings.about.kelvi.original_source">Projeto Voice original</string>
+    <string name="settings.about.kelvi.made_in">Feito na 🇮🇳</string>
     <string name="settings.action.open">Definições</string>
     <string name="settings.analytics_consent.description">Permitir a recolha de dados de utilização anónimos para ajudar a melhorar a aplicação</string>
     <string name="settings.analytics_consent.title">Análises</string>

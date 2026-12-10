@@ -666,6 +666,13 @@
     <string name="series.start_book">بدء الكتاب %s</string>
     <string name="series.up_next">التالي</string>
     <string name="settings.about.app_version.title">إصدارة التطبيق</string>
+    <string name="settings.about.kelvi.tagline">رفيقك للكتب الصوتية</string>
+    <string name="settings.about.kelvi.summary">كتب صوتية وعلامات مرجعية ومؤقت نوم وإحصاءات الاستماع مع Vayana.</string>
+    <string name="settings.about.kelvi.source">الشيفرة المصدرية</string>
+    <string name="settings.about.kelvi.releases">الإصدارات</string>
+    <string name="settings.about.kelvi.made_in">صُنع في 🇮🇳</string>
+    <string name="settings.about.kelvi.original">مبني على تطبيق Voice من Paul Woitaschek والمساهمين.</string>
+    <string name="settings.about.kelvi.original_source">مشروع Voice الأصلي</string>
     <string name="settings.action.open">الإعدادات</string>
     <string name="settings.analytics_consent.description">السماح بجمع بيانات استخدام مجهولة الهوية للمساعدة في تحسين التطبيق</string>
     <string name="settings.analytics_consent.title">التحليلات</string>

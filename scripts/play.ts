@@ -5,7 +5,7 @@ import { basename, extname, join } from "node:path";
 import { fail, main, repoRoot } from "./lib/cli.ts";
 import { call, inEdit, playApi } from "./lib/play.ts";
 
-const PACKAGE = "de.ph1b.audiobook";
+const PACKAGE = "com.mj.kelvi";
 const PRODUCTION_ROLLOUT = 0.001;
 const SERVICE_ACCOUNT = join(repoRoot(), "app", "play_service_account.json");
 const LISTING_FIELDS = { title: "title", short_description: "shortDescription", full_description: "fullDescription", video: "video" } as const;

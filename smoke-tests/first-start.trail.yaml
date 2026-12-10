@@ -10,12 +10,12 @@ trail:
     recording:
       android:
         - mobile_clearAppData:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
         # The picker opens in the folder it showed last.
         - mobile_clearAppData:
             appId: com.google.android.documentsui
         - openApp:
-            appId: de.ph1b.audiobook
+            appId: com.mj.kelvi
 
   - step: "Start the onboarding"
     recording:

@@ -522,6 +522,13 @@
     <string name="series.start_book">Έναρξη βιβλίου %s</string>
     <string name="series.up_next">Επόμενο</string>
     <string name="settings.about.app_version.title">Έκδοση εφαρμογής</string>
+    <string name="settings.about.kelvi.tagline">Η παρέα σας στα ηχητικά βιβλία</string>
+    <string name="settings.about.kelvi.summary">Ηχητικά βιβλία, σελιδοδείκτες, χρονοδιακόπτης ύπνου και στατιστικά ακρόασης με το Vayana.</string>
+    <string name="settings.about.kelvi.source">Πηγαίος κώδικας</string>
+    <string name="settings.about.kelvi.releases">Εκδόσεις</string>
+    <string name="settings.about.kelvi.original">Βασίζεται στο Voice του Paul Woitaschek και όσων συνεισφέρουν στο έργο.</string>
+    <string name="settings.about.kelvi.original_source">Αρχικό έργο Voice</string>
+    <string name="settings.about.kelvi.made_in">Δημιουργήθηκε στην 🇮🇳</string>
     <string name="settings.action.open">Ρυθμίσεις</string>
     <string name="settings.analytics_consent.description">Επιτρέψτε τη συλλογή ανώνυμων δεδομένων χρήσης για τη βελτίωση της εφαρμογής</string>
     <string name="settings.analytics_consent.title">Στατιστικά χρήσης</string>

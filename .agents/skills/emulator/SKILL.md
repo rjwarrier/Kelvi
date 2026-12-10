@@ -159,7 +159,7 @@ agent-device settings appearance dark                                 # light fo
 agent-device settings animations off                                  # on turns them on
 agent-device orientation landscape-left                               # portrait for portrait
 adb shell settings put system font_scale 1.5                          # also 2.0, 1.0 resets
-adb shell cmd locale set-app-locales de.ph1b.audiobook --locales iw   # RTL with real translations
+adb shell cmd locale set-app-locales com.mj.kelvi --locales iw   # RTL with real translations
 ```
 
 Reopen the screen with `emulator.ts open` after a locale change. Palettes, Dynamic color, and the theme are in the
@@ -167,8 +167,8 @@ app's settings.
 
 ## Logs and data
 
-- Crashes: `adb logcat -b crash -d`. The app's log: `adb logcat -d --pid=$(adb shell pidof de.ph1b.audiobook)`.
-- The app's files: `adb shell run-as de.ph1b.audiobook ls files databases`.
+- Crashes: `adb logcat -b crash -d`. The app's log: `adb logcat -d --pid=$(adb shell pidof com.mj.kelvi)`.
+- The app's files: `adb shell run-as com.mj.kelvi ls files databases`.
 - Playback state: `adb shell dumpsys media_session`.
 - `/sdcard/testfiles` also has `Authors` and `SingleAudiobook`, the same books laid out for the other folder types.
 

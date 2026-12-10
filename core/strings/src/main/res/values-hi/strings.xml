@@ -522,6 +522,13 @@
     <string name="series.start_book">पुस्तक %s शुरू करें</string>
     <string name="series.up_next">अगली पुस्तक</string>
     <string name="settings.about.app_version.title">ऐप संस्करण</string>
+    <string name="settings.about.kelvi.tagline">ऑडियोबुक के लिए आपका साथी</string>
+    <string name="settings.about.kelvi.summary">Vayana के साथ ऑडियोबुक, बुकमार्क, स्लीप टाइमर और सुनने के आँकड़े।</string>
+    <string name="settings.about.kelvi.source">स्रोत कोड</string>
+    <string name="settings.about.kelvi.releases">रिलीज़</string>
+    <string name="settings.about.kelvi.made_in">🇮🇳 में निर्मित</string>
+    <string name="settings.about.kelvi.original">Paul Woitaschek और योगदानकर्ताओं के Voice पर आधारित।</string>
+    <string name="settings.about.kelvi.original_source">मूल Voice प्रोजेक्ट</string>
     <string name="settings.action.open">सेटिंग्स</string>
     <string name="settings.analytics_consent.description">ऐप को बेहतर बनाने के लिए इस्तेमाल से जुड़ा गुमनाम डेटा इकट्ठा करने दें</string>
     <string name="settings.analytics_consent.title">एनालिटिक्स</string>

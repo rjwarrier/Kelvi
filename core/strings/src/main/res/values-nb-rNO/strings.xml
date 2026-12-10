@@ -522,6 +522,13 @@
     <string name="series.start_book">Begynn på bok %s</string>
     <string name="series.up_next">Neste</string>
     <string name="settings.about.app_version.title">Programversjon</string>
+    <string name="settings.about.kelvi.tagline">Din lydbokvenn</string>
+    <string name="settings.about.kelvi.summary">Lydbøker, bokmerker, innsovningstidsur og innsikt i lyttingen med Vayana.</string>
+    <string name="settings.about.kelvi.source">Kildekode</string>
+    <string name="settings.about.kelvi.releases">Utgivelser</string>
+    <string name="settings.about.kelvi.original">Basert på Voice av Paul Woitaschek og bidragsytere.</string>
+    <string name="settings.about.kelvi.original_source">Det opprinnelige Voice-prosjektet</string>
+    <string name="settings.about.kelvi.made_in">Laget i 🇮🇳</string>
     <string name="settings.action.open">Innstillinger</string>
     <string name="settings.analytics_consent.description">Tillat anonym innsamling av bruksdata for å bidra til å forbedre appen</string>
     <string name="settings.analytics_consent.title">Analyse</string>

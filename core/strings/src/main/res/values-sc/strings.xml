@@ -522,6 +522,13 @@
     <string name="series.start_book">Incumintza su libru %s</string>
     <string name="series.up_next">A pustis</string>
     <string name="settings.about.app_version.title">Versione de s\'aplicatzione</string>
+    <string name="settings.about.kelvi.tagline">Su cumpàngiu tuo pro sos audiolibros</string>
+    <string name="settings.about.kelvi.summary">Audiolibros, sinnalibros, temporizadore de suspensione e istatìsticas de ascurtu cun Vayana.</string>
+    <string name="settings.about.kelvi.source">Còdighe</string>
+    <string name="settings.about.kelvi.releases">Versiones</string>
+    <string name="settings.about.kelvi.original">Basadu in Voice, de Paul Woitaschek e de chie b\'at collaboradu.</string>
+    <string name="settings.about.kelvi.original_source">Progetu originale Voice</string>
+    <string name="settings.about.kelvi.made_in">Fatu in 🇮🇳</string>
     <string name="settings.action.open">Impostatziones</string>
     <string name="settings.analytics_consent.description">Permite sa regorta de datos anònimos de impreu pro agiudare a megiorare s\'aplicatzione</string>
     <string name="settings.analytics_consent.title">Analìtica</string>

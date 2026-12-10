@@ -558,6 +558,13 @@
     <string name="series.start_book">Comença el llibre %s</string>
     <string name="series.up_next">A continuació</string>
     <string name="settings.about.app_version.title">Versió de l\'aplicació</string>
+    <string name="settings.about.kelvi.tagline">La vostra companyia per als audiollibres</string>
+    <string name="settings.about.kelvi.summary">Audiollibres, punts de llibre, temporitzador de repòs i estadístiques d\'escolta amb Vayana.</string>
+    <string name="settings.about.kelvi.source">Codi font</string>
+    <string name="settings.about.kelvi.releases">Versions</string>
+    <string name="settings.about.kelvi.original">Basat en Voice de Paul Woitaschek i les persones que hi contribueixen.</string>
+    <string name="settings.about.kelvi.original_source">Projecte Voice original</string>
+    <string name="settings.about.kelvi.made_in">Fet a 🇮🇳</string>
     <string name="settings.action.open">Configuració</string>
     <string name="settings.analytics_consent.description">Permet recollir dades d\'ús anònimes per ajudar a millorar l\'aplicació</string>
     <string name="settings.analytics_consent.title">Estadístiques d\'ús</string>

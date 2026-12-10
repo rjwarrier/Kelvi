@@ -891,6 +891,23 @@
     <string name="series.up_next">Up next</string>
     <!-- Settings about row showing the app version. -->
     <string name="settings.about.app_version.title">App version</string>
+    <string name="settings.about.kelvi.name" translatable="false">Kelvi</string>
+    <!-- Short description below the Kelvi name in About. -->
+    <string name="settings.about.kelvi.tagline">Your audiobook companion</string>
+    <!-- Summary of Kelvi features. Vayana is the companion reading app. -->
+    <string name="settings.about.kelvi.summary">Audiobooks, bookmarks, sleep timer, and listening insights with Vayana.</string>
+    <!-- Opens the Kelvi GitHub repository. -->
+    <string name="settings.about.kelvi.source">Source code</string>
+    <!-- Opens the Kelvi GitHub releases page. -->
+    <string name="settings.about.kelvi.releases">Releases</string>
+    <string name="settings.about.kelvi.maker" translatable="false">From the Labs of RJ | Vibe Coded</string>
+    <!-- Country of origin, matching the Vayana About credit. -->
+    <string name="settings.about.kelvi.made_in">Made in 🇮🇳</string>
+    <!-- Credit for the original app on which Kelvi is based. Keep Voice and the author name unchanged. -->
+    <string name="settings.about.kelvi.original">Based on Voice by Paul Woitaschek and contributors.</string>
+    <!-- Opens the original Voice GitHub repository, separate from the Kelvi repository. -->
+    <string name="settings.about.kelvi.original_source">Original Voice project</string>
+    <string name="settings.about.kelvi.license" translatable="false">GNU GPLv3</string>
     <!-- Title and content description for opening settings. -->
     <string name="settings.action.open">Settings</string>
     <!-- Settings row description for analytics consent. -->

@@ -45,7 +45,7 @@ android {
   }
 
   defaultConfig {
-    applicationId = "de.ph1b.audiobook"
+    applicationId = "com.mj.kelvi"
     versionName = providers.gradleProperty("voice.versionName").orNull ?: "1.0.0"
     // F-Droid replaces the next line with sed, keep it on one line.
     versionCode =
@@ -87,6 +87,23 @@ android {
       null
     }
 
+  val vayanaSigningPath =
+    providers
+      .gradleProperty("kelvi.vayanaSigningProperties")
+      .orElse(providers.environmentVariable("VAYANA_KEYSTORE_PROPERTIES"))
+      .orNull
+  val vayanaSigningConfig = vayanaSigningPath?.let { path ->
+    val propertiesFile = rootProject.file(path)
+    val properties = Properties().apply { propertiesFile.inputStream().use(::load) }
+    signingConfigs.create("vayana") {
+      storeFile = propertiesFile.parentFile.resolve(properties.getProperty("storeFile"))
+      storePassword = properties.getProperty("storePassword")
+      keyAlias = properties.getProperty("keyAlias")
+      keyPassword = properties.getProperty("keyPassword")
+      storeType = properties.getProperty("storeType", "PKCS12")
+    }
+  }
+
   buildTypes {
     getByName("release") {
       isMinifyEnabled = true
@@ -96,8 +113,8 @@ android {
       isMinifyEnabled = false
     }
     all {
-      if (appSigningConfig != null) {
-        signingConfig = appSigningConfig
+      if (vayanaSigningConfig != null || appSigningConfig != null) {
+        signingConfig = vayanaSigningConfig ?: appSigningConfig
       }
       setProguardFiles(
         listOf(

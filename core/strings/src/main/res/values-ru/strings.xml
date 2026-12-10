@@ -594,6 +594,13 @@
     <string name="series.start_book">Начать книгу %s</string>
     <string name="series.up_next">Далее</string>
     <string name="settings.about.app_version.title">Версия приложения</string>
+    <string name="settings.about.kelvi.tagline">Ваш спутник в мире аудиокниг</string>
+    <string name="settings.about.kelvi.summary">Аудиокниги, закладки, таймер сна и статистика прослушивания с Vayana.</string>
+    <string name="settings.about.kelvi.source">Исходный код</string>
+    <string name="settings.about.kelvi.releases">Выпуски</string>
+    <string name="settings.about.kelvi.original">На основе Voice, созданного Paul Woitaschek и участниками проекта.</string>
+    <string name="settings.about.kelvi.original_source">Оригинальный проект Voice</string>
+    <string name="settings.about.kelvi.made_in">Создано в 🇮🇳</string>
     <string name="settings.action.open">Настройки</string>
     <string name="settings.analytics_consent.description">Разрешить анонимный сбор данных об использовании, чтобы улучшить приложение</string>
     <string name="settings.analytics_consent.title">Аналитика</string>

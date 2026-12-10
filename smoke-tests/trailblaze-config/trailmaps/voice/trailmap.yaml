@@ -6,4 +6,4 @@ target:
   platforms:
     android:
       app_ids:
-        - de.ph1b.audiobook
+        - com.mj.kelvi

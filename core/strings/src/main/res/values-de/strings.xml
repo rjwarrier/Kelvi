@@ -522,6 +522,13 @@
     <string name="series.start_book">Buch %s anhören</string>
     <string name="series.up_next">Als Nächstes</string>
     <string name="settings.about.app_version.title">App-Version</string>
+    <string name="settings.about.kelvi.tagline">Dein Begleiter für Hörbücher</string>
+    <string name="settings.about.kelvi.summary">Hörbücher, Lesezeichen, Einschlaf-Timer und Einblicke in Deine Hörzeit mit Vayana.</string>
+    <string name="settings.about.kelvi.source">Quellcode</string>
+    <string name="settings.about.kelvi.releases">Versionen</string>
+    <string name="settings.about.kelvi.original">Basiert auf Voice von Paul Woitaschek und Mitwirkenden.</string>
+    <string name="settings.about.kelvi.original_source">Ursprüngliches Voice-Projekt</string>
+    <string name="settings.about.kelvi.made_in">Entwickelt in 🇮🇳</string>
     <string name="settings.action.open">Einstellungen</string>
     <string name="settings.analytics_consent.description">Erlaube die Freigabe anonymer Nutzungsdaten zur Verbesserung der App</string>
     <string name="settings.analytics_consent.title">Nutzungsdaten</string>

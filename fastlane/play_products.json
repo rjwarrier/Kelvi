@@ -1,5 +1,5 @@
 {
-  "packageName": "de.ph1b.audiobook",
+  "packageName": "com.mj.kelvi",
   "subscriptions": [
     { "productId": "supporter_tea_monthly", "listing": "tea", "basePlanId": "monthly", "billingPeriod": "P1M", "price": "0.99" },
     { "productId": "supporter_tea_yearly", "listing": "tea", "basePlanId": "yearly", "billingPeriod": "P1Y", "price": "9.99" },

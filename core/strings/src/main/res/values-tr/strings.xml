@@ -522,6 +522,13 @@
     <string name="series.start_book">Kitap %s ile başla</string>
     <string name="series.up_next">Sıradaki</string>
     <string name="settings.about.app_version.title">Uygulama sürümü</string>
+    <string name="settings.about.kelvi.tagline">Sesli kitap arkadaşınız</string>
+    <string name="settings.about.kelvi.summary">Sesli kitaplar, yer imleri, uyku zamanlayıcısı ve Vayana ile dinleme istatistikleri.</string>
+    <string name="settings.about.kelvi.source">Kaynak kodu</string>
+    <string name="settings.about.kelvi.releases">Sürümler</string>
+    <string name="settings.about.kelvi.made_in">🇮🇳 yapımı</string>
+    <string name="settings.about.kelvi.original">Paul Woitaschek ve katkıda bulunanların geliştirdiği Voice temel alınmıştır.</string>
+    <string name="settings.about.kelvi.original_source">Özgün Voice projesi</string>
     <string name="settings.action.open">Ayarlar</string>
     <string name="settings.analytics_consent.description">Uygulamayı iyileştirmeye katkı sağlaması için anonim kullanım verileri toplanmasına izin ver</string>
     <string name="settings.analytics_consent.title">Analitik</string>
