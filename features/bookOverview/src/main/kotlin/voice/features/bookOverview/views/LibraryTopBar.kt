@@ -60,6 +60,7 @@ internal fun LibraryTopBar(
   onSearchClick: () -> Unit,
   onFilterClick: () -> Unit,
   onSettingsClick: () -> Unit,
+  onListeningClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   var showLoading by remember { mutableStateOf(false) }
@@ -82,6 +83,12 @@ internal fun LibraryTopBar(
         }
       },
       actions = {
+        IconButton(onClick = onListeningClick, modifier = Modifier.testTag("library_stats")) {
+          Icon(
+            painter = painterResource(UiR.drawable.ic_analytics),
+            contentDescription = stringResource(StringsR.string.listening_stats_title),
+          )
+        }
         if (showFilter) {
           IconButton(onClick = onFilterClick) {
             Icon(
@@ -170,6 +177,7 @@ private fun LibraryTopBarPreview() {
       onSearchClick = {},
       onFilterClick = {},
       onSettingsClick = {},
+      onListeningClick = {},
     )
   }
 }

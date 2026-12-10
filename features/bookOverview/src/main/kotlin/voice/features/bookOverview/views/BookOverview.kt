@@ -13,7 +13,9 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,13 +25,17 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.FloatingToolbarDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -45,6 +51,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -64,6 +72,7 @@ import voice.core.data.BookCategory
 import voice.core.data.BookId
 import voice.core.strings.R as StringsR
 import voice.core.ui.PlayButton
+import voice.core.ui.R as UiR
 import voice.core.ui.VoiceTheme
 import voice.features.bookOverview.di.BookOverviewGraph
 import voice.features.bookOverview.overview.AuthorEntryViewState
@@ -189,6 +198,7 @@ fun BookOverviewScreen(modifier: Modifier = Modifier) {
     onSupportCardClick = bookOverviewViewModel::onSupportCardClick,
     onSupportCardDismiss = bookOverviewViewModel::onSupportCardDismiss,
     onShowFoldersClick = bookOverviewViewModel::onShowFoldersClick,
+    onAddBookClick = bookOverviewViewModel::onAddBookClick,
     onShowHiddenBooksChange = bookOverviewViewModel::onShowHiddenBooksChange,
     onGroupingChange = bookOverviewViewModel::onGroupingChange,
     onShowNotDownloadedBooksChange = bookOverviewViewModel::onShowNotDownloadedBooksChange,
@@ -230,6 +240,7 @@ internal fun BookOverview(
   onSupportCardClick: () -> Unit,
   onSupportCardDismiss: () -> Unit,
   onShowFoldersClick: () -> Unit,
+  onAddBookClick: () -> Unit,
   onShowHiddenBooksChange: (Boolean) -> Unit,
   onGroupingChange: (LibraryGrouping) -> Unit,
   onShowNotDownloadedBooksChange: (Boolean) -> Unit,
@@ -274,6 +285,7 @@ internal fun BookOverview(
             onSearchClick = onSearchClick,
             onFilterClick = { showFilterSheet = true },
             onSettingsClick = onSettingsClick,
+            onListeningClick = onListeningClick,
           )
         } else {
           SelectionTopBar(
@@ -301,21 +313,32 @@ internal fun BookOverview(
       )
     },
     floatingActionButton = {
-      val playButtonState = viewState.playButtonState
-      AnimatedVisibility(
-        visible =
-          playButtonState != null &&
-            viewState.selection == null &&
-            !gridState.heroPlayButtonVisible(),
-        enter = scaleIn() + fadeIn(),
-        exit = scaleOut() + fadeOut(),
-      ) {
-        PlayButton(
-          playing = playButtonState == BookOverviewViewState.PlayButtonState.Playing,
-          onClick = { viewState.hero?.value?.id?.let(onPlayButtonClick) },
+      if (viewState.selection == null) {
+        Column(
           modifier = Modifier.navigationBarsPadding(),
-          size = 64.dp,
-        )
+          horizontalAlignment = Alignment.End,
+          verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          val playButtonState = viewState.playButtonState
+          AnimatedVisibility(
+            visible = playButtonState != null && !gridState.heroPlayButtonVisible(),
+            enter = scaleIn() + fadeIn(),
+            exit = scaleOut() + fadeOut(),
+          ) {
+            PlayButton(
+              playing = playButtonState == BookOverviewViewState.PlayButtonState.Playing,
+              onClick = { viewState.hero?.value?.id?.let(onPlayButtonClick) },
+              size = 64.dp,
+            )
+          }
+          ExtendedFloatingActionButton(
+            onClick = onAddBookClick,
+            icon = { Icon(painterResource(UiR.drawable.ic_add), contentDescription = null) },
+            text = { Text(stringResource(StringsR.string.library_add_book)) },
+            modifier = Modifier.testTag("library_add_book"),
+            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+          )
+        }
       }
     },
     contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -418,6 +441,7 @@ fun BookOverviewPreview(
       onSupportCardClick = {},
       onSupportCardDismiss = {},
       onShowFoldersClick = {},
+      onAddBookClick = {},
       onShowHiddenBooksChange = {},
       onGroupingChange = {},
       onShowNotDownloadedBooksChange = {},

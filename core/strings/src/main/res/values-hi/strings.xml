@@ -285,10 +285,6 @@
     <string name="library.folders.no_access">ऐक्सेस नहीं है</string>
     <string name="library.folders.no_access.action">अनुमति दें</string>
     <string name="library.folders.no_access.badge">अपने फ़ोल्डर का ऐक्सेस फिर से दें</string>
-    <string name="library.greeting.afternoon">शुभ दोपहर</string>
-    <string name="library.greeting.evening">शुभ संध्या</string>
-    <string name="library.greeting.morning">सुप्रभात</string>
-    <string name="library.greeting.night">देर रात की कहानी?</string>
     <plurals name="library.header.in_progress">
         <item quantity="one">%d पुस्तक जारी है</item>
         <item quantity="other">%d पुस्तकें जारी हैं</item>
@@ -657,4 +653,5 @@
     <string name="widget.shelf.play">%1$s चलाएँ</string>
     <string name="widget.shelf.title">सुनना जारी रखें</string>
     <string name="widget.sleep_timer.stops_at">%1$s बजे रुकेगा</string>
+    <string name="library.add_book">किताब जोड़ें</string>
 </resources>

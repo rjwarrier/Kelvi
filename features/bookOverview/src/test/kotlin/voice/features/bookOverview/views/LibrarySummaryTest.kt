@@ -19,14 +19,27 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import org.junit.Rule
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import voice.core.ui.VoiceTheme
 
 @RunWith(AndroidJUnit4::class)
-class LibraryGreetingTest {
+@Config(sdk = [28], qualifiers = "en-rUS-w400dp-h900dp")
+@GraphicsMode(GraphicsMode.Mode.LEGACY)
+class LibrarySummaryTest {
 
   @get:Rule val compose = createComposeRule()
 
   private var clicks = 0
+
+  @Test
+  fun `home summary has no time of day messages`() {
+    setContent(inProgressCount = 0, listenedThisWeek = null)
+
+    listOf("Good morning", "Good afternoon", "Good evening", "Hello, night owl").forEach {
+      compose.onNodeWithText(it).assertDoesNotExist()
+    }
+  }
 
   @Test
   fun `library, 2 books in progress, 6 h 40 min listened this week, open the library, the line adds the time of this week`() {
@@ -85,7 +98,7 @@ class LibraryGreetingTest {
   ) {
     compose.setContent {
       VoiceTheme {
-        LibraryGreeting(
+        LibrarySummary(
           inProgressCount = inProgressCount,
           listenedThisWeek = listenedThisWeek,
           onListeningClick = { clicks++ },

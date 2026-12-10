@@ -73,6 +73,7 @@ import voice.features.bookOverview.support.SupportCardOffer
 import voice.features.bookOverview.survey.Survey
 import voice.navigation.Destination
 import voice.navigation.Navigator
+import voice.navigation.Origin
 
 @SingleIn(BookOverviewScope::class)
 @Inject
@@ -606,6 +607,10 @@ class BookOverviewViewModel(
 
   fun onShowFoldersClick() {
     navigator.goTo(Destination.FolderPicker)
+  }
+
+  fun onAddBookClick() {
+    navigator.goTo(Destination.AddContent(Origin.Default))
   }
 
   fun onSurveyClick() {

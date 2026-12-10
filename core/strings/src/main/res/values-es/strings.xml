@@ -303,10 +303,6 @@
     <string name="library.folders.no_access">Sin acceso</string>
     <string name="library.folders.no_access.action">Permitir acceso</string>
     <string name="library.folders.no_access.badge">Vuelve a permitir el acceso a tus carpetas</string>
-    <string name="library.greeting.afternoon">Buenas tardes</string>
-    <string name="library.greeting.evening">Buenas noches</string>
-    <string name="library.greeting.morning">Buenos días</string>
-    <string name="library.greeting.night">Hola, búho nocturno</string>
     <plurals name="library.header.in_progress">
         <item quantity="one">%d libro en curso</item>
         <item quantity="many">%d libros en curso</item>
@@ -693,4 +689,5 @@
     <string name="widget.shelf.play">Reproducir %1$s</string>
     <string name="widget.shelf.title">Seguir escuchando</string>
     <string name="widget.sleep_timer.stops_at">Se apaga a las %1$s</string>
+    <string name="library.add_book">Añadir libro</string>
 </resources>

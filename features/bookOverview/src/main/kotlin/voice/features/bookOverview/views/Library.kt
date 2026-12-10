@@ -33,7 +33,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,7 +47,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import java.util.Calendar
 import kotlin.time.Duration
 import voice.core.data.BookCategory
 import voice.core.data.BookId
@@ -126,7 +124,12 @@ internal fun Library(
           end = horizontalPadding,
           top = 8.dp,
           // room to scroll the last books above the floating play button or toolbar
-          bottom = if (viewState.playButtonState != null || selection != null) 104.dp else 24.dp,
+          bottom =
+            when {
+              selection != null -> 104.dp
+              viewState.playButtonState != null -> 176.dp
+              else -> 88.dp
+            },
         ),
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -136,15 +139,14 @@ internal fun Library(
           PermissionBugCard(onPermissionBugCardClick, cardWidth.entrance(entrance, index))
         }
       }
-      val greetingIndex = entranceIndex()
-      item(key = "greeting", span = { GridItemSpan(maxLineSpan) }, contentType = "greeting") {
-        LibraryGreeting(
+      val summaryIndex = entranceIndex()
+      item(key = "summary", span = { GridItemSpan(maxLineSpan) }, contentType = "summary") {
+        LibrarySummary(
           inProgressCount = viewState.inProgressCount,
           listenedThisWeek = viewState.listenedThisWeek,
           onListeningClick = onListeningClick,
           modifier =
-            Modifier.entrance(entrance, greetingIndex)
-              .padding(top = 16.dp, bottom = 20.dp, start = 4.dp),
+            Modifier.entrance(entrance, summaryIndex).padding(bottom = 12.dp, start = 4.dp),
         )
       }
       if (viewState.showEmptyLibrary) {
@@ -343,25 +345,13 @@ private const val MAX_ENTRANCE_INDEX = 6
 internal const val HERO_KEY = "hero"
 
 @Composable
-internal fun LibraryGreeting(
+internal fun LibrarySummary(
   inProgressCount: Int,
   listenedThisWeek: Duration?,
   onListeningClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val greeting = remember {
-    when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
-      in 5..11 -> R.string.library_greeting_morning
-      in 12..16 -> R.string.library_greeting_afternoon
-      in 17..21 -> R.string.library_greeting_evening
-      else -> R.string.library_greeting_night
-    }
-  }
   Column(modifier = modifier) {
-    Text(
-      text = stringResource(greeting),
-      style = MaterialTheme.typography.displaySmallEmphasized,
-    )
     val inProgress =
       if (inProgressCount > 0) {
         pluralStringResource(R.plurals.library_header_in_progress, inProgressCount, inProgressCount)

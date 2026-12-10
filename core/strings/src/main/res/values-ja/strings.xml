@@ -267,10 +267,6 @@
     <string name="library.folders.no_access">アクセスできません</string>
     <string name="library.folders.no_access.action">アクセスを許可</string>
     <string name="library.folders.no_access.badge">フォルダーへのアクセスをもう一度許可してください</string>
-    <string name="library.greeting.afternoon">こんにちは</string>
-    <string name="library.greeting.evening">こんばんは</string>
-    <string name="library.greeting.morning">おはようございます</string>
-    <string name="library.greeting.night">こんばんは、夜更かしさん</string>
     <plurals name="library.header.in_progress">
         <item quantity="other">聴きかけの本 %d 冊</item>
     </plurals>
@@ -621,4 +617,5 @@
     <string name="widget.shelf.play">%1$s を再生</string>
     <string name="widget.shelf.title">続きを聴く</string>
     <string name="widget.sleep_timer.stops_at">%1$s に停止します</string>
+    <string name="library.add_book">本を追加</string>
 </resources>

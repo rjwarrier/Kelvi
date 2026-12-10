@@ -409,7 +409,7 @@ class BookOverviewViewModelTest {
   }
 
   @Test
-  fun `library, tap the line, the screen opens`() {
+  fun `listening stats action opens the stats screen`() {
     val navigator = mockk<Navigator>(relaxUnitFun = true)
 
     viewModel(navigator = navigator).onListeningClick()
@@ -1349,6 +1349,15 @@ class BookOverviewViewModelTest {
     verify {
       navigator.goTo(Destination.FolderPicker)
     }
+  }
+
+  @Test
+  fun `add book opens the existing add content flow`() {
+    val navigator = mockk<Navigator>(relaxUnitFun = true)
+
+    viewModel(navigator = navigator).onAddBookClick()
+
+    verify(exactly = 1) { navigator.goTo(Destination.AddContent(voice.navigation.Origin.Default)) }
   }
 
   @Test
