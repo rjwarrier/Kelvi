@@ -40,7 +40,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -58,14 +57,10 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -254,49 +249,26 @@ private fun Tree(
   val panels = remember(viewState.rows) { viewState.rows.panels() }
   val tones = treeTones()
   val hasRows = viewState.rows.isNotEmpty()
-  // at its top, the list doesn't fade the title
-  val fadeTop by remember { derivedStateOf { listState.canScrollBackward } }
   LazyColumn(
     state = listState,
-    // the top bar has no background, so the rows end below it with a short fade
     modifier =
-      Modifier.fillMaxSize()
-        .padding(top = contentPadding.calculateTopPadding())
-        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-        // one sheet behind all rows, so the stars of the background never show between them
-        .drawBehind {
-          if (!hasRows) return@drawBehind
-          val first = listState.layoutInfo.visibleItemsInfo.firstOrNull() ?: return@drawBehind
-          val top =
-            if (first.index >= SHEET_ITEM) {
-              -SheetCorner.toPx()
-            } else {
-              listState.layoutInfo.visibleItemsInfo
-                .find { it.index == SHEET_ITEM }
-                ?.offset
-                ?.toFloat() ?: return@drawBehind
-            }
-          drawRoundRect(
-            color = tones.sheet,
-            topLeft = Offset(0F, top),
-            size = Size(size.width, size.height - top + SheetCorner.toPx()),
-            cornerRadius = CornerRadius(SheetCorner.toPx()),
-          )
-        }
-        .drawWithContent {
-          drawContent()
-          if (fadeTop) {
-            drawRect(
-              brush =
-                Brush.verticalGradient(
-                  0F to Color.Transparent,
-                  1F to Color.Black,
-                  endY = TopFade.toPx(),
-                ),
-              blendMode = BlendMode.DstIn,
-            )
+      Modifier.fillMaxSize().padding(top = contentPadding.calculateTopPadding()).drawBehind {
+        if (!hasRows) return@drawBehind
+        val first = listState.layoutInfo.visibleItemsInfo.firstOrNull() ?: return@drawBehind
+        val top =
+          if (first.index >= SHEET_ITEM) {
+            -SheetCorner.toPx()
+          } else {
+            listState.layoutInfo.visibleItemsInfo.find { it.index == SHEET_ITEM }?.offset?.toFloat()
+              ?: return@drawBehind
           }
-        },
+        drawRoundRect(
+          color = tones.sheet,
+          topLeft = Offset(0F, top),
+          size = Size(size.width, size.height - top + SheetCorner.toPx()),
+          cornerRadius = CornerRadius(SheetCorner.toPx()),
+        )
+      },
     contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding()),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
@@ -389,7 +361,6 @@ private fun Tree(
   }
 }
 
-private val TopFade = 8.dp
 private val SheetCorner = 28.dp
 
 // the list items are the header, the top of the sheet, then the rows

@@ -62,7 +62,7 @@ fun coverColorScheme(
     dynamicColorScheme(
       seedColor = seed,
       isDark = dark,
-      style = PaletteStyle.Vibrant,
+      style = PaletteStyle.TonalSpot,
       specVersion = ColorSpec.SpecVersion.SPEC_2025,
     )
   }

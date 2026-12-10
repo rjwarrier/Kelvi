@@ -88,13 +88,12 @@ import voice.core.audiobookshelf.download.WaitingFor
 import voice.core.common.rootGraphAs
 import voice.core.data.BookId
 import voice.core.strings.R as StringsR
-import voice.core.ui.AuroraBackground
+import voice.core.ui.FlatBackground
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
 import voice.core.ui.VoiceTheme
 import voice.core.ui.bookText
 import voice.core.ui.plus
-import voice.core.ui.rememberAnimationClock
 import voice.core.ui.rememberCoverThumbnailRequest
 import voice.core.ui.segmentedShape
 import voice.navigation.Destination
@@ -159,11 +158,8 @@ private fun AudiobookshelfSettings(
   onConfirmSignOut: () -> Unit,
 ) {
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-  val clock = rememberAnimationClock(running = true)
   Box(Modifier.fillMaxSize()) {
-    AuroraBackground(
-      clock = { clock.value },
-      showStars = false,
+    FlatBackground(
       modifier = Modifier.fillMaxSize(),
     )
     Scaffold(

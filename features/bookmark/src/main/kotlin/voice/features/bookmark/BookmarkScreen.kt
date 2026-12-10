@@ -64,12 +64,11 @@ import java.text.NumberFormat
 import voice.core.common.rootGraphAs
 import voice.core.data.BookId
 import voice.core.strings.R
-import voice.core.ui.AuroraBackground
 import voice.core.ui.CenteredContent
 import voice.core.ui.CoverTheme
+import voice.core.ui.FlatBackground
 import voice.core.ui.R as UiR
 import voice.core.ui.bookText
-import voice.core.ui.rememberAnimationClock
 import voice.features.bookmark.history.HistoryList
 import voice.features.bookmark.history.HistoryViewModel
 import voice.features.bookmark.history.HistoryViewState
@@ -194,11 +193,8 @@ private fun BookmarkScreen(
   val tab = viewState.tab
   val listState = rememberLazyListState()
   OpenWhereYouAre(viewState, listState)
-  val clock = rememberAnimationClock(running = viewState.playing)
   Box(Modifier.fillMaxSize()) {
-    AuroraBackground(
-      clock = { clock.value },
-      showStars = viewState.sleepTimerActive,
+    FlatBackground(
       modifier = Modifier.fillMaxSize(),
     )
     Scaffold(

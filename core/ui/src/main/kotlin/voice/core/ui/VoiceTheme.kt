@@ -3,16 +3,21 @@ package voice.core.ui
 import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalTonalElevationEnabled
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamicColorScheme
 import com.materialkolor.dynamiccolor.ColorSpec
@@ -20,6 +25,19 @@ import com.materialkolor.ktx.animateColorScheme
 import java.util.concurrent.ConcurrentHashMap
 
 val VoiceBlue = Color(0xFF003b7f)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private val KelviShapes =
+  Shapes(
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(20.dp),
+    largeIncreased = RoundedCornerShape(24.dp),
+    extraLargeIncreased = RoundedCornerShape(28.dp),
+    extraExtraLarge = RoundedCornerShape(48.dp),
+  )
 
 /**
  * The app theme. Switching the [themeColorScheme] (or the mode, where that doesn't recreate the
@@ -39,12 +57,15 @@ fun VoiceTheme(
       ThemeMode.Light -> false
       ThemeMode.Dark -> true
     }
-  MaterialExpressiveTheme(
-    colorScheme =
-      animateColorScheme(rememberThemeColorScheme(themeColorScheme, darkTheme, pureBlack)),
-    typography = VoiceTypography,
-    content = content,
-  )
+  CompositionLocalProvider(LocalTonalElevationEnabled provides false) {
+    MaterialExpressiveTheme(
+      colorScheme =
+        animateColorScheme(rememberThemeColorScheme(themeColorScheme, darkTheme, pureBlack)),
+      shapes = KelviShapes,
+      typography = VoiceTypography,
+      content = content,
+    )
+  }
 }
 
 /**
@@ -67,7 +88,7 @@ fun NightTheme(
 
 /**
  * The colors [themeColorScheme] produces, light or [dark], with a black background in the dark
- * theme if [pureBlack]. Dynamic color needs Android 12, below that it falls back to Voice blue.
+ * theme if [pureBlack]. Dynamic color needs Android 12, below that it uses the Vayana palette.
  */
 @Composable
 fun rememberThemeColorScheme(
@@ -93,13 +114,15 @@ fun themeColorScheme(
   val colors =
     if (themeColorScheme == ThemeColorScheme.Dynamic && Build.VERSION.SDK_INT >= 31) {
       if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    } else if (
+      themeColorScheme == ThemeColorScheme.VoiceBlue || themeColorScheme == ThemeColorScheme.Dynamic
+    ) {
+      if (dark) VayanaColors.Dark else VayanaColors.Light
     } else {
       // The lazy settings list rebuilds its items, and each seed scheme takes milliseconds.
       seedColorSchemes.getOrPut(themeColorScheme to dark) {
         dynamicColorScheme(
-          // the seed as primary keeps its full saturation, e.g. the deep Voice blue of the launcher
-          // icon
-          primary = seedColor(themeColorScheme),
+          seedColor = seedColor(themeColorScheme),
           isDark = dark,
           // derives secondary and tertiary the same way Android does from the wallpaper
           style = PaletteStyle.TonalSpot,

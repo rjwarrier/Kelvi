@@ -52,14 +52,13 @@ import dev.zacsweers.metro.Provides
 import voice.core.common.rootGraphAs
 import voice.core.data.folders.FolderType
 import voice.core.strings.R as StringsR
-import voice.core.ui.AuroraBackground
 import voice.core.ui.EntranceState
+import voice.core.ui.FlatBackground
 import voice.core.ui.MaxContentWidth
 import voice.core.ui.R as UiR
 import voice.core.ui.VoiceTheme
 import voice.core.ui.entrance
 import voice.core.ui.plus
-import voice.core.ui.rememberAnimationClock
 import voice.core.ui.rememberEntranceState
 import voice.core.ui.segmentedShape
 import voice.features.folderPicker.addcontent.FolderHero
@@ -117,14 +116,11 @@ private fun FolderOverviewView(
   onCloseClick: () -> Unit,
 ) {
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-  val clock = rememberAnimationClock(running = true)
   var entered by rememberSaveable { mutableStateOf(false) }
   val entrance = if (viewState.loading) null else rememberEntranceState(animate = !entered)
   LaunchedEffect(entrance) { if (entrance != null) entered = true }
   Box(Modifier.fillMaxSize()) {
-    AuroraBackground(
-      clock = { clock.value },
-      showStars = false,
+    FlatBackground(
       modifier = Modifier.fillMaxSize(),
     )
     Scaffold(
@@ -161,7 +157,7 @@ private fun FolderOverviewView(
           folders(
             viewState = viewState,
             entrance = entrance,
-            clock = { clock.value },
+            clock = { 0F },
             onFolderClick = onFolderClick,
             onAllowAccessClick = onAllowAccessClick,
             onDeleteClick = onDeleteClick,

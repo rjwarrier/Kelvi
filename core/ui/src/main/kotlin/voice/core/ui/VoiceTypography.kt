@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 private val InterfaceFont =
   FontFamily(
@@ -23,17 +24,17 @@ private val InterfaceFont =
 internal val VoiceTypography: Typography =
   Typography().run {
     copy(
-      displayLarge = displayLarge.bookText(),
-      displayMedium = displayMedium.bookText(),
-      displaySmall = displaySmall.bookText(),
-      headlineLarge = headlineLarge.bookText(),
-      headlineMedium = headlineMedium.bookText(),
-      headlineSmall = headlineSmall.bookText(),
+      displayLarge = displayLarge.bookText().copy(fontWeight = FontWeight.Bold),
+      displayMedium = displayMedium.bookText().copy(fontWeight = FontWeight.Bold),
+      displaySmall = displaySmall.bookText().copy(fontWeight = FontWeight.SemiBold),
+      headlineLarge = headlineLarge.bookText().copy(fontWeight = FontWeight.SemiBold),
+      headlineMedium = headlineMedium.bookText().copy(fontWeight = FontWeight.SemiBold),
+      headlineSmall = headlineSmall.bookText().copy(fontWeight = FontWeight.SemiBold),
       titleLarge = titleLarge.bookText(),
       titleMedium = titleMedium.bookText(),
       titleSmall = titleSmall.bookText(),
-      bodyLarge = bodyLarge.bookText(),
-      bodyMedium = bodyMedium.bookText(),
+      bodyLarge = bodyLarge.bookText().copy(lineHeight = 26.sp),
+      bodyMedium = bodyMedium.bookText().copy(lineHeight = 22.sp),
       bodySmall = bodySmall.bookText(),
       labelLarge = labelLarge.bookText(),
       labelMedium = labelMedium.bookText(),

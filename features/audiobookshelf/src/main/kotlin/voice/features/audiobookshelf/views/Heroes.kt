@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -117,7 +116,6 @@ internal fun CoversHero(
               alpha = pop.coerceIn(0F, 1F)
             }
             .aspectRatio(1F)
-            .shadow(8.dp, MaterialTheme.shapes.largeIncreased)
             .clip(MaterialTheme.shapes.largeIncreased),
         ) {
           AsyncImage(

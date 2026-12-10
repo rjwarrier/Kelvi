@@ -37,8 +37,7 @@ import voice.core.ui.rememberCoverThumbnailRequest
 import voice.core.ui.sharedCoverElementModifier
 import voice.features.bookOverview.overview.DownloadBadge
 
-/** Percentage based so covers keep their look while shared element transitions resize them. */
-internal val CoverShape = RoundedCornerShape(percent = 12)
+internal val CoverShape = RoundedCornerShape(8.dp)
 
 @Composable
 internal fun BookCover(

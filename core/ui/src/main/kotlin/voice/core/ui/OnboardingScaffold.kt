@@ -82,7 +82,7 @@ enum class OnboardingStep {
 }
 
 /**
- * The [hero] gets the seconds of the clock driving the aurora, so it can move along with it.
+ * The [hero] receives the animation clock.
  *
  * The hero gives up space for large fonts. When even its minimum size doesn't fit, the screen
  * scrolls. On short, wide screens the hero sits beside the text.
@@ -104,9 +104,7 @@ fun OnboardingScaffold(
   val entrance = rememberEntranceState(animate = !entered)
   LaunchedEffect(Unit) { entered = true }
   Box(modifier.fillMaxSize()) {
-    AuroraBackground(
-      clock = seconds,
-      showStars = true,
+    FlatBackground(
       modifier = Modifier.fillMaxSize(),
     )
     Scaffold(
@@ -270,7 +268,7 @@ private fun OnboardingProgress(
     trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.18F),
     stroke = stroke,
     trackStroke = stroke,
-    amplitude = { 1F },
+    amplitude = { 0F },
   )
 }
 

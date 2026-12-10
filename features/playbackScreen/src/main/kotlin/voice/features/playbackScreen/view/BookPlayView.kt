@@ -20,8 +20,8 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import voice.core.data.BookId
-import voice.core.ui.AuroraBackground
 import voice.core.ui.CoverTheme
+import voice.core.ui.FlatBackground
 import voice.core.ui.LocalSharedTransitionScope
 import voice.core.ui.VoiceTheme
 import voice.core.ui.rememberAnimationClock
@@ -60,9 +60,7 @@ internal fun BookPlayView(
     // split screen panes are often wider than tall, but too narrow or too short for a cover next to
     // the controls
     val sideBySide = maxWidth > maxHeight && maxWidth >= 600.dp && maxHeight >= 360.dp
-    AuroraBackground(
-      clock = { clock.value },
-      showStars = viewState.sleepTimerState is BookPlayViewState.SleepTimerViewState.Enabled,
+    FlatBackground(
       modifier = Modifier.fillMaxSize(),
     )
     Scaffold(

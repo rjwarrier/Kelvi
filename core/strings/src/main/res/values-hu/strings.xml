@@ -538,7 +538,7 @@
     <string name="settings.appearance.color_scheme.title">Színséma</string>
     <string name="settings.appearance.color_scheme.dynamic">Dinamikus színek</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">A háttérkép és a rendszertéma színeit használja.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Voice-kék</string>
+    <string name="settings.appearance.color_scheme.voice_blue">Vayana</string>
     <string name="settings.appearance.color_scheme.berry">Bogyó</string>
     <string name="settings.appearance.color_scheme.forest">Erdő</string>
     <string name="settings.appearance.color_scheme.lagoon">Lagúna</string>

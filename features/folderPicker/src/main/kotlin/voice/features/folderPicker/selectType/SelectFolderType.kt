@@ -45,8 +45,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -71,13 +69,12 @@ import kotlin.time.Duration.Companion.minutes
 import voice.core.common.rootGraphAs
 import voice.core.data.folders.FolderType
 import voice.core.strings.R as StringsR
-import voice.core.ui.AuroraBackground
+import voice.core.ui.FlatBackground
 import voice.core.ui.OnboardingButton
 import voice.core.ui.OnboardingStep
 import voice.core.ui.OnboardingTopBar
 import voice.core.ui.VoiceTheme
 import voice.core.ui.bookText
-import voice.core.ui.rememberAnimationClock
 import voice.core.ui.segmentedShape
 import voice.navigation.Destination
 import voice.navigation.NavEntryProvider
@@ -179,11 +176,8 @@ internal fun ReviewScaffold(
   actions: @Composable () -> Unit,
   content: @Composable (PaddingValues) -> Unit,
 ) {
-  val clock = rememberAnimationClock(running = true)
   Box(Modifier.fillMaxSize()) {
-    AuroraBackground(
-      clock = { clock.value },
-      showStars = true,
+    FlatBackground(
       modifier = Modifier.fillMaxSize(),
     )
     Scaffold(
@@ -435,7 +429,6 @@ internal fun ReviewActions(
   onAddClick: () -> Unit,
   onChangeClick: (() -> Unit)?,
   onChooseAnotherFolder: () -> Unit,
-  // what the list lies on, for the fade
   surface: Color = MaterialTheme.colorScheme.surface,
   primaryText: String? = null,
   onFixClick: (() -> Unit)? = null,
@@ -443,15 +436,7 @@ internal fun ReviewActions(
   Box(
     modifier =
       Modifier.fillMaxWidth()
-        .drawBehind {
-          drawRect(
-            Brush.verticalGradient(
-              0F to surface.copy(alpha = 0F),
-              1F to surface,
-              endY = ActionsFade.toPx(),
-            ),
-          )
-        }
+        .background(surface)
         .windowInsetsPadding(
           WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
         )

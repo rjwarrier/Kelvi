@@ -927,8 +927,8 @@
     <string name="settings.appearance.color_scheme.dynamic">Dynamic color</string>
     <!-- Description for Android dynamic color. -->
     <string name="settings.appearance.color_scheme.dynamic.summary">Uses colors from your wallpaper and system theme.</string>
-    <!-- Label for selecting Voice blue as app color scheme. -->
-    <string name="settings.appearance.color_scheme.voice_blue">Voice blue</string>
+    <!-- Label for selecting the Vayana Material color scheme. -->
+    <string name="settings.appearance.color_scheme.voice_blue">Vayana</string>
     <!-- Label for selecting a teal, sea inspired app color scheme. -->
     <string name="settings.appearance.color_scheme.lagoon">Lagoon</string>
     <!-- Label for selecting a green, forest inspired app color scheme. -->
