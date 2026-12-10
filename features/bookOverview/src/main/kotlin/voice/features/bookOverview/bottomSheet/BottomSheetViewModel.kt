@@ -157,6 +157,10 @@ class BottomSheetViewModel(
     scope
       .launch {
         when (item) {
+          BottomSheetItem.Details -> {
+            onClose()
+            navigator.goTo(Destination.BookDetails(bookId))
+          }
           BottomSheetItem.Download,
           BottomSheetItem.RetryDownload -> serverDownloads.download(bookId)
           BottomSheetItem.StopDownload,

@@ -40,6 +40,7 @@ enum class BottomSheetItem(
   @StringRes val titleRes: Int,
   @DrawableRes val icon: Int,
 ) {
+  Details(StringsR.string.book_details_title, UiR.drawable.ic_library_books),
   Edit(StringsR.string.common_action_edit, UiR.drawable.ic_edit),
   InternetCover(StringsR.string.book_edit_cover_internet, UiR.drawable.ic_image_search),
   FileCover(StringsR.string.book_edit_cover_file, UiR.drawable.ic_image),

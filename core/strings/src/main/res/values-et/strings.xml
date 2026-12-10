@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Jätka kuulamist</string>
     <string name="widget.sleep_timer.stops_at">Peatub kell %1$s</string>
     <string name="library.add_book">Lisa raamat</string>
+    <string name="library_health_title">Raamatukogu kontroll</string>
+    <string name="library_health_missing">Kättesaamatud failid</string>
+    <string name="library_health_duplicates">Võimalikud topeltraamatud</string>
+    <string name="library_health_clear">Kohalike failidega probleeme ei leitud.</string>
+    <string name="library_health_scan">Otsi uuesti</string>
+    <string name="book_details_title">Raamatu andmed</string>
+    <string name="book_details_description">Kirjeldus</string>
 </resources>

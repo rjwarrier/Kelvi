@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Hallgatás folytatása</string>
     <string name="widget.sleep_timer.stops_at">Leáll ekkor: %1$s</string>
     <string name="library.add_book">Könyv hozzáadása</string>
+    <string name="library_health_title">Könyvtár ellenőrzése</string>
+    <string name="library_health_missing">Nem elérhető fájlok</string>
+    <string name="library_health_duplicates">Lehetséges könyvmásolatok</string>
+    <string name="library_health_clear">Nincs probléma a helyi fájlokkal.</string>
+    <string name="library_health_scan">Új keresés</string>
+    <string name="book_details_title">Könyv adatai</string>
+    <string name="book_details_description">Leírás</string>
 </resources>

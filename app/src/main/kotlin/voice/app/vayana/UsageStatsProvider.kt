@@ -18,6 +18,7 @@ import java.security.MessageDigest
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import voice.core.common.rootGraphAs
 import voice.core.common.rootGraphIsReady
@@ -25,24 +26,32 @@ import voice.core.data.repo.BookContentRepo
 import voice.core.data.repo.BookRepository
 import voice.core.data.repo.internals.AppDb
 import voice.core.logging.api.Logger
+import voice.features.bookOverview.details.BookDescriptionsStore
 
 @ContributesTo(AppScope::class)
 interface UsageStatsGraph {
   val usageDatabase: AppDb
   val usageBooks: BookRepository
   val usageContents: BookContentRepo
+  val usageDescriptions: BookDescriptionsStore
 }
 
 class UsageStatsProvider : ContentProvider() {
   override fun onCreate(): Boolean = true
 
-  override fun getType(uri: Uri): String = "application/json"
+  override fun getType(uri: Uri): String =
+    if (uri.pathSegments.firstOrNull() == "covers") "image/*" else "application/json"
 
   override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
     if (callingPackage != "com.vayana.app") throw SecurityException("Only Vayana can read usage")
+    val coverId =
+      uri.pathSegments
+        .takeIf { it.size == 2 && it[0] == "covers" }
+        ?.get(1)
+        ?.takeIf { it.matches(Regex("[a-f0-9]{64}")) }
     if (
       mode != "r" ||
-        uri.path != "/snapshot" ||
+        (uri.path != "/snapshot" && coverId == null) ||
         uri.authority != "${requireNotNull(context).packageName}.usage"
     ) {
       throw FileNotFoundException("Unknown usage resource")
@@ -53,8 +62,19 @@ class UsageStatsProvider : ContentProvider() {
       try {
         ParcelFileDescriptor.AutoCloseOutputStream(output).use { stream ->
           if (!ready.await(30, TimeUnit.SECONDS) || !rootGraphIsReady) return@use
-          JsonWriter(OutputStreamWriter(stream, Charsets.UTF_8)).use { writer ->
-            runBlocking { writeSnapshot(writer) }
+          if (coverId != null) {
+            val cover = runBlocking {
+              rootGraphAs<UsageStatsGraph>()
+                .usageBooks
+                .all()
+                .firstOrNull { usageId(it.id.value) == coverId }
+                ?.cover
+            }
+            cover?.takeIf { it.isFile }?.inputStream()?.use { it.copyTo(stream) }
+          } else {
+            JsonWriter(OutputStreamWriter(stream, Charsets.UTF_8)).use { writer ->
+              runBlocking { writeSnapshot(writer) }
+            }
           }
         }
       } catch (_: IOException) {
@@ -67,6 +87,7 @@ class UsageStatsProvider : ContentProvider() {
 
   private suspend fun writeSnapshot(writer: JsonWriter) {
     val graph = rootGraphAs<UsageStatsGraph>()
+    val descriptions = graph.usageDescriptions.data.first()
     val preferences = requireNotNull(context).getSharedPreferences("vayana_usage", 0)
     val source =
       synchronized(this) {
@@ -88,6 +109,12 @@ class UsageStatsProvider : ContentProvider() {
       writer.name("author").value(book.author)
       writer.name("series").value(book.series)
       writer.name("seriesNumber").value(book.part)
+      writer.name("description").value(descriptions[book.id.value])
+      writer.name("narrator").value(content.metadata.narrator)
+      writer.name("genre").value(content.metadata.genre)
+      writer.name("chapterCount").value(book.chapters.size)
+      writer.name("coverAvailable").value(book.cover?.isFile == true)
+      writer.name("coverUpdatedAt").value(book.cover?.lastModified() ?: 0L)
       writer.name("positionMillis").value(book.position)
       writer.name("durationMillis").value(book.duration)
       writer.name("playbackSpeed").value(content.playbackSpeed)

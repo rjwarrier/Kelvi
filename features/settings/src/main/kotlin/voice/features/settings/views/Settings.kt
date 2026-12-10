@@ -181,6 +181,7 @@ private fun LazyListScope.sections(
         onFoldersClick = listener::openFolderPicker,
         onAudiobookshelfClick = listener::openAudiobookshelf,
         onUseGridChange = listener::setUseGrid,
+        onHealthClick = listener::openLibraryHealth,
       )
     }
   if (page == SettingsPage.Help)

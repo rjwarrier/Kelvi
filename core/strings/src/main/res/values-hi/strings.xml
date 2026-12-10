@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">सुनना जारी रखें</string>
     <string name="widget.sleep_timer.stops_at">%1$s बजे रुकेगा</string>
     <string name="library.add_book">किताब जोड़ें</string>
+    <string name="library_health_title">लाइब्रेरी की जाँच</string>
+    <string name="library_health_missing">उपलब्ध नहीं फ़ाइलें</string>
+    <string name="library_health_duplicates">संभावित डुप्लिकेट किताबें</string>
+    <string name="library_health_clear">स्थानीय फ़ाइलों में कोई समस्या नहीं मिली।</string>
+    <string name="library_health_scan">फिर से स्कैन करें</string>
+    <string name="book_details_title">किताब का विवरण</string>
+    <string name="book_details_description">विवरण</string>
 </resources>

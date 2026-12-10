@@ -135,6 +135,12 @@ internal fun BookActionsContent(
       modifier = Modifier.entrance(entrance, 0).padding(horizontal = 8.dp),
     )
     Spacer(Modifier.height(24.dp))
+    ActionRow(
+      item = BottomSheetItem.Details,
+      style = BottomSheetItem.Details.style(),
+      shape = MaterialTheme.shapes.large,
+      onClick = { onItemClick(BottomSheetItem.Details) },
+    )
     StatusPicker(
       current = category,
       onSelect = onStatusChange,
@@ -473,6 +479,7 @@ internal class ActionStyle(
 internal fun BottomSheetItem.style(): ActionStyle {
   val colors = MaterialTheme.colorScheme
   return when (this) {
+    BottomSheetItem.Details,
     BottomSheetItem.Edit ->
       ActionStyle(MaterialShapes.Pentagon, colors.secondaryContainer, colors.onSecondaryContainer)
     BottomSheetItem.InternetCover ->

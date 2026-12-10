@@ -690,4 +690,11 @@
     <string name="widget.shelf.title">Continua escoltant</string>
     <string name="widget.sleep_timer.stops_at">S\'atura a les %1$s</string>
     <string name="library.add_book">Afegeix un llibre</string>
+    <string name="library_health_title">Comprova la biblioteca</string>
+    <string name="library_health_missing">Fitxers no disponibles</string>
+    <string name="library_health_duplicates">Possibles llibres duplicats</string>
+    <string name="library_health_clear">No s’han trobat problemes als fitxers locals.</string>
+    <string name="library_health_scan">Torna a cercar</string>
+    <string name="book_details_title">Detalls del llibre</string>
+    <string name="book_details_description">Descripció</string>
 </resources>

@@ -690,4 +690,11 @@
     <string name="widget.shelf.title">Continuă ascultarea</string>
     <string name="widget.sleep_timer.stops_at">Se oprește la %1$s</string>
     <string name="library.add_book">Adaugă carte</string>
+    <string name="library_health_title">Verifică biblioteca</string>
+    <string name="library_health_missing">Fișiere indisponibile</string>
+    <string name="library_health_duplicates">Posibile cărți duplicate</string>
+    <string name="library_health_clear">Nu s-au găsit probleme cu fișierele locale.</string>
+    <string name="library_health_scan">Scanează din nou</string>
+    <string name="book_details_title">Detaliile cărții</string>
+    <string name="book_details_description">Descriere</string>
 </resources>

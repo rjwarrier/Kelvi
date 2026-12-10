@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Verder luisteren</string>
     <string name="widget.sleep_timer.stops_at">Stopt om %1$s</string>
     <string name="library.add_book">Boek toevoegen</string>
+    <string name="library_health_title">Bibliotheek controleren</string>
+    <string name="library_health_missing">Niet-beschikbare bestanden</string>
+    <string name="library_health_duplicates">Mogelijk dubbele boeken</string>
+    <string name="library_health_clear">Geen problemen met lokale bestanden gevonden.</string>
+    <string name="library_health_scan">Opnieuw scannen</string>
+    <string name="book_details_title">Boekgegevens</string>
+    <string name="book_details_description">Beschrijving</string>
 </resources>

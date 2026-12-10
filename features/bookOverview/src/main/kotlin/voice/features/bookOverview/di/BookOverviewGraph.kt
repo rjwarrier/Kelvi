@@ -12,6 +12,7 @@ abstract class BookOverviewScope private constructor()
 interface BookOverviewGraph {
   val bookOverviewViewModel: BookOverviewViewModel
   val bookSearchViewModel: BookSearchViewModel
+  val libraryToolsViewModel: voice.features.bookOverview.details.LibraryToolsViewModel
 
   @GraphExtension.Factory
   @ContributesTo(AppScope::class)

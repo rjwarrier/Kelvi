@@ -726,4 +726,11 @@
     <string name="widget.shelf.title">Pokračovať v počúvaní</string>
     <string name="widget.sleep_timer.stops_at">Vypne sa o %1$s</string>
     <string name="library.add_book">Pridať knihu</string>
+    <string name="library_health_title">Kontrola knižnice</string>
+    <string name="library_health_missing">Nedostupné súbory</string>
+    <string name="library_health_duplicates">Možné duplicitné knihy</string>
+    <string name="library_health_clear">Nenašli sa problémy s miestnymi súbormi.</string>
+    <string name="library_health_scan">Znova prehľadať</string>
+    <string name="book_details_title">Podrobnosti knihy</string>
+    <string name="book_details_description">Popis</string>
 </resources>

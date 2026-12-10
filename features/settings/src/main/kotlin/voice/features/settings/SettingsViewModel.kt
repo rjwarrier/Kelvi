@@ -314,6 +314,10 @@ class SettingsViewModel(
     navigator.goTo(Destination.FolderPicker)
   }
 
+  override fun openLibraryHealth() {
+    navigator.goTo(Destination.LibraryHealth)
+  }
+
   override fun openAudiobookshelf() {
     mainScope.launch {
       navigator.goTo(

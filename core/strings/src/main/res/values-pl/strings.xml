@@ -726,4 +726,11 @@
     <string name="widget.shelf.title">Słuchaj dalej</string>
     <string name="widget.sleep_timer.stops_at">Zatrzyma się o %1$s</string>
     <string name="library.add_book">Dodaj książkę</string>
+    <string name="library_health_title">Sprawdź bibliotekę</string>
+    <string name="library_health_missing">Niedostępne pliki</string>
+    <string name="library_health_duplicates">Możliwe duplikaty książek</string>
+    <string name="library_health_clear">Nie znaleziono problemów z lokalnymi plikami.</string>
+    <string name="library_health_scan">Skanuj ponownie</string>
+    <string name="book_details_title">Szczegóły książki</string>
+    <string name="book_details_description">Opis</string>
 </resources>

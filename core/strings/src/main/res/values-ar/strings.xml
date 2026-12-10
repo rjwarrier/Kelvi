@@ -798,4 +798,11 @@
     <string name="widget.shelf.title">متابعة الاستماع</string>
     <string name="widget.sleep_timer.stops_at">يتوقف الساعة %1$s</string>
     <string name="library.add_book">إضافة كتاب</string>
+    <string name="library_health_title">فحص المكتبة</string>
+    <string name="library_health_missing">ملفات غير متاحة</string>
+    <string name="library_health_duplicates">كتب مكررة محتملة</string>
+    <string name="library_health_clear">لم تُعثر على مشكلات في الملفات المحلية.</string>
+    <string name="library_health_scan">إعادة الفحص</string>
+    <string name="book_details_title">تفاصيل الكتاب</string>
+    <string name="book_details_description">الوصف</string>
 </resources>

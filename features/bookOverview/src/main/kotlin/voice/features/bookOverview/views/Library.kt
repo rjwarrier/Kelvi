@@ -127,7 +127,6 @@ internal fun Library(
           bottom =
             when {
               selection != null -> 104.dp
-              viewState.playButtonState != null -> 176.dp
               else -> 88.dp
             },
         ),

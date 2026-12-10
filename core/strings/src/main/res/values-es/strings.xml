@@ -690,4 +690,11 @@
     <string name="widget.shelf.title">Seguir escuchando</string>
     <string name="widget.sleep_timer.stops_at">Se apaga a las %1$s</string>
     <string name="library.add_book">Añadir libro</string>
+    <string name="library_health_title">Comprobar biblioteca</string>
+    <string name="library_health_missing">Archivos no disponibles</string>
+    <string name="library_health_duplicates">Posibles libros duplicados</string>
+    <string name="library_health_clear">No se encontraron problemas en los archivos locales.</string>
+    <string name="library_health_scan">Volver a buscar</string>
+    <string name="book_details_title">Detalles del libro</string>
+    <string name="book_details_description">Descripción</string>
 </resources>

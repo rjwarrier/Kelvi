@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Συνέχεια ακρόασης</string>
     <string name="widget.sleep_timer.stops_at">Σταματά στις %1$s</string>
     <string name="library.add_book">Προσθήκη βιβλίου</string>
+    <string name="library_health_title">Έλεγχος βιβλιοθήκης</string>
+    <string name="library_health_missing">Μη διαθέσιμα αρχεία</string>
+    <string name="library_health_duplicates">Πιθανά διπλότυπα βιβλία</string>
+    <string name="library_health_clear">Δεν βρέθηκαν προβλήματα στα τοπικά αρχεία.</string>
+    <string name="library_health_scan">Νέα σάρωση</string>
+    <string name="book_details_title">Στοιχεία βιβλίου</string>
+    <string name="book_details_description">Περιγραφή</string>
 </resources>

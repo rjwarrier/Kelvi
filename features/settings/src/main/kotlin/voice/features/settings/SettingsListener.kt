@@ -48,6 +48,8 @@ interface SettingsListener {
 
   fun openFolderPicker()
 
+  fun openLibraryHealth() {}
+
   fun openAudiobookshelf()
 
   fun onAppVersionClick()

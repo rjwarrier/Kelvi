@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">ادامهٔ گوش دادن</string>
     <string name="widget.sleep_timer.stops_at">توقف در ساعت %1$s</string>
     <string name="library.add_book">افزودن کتاب</string>
+    <string name="library_health_title">بررسی کتابخانه</string>
+    <string name="library_health_missing">فایل‌های در دسترس نیست</string>
+    <string name="library_health_duplicates">کتاب‌های احتمالاً تکراری</string>
+    <string name="library_health_clear">مشکلی در فایل‌های محلی پیدا نشد.</string>
+    <string name="library_health_scan">پویش دوباره</string>
+    <string name="book_details_title">جزئیات کتاب</string>
+    <string name="book_details_description">توضیحات</string>
 </resources>

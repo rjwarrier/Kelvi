@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Sighi a ascurtare</string>
     <string name="widget.sleep_timer.stops_at">Si firmat a sas %1$s</string>
     <string name="library.add_book">Agiunghe unu libru</string>
+    <string name="library_health_title">Verìfica de sa biblioteca</string>
+    <string name="library_health_missing">Archìvios non disponìbiles</string>
+    <string name="library_health_duplicates">Possìbiles còpias de libros</string>
+    <string name="library_health_clear">Nissunu problema cun sos archìvios locales.</string>
+    <string name="library_health_scan">Torra a chircare</string>
+    <string name="book_details_title">Detàllios de su libru</string>
+    <string name="book_details_description">Descritzione</string>
 </resources>

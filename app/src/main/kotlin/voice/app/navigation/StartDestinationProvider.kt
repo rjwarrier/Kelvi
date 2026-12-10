@@ -7,8 +7,10 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import voice.app.BuildConfig
 import voice.app.MainActivity
+import voice.app.vayana.usageId
 import voice.core.audiobookshelf.ServerAccount
 import voice.core.data.folders.AudiobookFolders
+import voice.core.data.repo.BookRepository
 import voice.core.data.store.CurrentBookStore
 import voice.core.playback.PlayerController
 import voice.features.onboarding.OnboardingCompletedStore
@@ -22,6 +24,7 @@ class StartDestinationProvider(
   private val playerController: PlayerController,
   private val serverAccount: ServerAccount,
   private val json: Json,
+  private val books: BookRepository,
 ) {
 
   operator fun invoke(intent: Intent): List<Destination.Compose> {
@@ -32,6 +35,11 @@ class StartDestinationProvider(
     val showOnboarding = runBlocking { showOnboarding() }
     if (showOnboarding) {
       return listOf(Destination.OnboardingWelcome)
+    }
+
+    bookLinkId(intent)?.let { id ->
+      val book = runBlocking { books.all().firstOrNull { usageId(it.id.value) == id } }
+      if (book != null) return listOf(Destination.BookOverview, Destination.Playback(book.id))
     }
 
     val goToBook = intent.getBooleanExtra(MainActivity.Companion.NI_GO_TO_BOOK, false)
@@ -68,4 +76,11 @@ class StartDestinationProvider(
       else -> true
     }
   }
+}
+
+internal fun bookLinkId(intent: Intent): String? {
+  val uri = intent.data ?: return null
+  if (intent.action != Intent.ACTION_VIEW || uri.scheme != "kelvi" || uri.host != "book")
+    return null
+  return uri.pathSegments.singleOrNull()?.takeIf { it.matches(Regex("[a-f0-9]{64}")) }
 }

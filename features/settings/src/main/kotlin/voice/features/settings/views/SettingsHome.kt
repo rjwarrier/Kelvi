@@ -49,6 +49,7 @@ internal enum class SettingsPage(
       StringsR.string.audiobookshelf_title,
       StringsR.string.settings_library_layout_list,
       StringsR.string.settings_library_layout_grid,
+      StringsR.string.library_health_title,
     ),
   ),
   Appearance(

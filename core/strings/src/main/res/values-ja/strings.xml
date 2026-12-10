@@ -618,4 +618,11 @@
     <string name="widget.shelf.title">続きを聴く</string>
     <string name="widget.sleep_timer.stops_at">%1$s に停止します</string>
     <string name="library.add_book">本を追加</string>
+    <string name="library_health_title">ライブラリの確認</string>
+    <string name="library_health_missing">利用できないファイル</string>
+    <string name="library_health_duplicates">重複の可能性がある本</string>
+    <string name="library_health_clear">ローカルファイルに問題は見つかりませんでした。</string>
+    <string name="library_health_scan">再スキャン</string>
+    <string name="book_details_title">本の詳細</string>
+    <string name="book_details_description">説明</string>
 </resources>

@@ -726,4 +726,11 @@
     <string name="widget.shelf.title">Продолжить прослушивание</string>
     <string name="widget.sleep_timer.stops_at">Остановится в %1$s</string>
     <string name="library.add_book">Добавить книгу</string>
+    <string name="library_health_title">Проверка библиотеки</string>
+    <string name="library_health_missing">Недоступные файлы</string>
+    <string name="library_health_duplicates">Возможные дубликаты книг</string>
+    <string name="library_health_clear">Проблем с локальными файлами не найдено.</string>
+    <string name="library_health_scan">Сканировать снова</string>
+    <string name="book_details_title">Сведения о книге</string>
+    <string name="book_details_description">Описание</string>
 </resources>

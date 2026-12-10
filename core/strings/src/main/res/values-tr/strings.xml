@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Dinlemeye devam et</string>
     <string name="widget.sleep_timer.stops_at">Durma saati: %1$s</string>
     <string name="library.add_book">Kitap ekle</string>
+    <string name="library_health_title">Kitaplığı denetle</string>
+    <string name="library_health_missing">Kullanılamayan dosyalar</string>
+    <string name="library_health_duplicates">Olası yinelenen kitaplar</string>
+    <string name="library_health_clear">Yerel dosyalarda sorun bulunamadı.</string>
+    <string name="library_health_scan">Yeniden tara</string>
+    <string name="book_details_title">Kitap ayrıntıları</string>
+    <string name="book_details_description">Açıklama</string>
 </resources>

@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Fortsätt lyssna</string>
     <string name="widget.sleep_timer.stops_at">Stoppar kl. %1$s</string>
     <string name="library.add_book">Lägg till bok</string>
+    <string name="library_health_title">Kontrollera biblioteket</string>
+    <string name="library_health_missing">Otillgängliga filer</string>
+    <string name="library_health_duplicates">Möjliga dubbletter</string>
+    <string name="library_health_clear">Inga problem med lokala filer hittades.</string>
+    <string name="library_health_scan">Skanna igen</string>
+    <string name="book_details_title">Bokinformation</string>
+    <string name="book_details_description">Beskrivning</string>
 </resources>

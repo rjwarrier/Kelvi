@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Jatka kuuntelua</string>
     <string name="widget.sleep_timer.stops_at">Pysähtyy klo %1$s</string>
     <string name="library.add_book">Lisää kirja</string>
+    <string name="library_health_title">Kirjaston tarkistus</string>
+    <string name="library_health_missing">Tiedostot eivät ole käytettävissä</string>
+    <string name="library_health_duplicates">Mahdolliset kaksoiskappaleet</string>
+    <string name="library_health_clear">Paikallisissa tiedostoissa ei löytynyt ongelmia.</string>
+    <string name="library_health_scan">Etsi uudelleen</string>
+    <string name="book_details_title">Kirjan tiedot</string>
+    <string name="book_details_description">Kuvaus</string>
 </resources>

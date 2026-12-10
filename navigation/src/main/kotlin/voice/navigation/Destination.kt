@@ -76,6 +76,18 @@ sealed interface Destination {
   }
 
   @Serializable
+  data object LibraryHealth : Compose {
+    override val trackingName: String
+      get() = "LibraryHealth"
+  }
+
+  @Serializable
+  data class BookDetails(val bookId: BookId) : Compose {
+    override val trackingName: String
+      get() = "BookDetails"
+  }
+
+  @Serializable
   data object DeveloperSettings : Compose {
     override val trackingName: String
       get() = "DeveloperSettings"

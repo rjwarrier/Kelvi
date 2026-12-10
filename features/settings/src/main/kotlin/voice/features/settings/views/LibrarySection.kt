@@ -30,6 +30,7 @@ internal fun LibrarySection(
   onAudiobookshelfClick: () -> Unit,
   onUseGridChange: (Boolean) -> Unit,
   modifier: Modifier = Modifier,
+  onHealthClick: () -> Unit = {},
 ) {
   SettingsIsland(
     title = stringResource(StringsR.string.settings_library_title),
@@ -72,6 +73,11 @@ internal fun LibrarySection(
       },
     )
     Spacer(Modifier.height(12.dp))
+    IslandRow(
+      title = stringResource(StringsR.string.library_health_title),
+      onClick = onHealthClick,
+      leading = { SettingsIcon(UiR.drawable.ic_done) },
+    )
     FlowRow(
       modifier = Modifier.padding(horizontal = IslandContentPadding).selectableGroup(),
       horizontalArrangement = Arrangement.spacedBy(8.dp),

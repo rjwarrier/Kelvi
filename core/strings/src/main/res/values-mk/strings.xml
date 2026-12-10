@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">Продолжи со слушање</string>
     <string name="widget.sleep_timer.stops_at">Запира во %1$s</string>
     <string name="library.add_book">Додај книга</string>
+    <string name="library_health_title">Проверка на библиотеката</string>
+    <string name="library_health_missing">Недостапни датотеки</string>
+    <string name="library_health_duplicates">Можни дупликати</string>
+    <string name="library_health_clear">Нема проблеми со локалните датотеки.</string>
+    <string name="library_health_scan">Скенирај повторно</string>
+    <string name="book_details_title">Детали за книгата</string>
+    <string name="book_details_description">Опис</string>
 </resources>

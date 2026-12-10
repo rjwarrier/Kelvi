@@ -618,4 +618,11 @@
     <string name="widget.shelf.title">Lanjutkan mendengarkan</string>
     <string name="widget.sleep_timer.stops_at">Berhenti pukul %1$s</string>
     <string name="library.add_book">Tambah buku</string>
+    <string name="library_health_title">Periksa pustaka</string>
+    <string name="library_health_missing">Berkas tidak tersedia</string>
+    <string name="library_health_duplicates">Kemungkinan buku duplikat</string>
+    <string name="library_health_clear">Tidak ditemukan masalah berkas lokal.</string>
+    <string name="library_health_scan">Pindai lagi</string>
+    <string name="book_details_title">Detail buku</string>
+    <string name="book_details_description">Deskripsi</string>
 </resources>

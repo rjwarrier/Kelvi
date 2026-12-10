@@ -618,4 +618,11 @@
     <string name="widget.shelf.title">继续收听</string>
     <string name="widget.sleep_timer.stops_at">将于 %1$s 停止</string>
     <string name="library.add_book">添加书籍</string>
+    <string name="library_health_title">检查书库</string>
+    <string name="library_health_missing">不可用的文件</string>
+    <string name="library_health_duplicates">可能重复的书籍</string>
+    <string name="library_health_clear">未发现本地文件问题。</string>
+    <string name="library_health_scan">重新扫描</string>
+    <string name="book_details_title">书籍详情</string>
+    <string name="book_details_description">简介</string>
 </resources>

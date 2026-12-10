@@ -654,4 +654,11 @@
     <string name="widget.shelf.title">தொடர்ந்து கேளுங்கள்</string>
     <string name="widget.sleep_timer.stops_at">%1$s மணிக்கு நிற்கும்</string>
     <string name="library.add_book">புத்தகம் சேர்</string>
+    <string name="library_health_title">நூலகச் சரிபார்ப்பு</string>
+    <string name="library_health_missing">கிடைக்காத கோப்புகள்</string>
+    <string name="library_health_duplicates">ஒரே புத்தகத்தின் நகல்களாக இருக்கலாம்</string>
+    <string name="library_health_clear">உள்ளூர் கோப்புகளில் சிக்கல் இல்லை.</string>
+    <string name="library_health_scan">மீண்டும் தேடு</string>
+    <string name="book_details_title">புத்தக விவரங்கள்</string>
+    <string name="book_details_description">விளக்கம்</string>
 </resources>

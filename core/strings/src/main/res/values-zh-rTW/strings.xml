@@ -618,4 +618,11 @@
     <string name="widget.shelf.title">繼續收聽</string>
     <string name="widget.sleep_timer.stops_at">將於 %1$s 停止</string>
     <string name="library.add_book">新增書籍</string>
+    <string name="library_health_title">檢查書庫</string>
+    <string name="library_health_missing">無法使用的檔案</string>
+    <string name="library_health_duplicates">可能重複的書籍</string>
+    <string name="library_health_clear">未發現本機檔案問題。</string>
+    <string name="library_health_scan">重新掃描</string>
+    <string name="book_details_title">書籍詳細資料</string>
+    <string name="book_details_description">簡介</string>
 </resources>

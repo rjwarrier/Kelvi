@@ -690,4 +690,11 @@
     <string name="widget.shelf.title">המשך האזנה</string>
     <string name="widget.sleep_timer.stops_at">ייעצר ב-%1$s</string>
     <string name="library.add_book">הוספת ספר</string>
+    <string name="library_health_title">בדיקת הספרייה</string>
+    <string name="library_health_missing">קבצים לא זמינים</string>
+    <string name="library_health_duplicates">ספרים כפולים אפשריים</string>
+    <string name="library_health_clear">לא נמצאו בעיות בקבצים מקומיים.</string>
+    <string name="library_health_scan">סריקה מחדש</string>
+    <string name="book_details_title">פרטי הספר</string>
+    <string name="book_details_description">תיאור</string>
 </resources>
