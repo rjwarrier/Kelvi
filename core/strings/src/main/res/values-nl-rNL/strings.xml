@@ -522,6 +522,9 @@
     <string name="series.start_book">Beginnen aan boek %s</string>
     <string name="series.up_next">Hierna</string>
     <string name="settings.about.app_version.title">Appversie</string>
+    <string name="settings.about.title">Over</string>
+    <string name="settings.search">Instellingen zoeken</string>
+    <string name="settings.search.no_results">Geen overeenkomende instellingen</string>
     <string name="settings.about.kelvi.tagline">Je luisterboekmaatje</string>
     <string name="settings.about.kelvi.summary">Luisterboeken, bladwijzers, een slaaptimer en inzicht in je luistertijd met Vayana.</string>
     <string name="settings.about.kelvi.source">Broncode</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Schuifbalk op het vergrendelscherm</string>
     <string name="settings.playback.seek_time.summary">Hoe ver terugspoelen en vooruitspoelen springen</string>
     <string name="settings.playback.seek_time.title">Spoelafstand</string>
-    <string name="settings.subtitle">Maak Voice helemaal van jou</string>
     <string name="settings.support.faq.title">Veelgestelde vragen</string>
     <string name="settings.support.get_support.title">Ondersteuning vragen</string>
     <string name="settings.support.report_issue.title">Probleem melden</string>

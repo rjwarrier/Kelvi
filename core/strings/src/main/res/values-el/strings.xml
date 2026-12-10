@@ -522,6 +522,9 @@
     <string name="series.start_book">Έναρξη βιβλίου %s</string>
     <string name="series.up_next">Επόμενο</string>
     <string name="settings.about.app_version.title">Έκδοση εφαρμογής</string>
+    <string name="settings.about.title">Σχετικά</string>
+    <string name="settings.search">Αναζήτηση στις ρυθμίσεις</string>
+    <string name="settings.search.no_results">Δεν βρέθηκαν αντίστοιχες ρυθμίσεις</string>
     <string name="settings.about.kelvi.tagline">Η παρέα σας στα ηχητικά βιβλία</string>
     <string name="settings.about.kelvi.summary">Ηχητικά βιβλία, σελιδοδείκτες, χρονοδιακόπτης ύπνου και στατιστικά ακρόασης με το Vayana.</string>
     <string name="settings.about.kelvi.source">Πηγαίος κώδικας</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Ρυθμιστικό οθόνης κλειδώματος</string>
     <string name="settings.playback.seek_time.summary">Πόσο μακριά πηγαίνουν η επαναφορά και η γρήγορη προώθηση</string>
     <string name="settings.playback.seek_time.title">Χρονική μετακίνηση</string>
-    <string name="settings.subtitle">Κάντε το Voice δικό σας</string>
     <string name="settings.support.faq.title">Συχνές ερωτήσεις</string>
     <string name="settings.support.get_support.title">Βοήθεια</string>
     <string name="settings.support.report_issue.title">Αναφορά προβλήματος</string>

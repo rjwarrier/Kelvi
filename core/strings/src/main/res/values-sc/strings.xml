@@ -522,6 +522,9 @@
     <string name="series.start_book">Incumintza su libru %s</string>
     <string name="series.up_next">A pustis</string>
     <string name="settings.about.app_version.title">Versione de s\'aplicatzione</string>
+    <string name="settings.about.title">Informatziones</string>
+    <string name="settings.search">Chirca in sas cunfiguratziones</string>
+    <string name="settings.search.no_results">Peruna cunfiguratzione currispondente</string>
     <string name="settings.about.kelvi.tagline">Su cumpàngiu tuo pro sos audiolibros</string>
     <string name="settings.about.kelvi.summary">Audiolibros, sinnalibros, temporizadore de suspensione e istatìsticas de ascurtu cun Vayana.</string>
     <string name="settings.about.kelvi.source">Còdighe</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Cursore in s\'ischermu de blocu</string>
     <string name="settings.playback.seek_time.summary">Cantu brincant su torrare in segus e s\'andare a in antis</string>
     <string name="settings.playback.seek_time.title">Tempus de brincare</string>
-    <string name="settings.subtitle">Cunfigura Voice a gèniu tuo</string>
     <string name="settings.support.faq.title">Preguntas fitianas</string>
     <string name="settings.support.get_support.title">Pedi agiudu</string>
     <string name="settings.support.report_issue.title">Sinnala unu problema</string>

@@ -522,6 +522,9 @@
     <string name="series.start_book">पुस्तक %s शुरू करें</string>
     <string name="series.up_next">अगली पुस्तक</string>
     <string name="settings.about.app_version.title">ऐप संस्करण</string>
+    <string name="settings.about.title">परिचय</string>
+    <string name="settings.search">सेटिंग्स खोजें</string>
+    <string name="settings.search.no_results">कोई मेल खाती सेटिंग नहीं मिली</string>
     <string name="settings.about.kelvi.tagline">ऑडियोबुक के लिए आपका साथी</string>
     <string name="settings.about.kelvi.summary">Vayana के साथ ऑडियोबुक, बुकमार्क, स्लीप टाइमर और सुनने के आँकड़े।</string>
     <string name="settings.about.kelvi.source">स्रोत कोड</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">लॉक स्क्रीन स्लाइडर</string>
     <string name="settings.playback.seek_time.summary">रिवाइंड और फ़ास्ट फ़ॉरवर्ड कितनी दूर जाते हैं</string>
     <string name="settings.playback.seek_time.title">जंप की अवधि</string>
-    <string name="settings.subtitle">Voice को अपना बनाएँ</string>
     <string name="settings.support.faq.title">आम सवाल</string>
     <string name="settings.support.get_support.title">सहायता प्राप्त करें</string>
     <string name="settings.support.report_issue.title">समस्या की रिपोर्ट करें</string>

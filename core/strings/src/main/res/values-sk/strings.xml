@@ -594,6 +594,9 @@
     <string name="series.start_book">Začať knihu %s</string>
     <string name="series.up_next">Nasleduje</string>
     <string name="settings.about.app_version.title">Verzia aplikácie</string>
+    <string name="settings.about.title">O aplikácii</string>
+    <string name="settings.search">Hľadať v nastaveniach</string>
+    <string name="settings.search.no_results">Žiadne zodpovedajúce nastavenia</string>
     <string name="settings.about.kelvi.tagline">Váš spoločník pri audioknihách</string>
     <string name="settings.about.kelvi.summary">Audioknihy, záložky, časovač spánku a prehľady počúvania s aplikáciou Vayana.</string>
     <string name="settings.about.kelvi.source">Zdrojový kód</string>
@@ -639,7 +642,6 @@
     <string name="settings.playback.lock_screen_slider.title">Posúvač na uzamknutej obrazovke</string>
     <string name="settings.playback.seek_time.summary">Ako ďaleko skáče pretáčanie dozadu a dopredu</string>
     <string name="settings.playback.seek_time.title">Preskočiť o</string>
-    <string name="settings.subtitle">Prispôsobte si Voice</string>
     <string name="settings.support.faq.title">Často kladené otázky</string>
     <string name="settings.support.get_support.title">Podpora</string>
     <string name="settings.support.report_issue.title">Nahlásiť problém</string>

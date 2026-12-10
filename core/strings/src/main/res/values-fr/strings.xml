@@ -558,6 +558,9 @@
     <string name="series.start_book">Commencer le livre %s</string>
     <string name="series.up_next">À suivre</string>
     <string name="settings.about.app_version.title">Version de l\'application</string>
+    <string name="settings.about.title">À propos</string>
+    <string name="settings.search">Rechercher dans les paramètres</string>
+    <string name="settings.search.no_results">Aucun paramètre correspondant</string>
     <string name="settings.about.kelvi.tagline">Votre compagnon de livres audio</string>
     <string name="settings.about.kelvi.summary">Livres audio, marque-pages, minuterie de mise en veille et statistiques d\'écoute avec Vayana.</string>
     <string name="settings.about.kelvi.source">Code source</string>
@@ -603,7 +606,6 @@
     <string name="settings.playback.lock_screen_slider.title">Curseur sur l\'écran de verrouillage</string>
     <string name="settings.playback.seek_time.summary">De combien le retour et l\'avance rapide sautent</string>
     <string name="settings.playback.seek_time.title">Durée du saut</string>
-    <string name="settings.subtitle">Faites de Voice le vôtre</string>
     <string name="settings.support.faq.title">FAQ</string>
     <string name="settings.support.get_support.title">Obtenir de l\'aide</string>
     <string name="settings.support.report_issue.title">Signaler un problème</string>

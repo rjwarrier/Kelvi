@@ -558,6 +558,9 @@
     <string name="series.start_book">התחלת ספר %s</string>
     <string name="series.up_next">הבא בתור</string>
     <string name="settings.about.app_version.title">גרסת יישום</string>
+    <string name="settings.about.title">על היישום</string>
+    <string name="settings.search">חיפוש בהגדרות</string>
+    <string name="settings.search.no_results">לא נמצאו הגדרות תואמות</string>
     <string name="settings.about.kelvi.tagline">השותף שלכם לספרי שמע</string>
     <string name="settings.about.kelvi.summary">ספרי שמע, סימניות, טיימר שינה ונתוני האזנה עם Vayana.</string>
     <string name="settings.about.kelvi.source">קוד מקור</string>
@@ -603,7 +606,6 @@
     <string name="settings.playback.lock_screen_slider.title">פס ההתקדמות במסך הנעילה</string>
     <string name="settings.playback.seek_time.summary">כמה רחוק מדלגים בהרצה אחורה וקדימה</string>
     <string name="settings.playback.seek_time.title">משך הדילוג</string>
-    <string name="settings.subtitle">הפכו את Voice לשלכם</string>
     <string name="settings.support.faq.title">שאלות נפוצות</string>
     <string name="settings.support.get_support.title">תמיכה</string>
     <string name="settings.support.report_issue.title">דיווח על תקלה</string>

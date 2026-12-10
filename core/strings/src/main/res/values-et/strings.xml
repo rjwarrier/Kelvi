@@ -522,6 +522,9 @@
     <string name="series.start_book">Alusta raamatut %s</string>
     <string name="series.up_next">Järgmisena</string>
     <string name="settings.about.app_version.title">Rakenduse versioon</string>
+    <string name="settings.about.title">Teave</string>
+    <string name="settings.search">Otsi seadetest</string>
+    <string name="settings.search.no_results">Vastavaid seadeid pole</string>
     <string name="settings.about.kelvi.tagline">Sinu audioraamatukaaslane</string>
     <string name="settings.about.kelvi.summary">Audioraamatud, järjehoidjad, unetaimer ja ülevaade kuulamisest Vayanaga.</string>
     <string name="settings.about.kelvi.source">Lähtekood</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Liugur lukustuskuval</string>
     <string name="settings.playback.seek_time.summary">Kui kaugele tagasi- ja edasikerimine hüppavad</string>
     <string name="settings.playback.seek_time.title">Kerimise samm</string>
-    <string name="settings.subtitle">Tee Voice enda omaks</string>
     <string name="settings.support.faq.title">KKK</string>
     <string name="settings.support.get_support.title">Küsi abi</string>
     <string name="settings.support.report_issue.title">Teata veast</string>

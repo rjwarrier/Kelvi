@@ -522,6 +522,9 @@
     <string name="series.start_book">Aloita kirja %s</string>
     <string name="series.up_next">Seuraavaksi</string>
     <string name="settings.about.app_version.title">Sovelluksen versio</string>
+    <string name="settings.about.title">Tietoja</string>
+    <string name="settings.search">Hae asetuksia</string>
+    <string name="settings.search.no_results">Ei vastaavia asetuksia</string>
     <string name="settings.about.kelvi.tagline">Äänikirjakumppanisi</string>
     <string name="settings.about.kelvi.summary">Äänikirjat, kirjanmerkit, uniajastin ja kuuntelutilastot Vayanan kanssa.</string>
     <string name="settings.about.kelvi.source">Lähdekoodi</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Lukitusnäytön liukusäädin</string>
     <string name="settings.playback.seek_time.summary">Kuinka pitkälle taakse- ja eteenpäinkelaus hyppäävät</string>
     <string name="settings.playback.seek_time.title">Siirtymän pituus</string>
-    <string name="settings.subtitle">Tee Voicesta omasi</string>
     <string name="settings.support.faq.title">UKK</string>
     <string name="settings.support.get_support.title">Hanki apua</string>
     <string name="settings.support.report_issue.title">Ilmoita ongelmasta</string>

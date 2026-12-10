@@ -522,6 +522,9 @@
     <string name="series.start_book">Kitap %s ile başla</string>
     <string name="series.up_next">Sıradaki</string>
     <string name="settings.about.app_version.title">Uygulama sürümü</string>
+    <string name="settings.about.title">Hakkında</string>
+    <string name="settings.search">Ayarlarda ara</string>
+    <string name="settings.search.no_results">Eşleşen ayar yok</string>
     <string name="settings.about.kelvi.tagline">Sesli kitap arkadaşınız</string>
     <string name="settings.about.kelvi.summary">Sesli kitaplar, yer imleri, uyku zamanlayıcısı ve Vayana ile dinleme istatistikleri.</string>
     <string name="settings.about.kelvi.source">Kaynak kodu</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Kilit ekranı kaydırıcısı</string>
     <string name="settings.playback.seek_time.summary">Geri ve ileri sarmanın ne kadar atlayacağı</string>
     <string name="settings.playback.seek_time.title">Atlama süresi</string>
-    <string name="settings.subtitle">Voice\'u kendinize göre ayarlayın</string>
     <string name="settings.support.faq.title">SSS</string>
     <string name="settings.support.get_support.title">Yardım al</string>
     <string name="settings.support.report_issue.title">Sorun bildir</string>

@@ -2,14 +2,21 @@
 
 package voice.features.settings.views
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -21,9 +28,11 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -32,8 +41,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -46,17 +56,11 @@ import dev.zacsweers.metro.IntoSet
 import dev.zacsweers.metro.Provides
 import voice.core.common.rootGraphAs
 import voice.core.strings.R as StringsR
-import voice.core.ui.AuroraBackground
 import voice.core.ui.ConfettiState
-import voice.core.ui.EntranceState
 import voice.core.ui.MaxContentWidth
 import voice.core.ui.R as UiR
 import voice.core.ui.VoiceTheme
-import voice.core.ui.entrance
-import voice.core.ui.plus
-import voice.core.ui.rememberAnimationClock
 import voice.core.ui.rememberConfettiState
-import voice.core.ui.rememberEntranceState
 import voice.features.settings.SettingsListener
 import voice.features.settings.SettingsViewEffect
 import voice.features.settings.SettingsViewModel
@@ -77,47 +81,73 @@ private fun SettingsPreview() {
 }
 
 @Composable
-private fun Settings(
+internal fun Settings(
   viewState: SettingsViewState?,
   listener: SettingsListener,
   confetti: ConfettiState = rememberConfettiState(),
   snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-  val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-  val clock = rememberAnimationClock(running = true)
-  var entered by rememberSaveable { mutableStateOf(false) }
-  // the sections float in once the settings are read
-  val entrance = if (viewState != null) rememberEntranceState(animate = !entered) else null
-  LaunchedEffect(entrance) { if (entrance != null) entered = true }
-  Box(Modifier.fillMaxSize()) {
-    AuroraBackground(
-      clock = { clock.value },
-      showStars = false,
-      modifier = Modifier.fillMaxSize(),
-    )
+  var selectedName by rememberSaveable { mutableStateOf<String?>(null) }
+  var query by rememberSaveable { mutableStateOf("") }
+  val focus = LocalFocusManager.current
+  val selectedPage = SettingsPage.entries.firstOrNull { it.name == selectedName }
+  val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+  BoxWithConstraints(Modifier.fillMaxSize()) {
+    val wide = maxWidth >= 840.dp
+    val detail = selectedPage ?: SettingsPage.Appearance
+    BackHandler(enabled = !wide && selectedPage != null) { selectedName = null }
     Scaffold(
       modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-      containerColor = Color.Transparent,
+      containerColor = MaterialTheme.colorScheme.surface,
       contentColor = MaterialTheme.colorScheme.onSurface,
-      snackbarHost = {
-        SnackbarHost(hostState = snackbarHostState)
-      },
+      snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
       topBar = {
         SettingsTopBar(
+          title =
+            stringResource(
+              if (wide || selectedPage == null) StringsR.string.settings_action_open
+              else selectedPage.title,
+            ),
           scrollBehavior = scrollBehavior,
-          onClose = listener::close,
+          onClose = {
+            if (!wide && selectedPage != null) selectedName = null else listener.close()
+          },
         )
       },
     ) { contentPadding ->
-      LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding =
-          contentPadding + PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-      ) {
-        if (viewState != null && entrance != null) {
-          sections(viewState, listener, confetti, entrance)
+      if (viewState == null) {
+        Box(Modifier.fillMaxSize().padding(contentPadding), contentAlignment = Alignment.Center) {
+          CircularProgressIndicator()
+        }
+      } else {
+        Row(Modifier.fillMaxSize().padding(contentPadding)) {
+          if (wide || selectedPage == null) {
+            SettingsHome(
+              query = query,
+              onQueryChange = { query = it },
+              selectedPage = detail.takeIf { wide },
+              onPageSelected = {
+                focus.clearFocus()
+                selectedName = it.name
+              },
+              modifier =
+                if (wide) Modifier.width(340.dp).fillMaxHeight() else Modifier.fillMaxSize(),
+            )
+          }
+          if (wide) VerticalDivider(Modifier.fillMaxHeight())
+          if (wide || selectedPage != null) {
+            key(detail) {
+              LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxHeight().testTag("settings_detail"),
+                contentPadding =
+                  PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+              ) {
+                sections(viewState, listener, confetti, detail)
+              }
+            }
+          }
         }
       }
     }
@@ -128,99 +158,102 @@ private fun LazyListScope.sections(
   viewState: SettingsViewState,
   listener: SettingsListener,
   confetti: ConfettiState,
-  entrance: EntranceState,
+  page: SettingsPage,
 ) {
-  var index = 0
   fun section(
     key: String,
     content: @Composable (Modifier) -> Unit,
   ) {
-    // the entrance is over by the time later sections are scrolled to, so they share the last delay
-    val entranceIndex = minOf(index++, 6)
     item(key = key) {
       content(
-        Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().entrance(entrance, entranceIndex),
+        Modifier.widthIn(max = MaxContentWidth).fillMaxWidth(),
       )
     }
   }
-  section("library") { modifier ->
-    LibrarySection(
-      modifier = modifier,
-      folderNames = viewState.folderNames,
-      foldersWithoutAccess = viewState.foldersWithoutAccess,
-      audiobookshelfServer = viewState.audiobookshelfServer,
-      useGrid = viewState.useGrid,
-      onFoldersClick = listener::openFolderPicker,
-      onAudiobookshelfClick = listener::openAudiobookshelf,
-      onUseGridChange = listener::setUseGrid,
-    )
-  }
-  section("support") { modifier ->
-    SupportCard(
-      modifier = modifier,
-      badge = viewState.supporterBadge,
-      supporterSince = viewState.supporterSince,
-      onClick = listener::openSupportVoice,
-    )
-  }
-  section("appearance") { modifier ->
-    AppearanceSection(
-      modifier = modifier,
-      themeMode = viewState.themeMode,
-      themeColorScheme = viewState.themeColorScheme,
-      pureBlack = viewState.pureBlack,
-      coverColors = viewState.coverColors,
-      dynamicColorAvailable = viewState.dynamicColorAvailable,
-      onThemeModeSelect = listener::setThemeMode,
-      onThemeColorSchemeSelect = listener::setThemeColorScheme,
-      onPureBlackToggle = listener::togglePureBlack,
-      onCoverColorsToggle = listener::toggleCoverColors,
-    )
-  }
-  section("listening") { modifier ->
-    ListeningSection(
-      modifier = modifier,
-      seekTime = viewState.seekTime,
-      autoRewind = viewState.autoRewind,
-      onSeekTimeChange = listener::seekAmountChanged,
-      onSeekTimeStep = listener::seekAmountStepped,
-      onAutoRewindChange = listener::autoRewindAmountChanged,
-      onAutoRewindStep = listener::autoRewindAmountStepped,
-      lockScreenSlider = viewState.lockScreenSlider,
-      onLockScreenSliderToggle = listener::toggleLockScreenSlider,
-    )
-  }
-  section("sleepTimer") { modifier ->
-    AutoSleepTimerSection(
-      modifier = modifier,
-      viewState = viewState.autoSleepTimer,
-      themeColorScheme = viewState.themeColorScheme,
-      onEnabledChange = listener::setAutoSleepTimer,
-      onStartChange = listener::setAutoSleepTimerStart,
-      onEndChange = listener::setAutoSleepTimerEnd,
-    )
-  }
-  section("help") { modifier ->
-    HelpSection(
-      modifier = modifier,
-      showAnalytics = viewState.showAnalyticSetting,
-      analyticsEnabled = viewState.analyticsEnabled,
-      onFaqClick = listener::openFaq,
-      onGetHelpClick = listener::getSupport,
-      onReportClick = listener::openBugReport,
-      onSuggestClick = listener::suggestIdea,
-      onAnalyticsToggle = listener::toggleAnalytics,
-    )
-  }
-  section("about") { modifier ->
-    AboutFooter(
-      modifier = modifier,
-      appVersion = viewState.appVersion,
-      confetti = confetti,
-      onClick = listener::onAppVersionClick,
-    )
-  }
-  if (viewState.showDeveloperMenu) {
+  if (page == SettingsPage.Library)
+    section("library") { modifier ->
+      LibrarySection(
+        modifier = modifier,
+        folderNames = viewState.folderNames,
+        foldersWithoutAccess = viewState.foldersWithoutAccess,
+        audiobookshelfServer = viewState.audiobookshelfServer,
+        useGrid = viewState.useGrid,
+        onFoldersClick = listener::openFolderPicker,
+        onAudiobookshelfClick = listener::openAudiobookshelf,
+        onUseGridChange = listener::setUseGrid,
+      )
+    }
+  if (page == SettingsPage.Help)
+    section("support") { modifier ->
+      SupportCard(
+        modifier = modifier,
+        badge = viewState.supporterBadge,
+        supporterSince = viewState.supporterSince,
+        onClick = listener::openSupportVoice,
+      )
+    }
+  if (page == SettingsPage.Appearance)
+    section("appearance") { modifier ->
+      AppearanceSection(
+        modifier = modifier,
+        themeMode = viewState.themeMode,
+        themeColorScheme = viewState.themeColorScheme,
+        pureBlack = viewState.pureBlack,
+        coverColors = viewState.coverColors,
+        dynamicColorAvailable = viewState.dynamicColorAvailable,
+        onThemeModeSelect = listener::setThemeMode,
+        onThemeColorSchemeSelect = listener::setThemeColorScheme,
+        onPureBlackToggle = listener::togglePureBlack,
+        onCoverColorsToggle = listener::toggleCoverColors,
+      )
+    }
+  if (page == SettingsPage.Listening)
+    section("listening") { modifier ->
+      ListeningSection(
+        modifier = modifier,
+        seekTime = viewState.seekTime,
+        autoRewind = viewState.autoRewind,
+        onSeekTimeChange = listener::seekAmountChanged,
+        onSeekTimeStep = listener::seekAmountStepped,
+        onAutoRewindChange = listener::autoRewindAmountChanged,
+        onAutoRewindStep = listener::autoRewindAmountStepped,
+        lockScreenSlider = viewState.lockScreenSlider,
+        onLockScreenSliderToggle = listener::toggleLockScreenSlider,
+      )
+    }
+  if (page == SettingsPage.SleepTimer)
+    section("sleepTimer") { modifier ->
+      AutoSleepTimerSection(
+        modifier = modifier,
+        viewState = viewState.autoSleepTimer,
+        onEnabledChange = listener::setAutoSleepTimer,
+        onStartChange = listener::setAutoSleepTimerStart,
+        onEndChange = listener::setAutoSleepTimerEnd,
+      )
+    }
+  if (page == SettingsPage.Help)
+    section("help") { modifier ->
+      HelpSection(
+        modifier = modifier,
+        showAnalytics = viewState.showAnalyticSetting,
+        analyticsEnabled = viewState.analyticsEnabled,
+        onFaqClick = listener::openFaq,
+        onGetHelpClick = listener::getSupport,
+        onReportClick = listener::openBugReport,
+        onSuggestClick = listener::suggestIdea,
+        onAnalyticsToggle = listener::toggleAnalytics,
+      )
+    }
+  if (page == SettingsPage.About)
+    section("about") { modifier ->
+      AboutFooter(
+        modifier = modifier,
+        appVersion = viewState.appVersion,
+        confetti = confetti,
+        onClick = listener::onAppVersionClick,
+      )
+    }
+  if (page == SettingsPage.About && viewState.showDeveloperMenu) {
     section("developerMenu") { modifier ->
       DeveloperMenuItem(
         modifier = modifier,
@@ -232,15 +265,16 @@ private fun LazyListScope.sections(
 
 @Composable
 private fun SettingsTopBar(
+  title: String,
   scrollBehavior: TopAppBarScrollBehavior,
   onClose: () -> Unit,
 ) {
   LargeFlexibleTopAppBar(
     title = {
-      Text(stringResource(StringsR.string.settings_action_open))
+      Text(title)
     },
     subtitle = {
-      Text(stringResource(StringsR.string.settings_subtitle))
+      Text(stringResource(StringsR.string.settings_about_kelvi_name))
     },
     navigationIcon = {
       IconButton(onClick = onClose) {
@@ -252,7 +286,7 @@ private fun SettingsTopBar(
     },
     colors =
       TopAppBarDefaults.topAppBarColors(
-        containerColor = Color.Transparent,
+        containerColor = MaterialTheme.colorScheme.surface,
         scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
       ),
     scrollBehavior = scrollBehavior,

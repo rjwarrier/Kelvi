@@ -36,8 +36,8 @@ internal fun SupportCard(
     onClick = onClick,
     modifier = modifier.fillMaxWidth(),
     shape = MaterialTheme.shapes.extraLargeIncreased,
-    color = MaterialTheme.colorScheme.tertiary,
-    contentColor = MaterialTheme.colorScheme.onTertiary,
+    color = MaterialTheme.colorScheme.surfaceContainerLow,
+    contentColor = MaterialTheme.colorScheme.onSurface,
   ) {
     Row(
       modifier = Modifier.padding(20.dp),

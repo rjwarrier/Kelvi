@@ -8,6 +8,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 
+private val InterfaceFont =
+  FontFamily(
+    listOf(300, 400, 500, 600, 700, 800).map { weight ->
+      Font(
+        resId = R.font.jetbrains_mono,
+        weight = FontWeight(weight),
+        variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
+      )
+    },
+  )
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 internal val VoiceTypography: Typography =
   Typography().run {
@@ -19,6 +30,14 @@ internal val VoiceTypography: Typography =
       headlineMedium = headlineMedium.bookText(),
       headlineSmall = headlineSmall.bookText(),
       titleLarge = titleLarge.bookText(),
+      titleMedium = titleMedium.bookText(),
+      titleSmall = titleSmall.bookText(),
+      bodyLarge = bodyLarge.bookText(),
+      bodyMedium = bodyMedium.bookText(),
+      bodySmall = bodySmall.bookText(),
+      labelLarge = labelLarge.bookText(),
+      labelMedium = labelMedium.bookText(),
+      labelSmall = labelSmall.bookText(),
       displayLargeEmphasized = displayLargeEmphasized.bookText(),
       displayMediumEmphasized = displayMediumEmphasized.bookText(),
       displaySmallEmphasized = displaySmallEmphasized.bookText(),
@@ -26,24 +45,15 @@ internal val VoiceTypography: Typography =
       headlineMediumEmphasized = headlineMediumEmphasized.bookText(),
       headlineSmallEmphasized = headlineSmallEmphasized.bookText(),
       titleLargeEmphasized = titleLargeEmphasized.bookText(),
+      titleMediumEmphasized = titleMediumEmphasized.bookText(),
+      titleSmallEmphasized = titleSmallEmphasized.bookText(),
+      bodyLargeEmphasized = bodyLargeEmphasized.bookText(),
+      bodyMediumEmphasized = bodyMediumEmphasized.bookText(),
+      bodySmallEmphasized = bodySmallEmphasized.bookText(),
+      labelLargeEmphasized = labelLargeEmphasized.bookText(),
+      labelMediumEmphasized = labelMediumEmphasized.bookText(),
+      labelSmallEmphasized = labelSmallEmphasized.bookText(),
     )
   }
 
-// For the words that come from the book, like its title, author, chapters and bookmarks.
-fun TextStyle.bookText(): TextStyle =
-  copy(
-    fontFamily =
-      FontFamily(
-        listOf(400, 500, 600, 700).map { weight ->
-          Font(
-            resId = R.font.literata,
-            weight = FontWeight(weight),
-            variationSettings =
-              FontVariation.Settings(
-                FontVariation.weight(weight),
-                FontVariation.opticalSizing(fontSize),
-              ),
-          )
-        },
-      ),
-  )
+fun TextStyle.bookText(): TextStyle = copy(fontFamily = InterfaceFont)

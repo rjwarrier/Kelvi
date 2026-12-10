@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -18,7 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -30,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -83,16 +80,9 @@ internal fun PlaybackCover(
       animationSpec = spring(dampingRatio = 0.7F, stiffness = Spring.StiffnessLow),
       label = "coverCorner",
     )
-  val elevation by
-    animateDpAsState(
-      targetValue = if (playing) 28.dp else 4.dp,
-      animationSpec = spring(stiffness = Spring.StiffnessVeryLow),
-      label = "coverElevation",
-    )
   // percentage corners scale with the cover, so they stay consistent during shared element
   // transitions
   val shape = RoundedCornerShape(PercentCornerSize(cornerPercent))
-  val glow = MaterialTheme.colorScheme.primary
 
   val offsetX = remember { Animatable(0F) }
   var width by remember { mutableIntStateOf(1) }
@@ -172,12 +162,7 @@ internal fun PlaybackCover(
         },
   ) {
     AsyncImage(
-      modifier =
-        Modifier.fillMaxSize()
-          .sharedCoverElementModifier(bookId)
-          // the glow is part of the shared content so it travels with the cover
-          .shadow(elevation = elevation, shape = shape, ambientColor = glow, spotColor = glow)
-          .clip(shape),
+      modifier = Modifier.fillMaxSize().sharedCoverElementModifier(bookId).clip(shape),
       contentScale = ContentScale.Crop,
       model = rememberFullSizeCoverRequest(cover),
       error = painterResource(id = UiR.drawable.album_art),

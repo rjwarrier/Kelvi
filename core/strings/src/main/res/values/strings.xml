@@ -891,6 +891,12 @@
     <string name="series.up_next">Up next</string>
     <!-- Settings about row showing the app version. -->
     <string name="settings.about.app_version.title">App version</string>
+    <!-- Settings category containing app information, credits and source links. -->
+    <string name="settings.about.title">About</string>
+    <!-- Search field on the settings category screen. -->
+    <string name="settings.search">Search settings</string>
+    <!-- Empty result when no settings category matches the search. -->
+    <string name="settings.search.no_results">No matching settings</string>
     <string name="settings.about.kelvi.name" translatable="false">Kelvi</string>
     <!-- Short description below the Kelvi name in About. -->
     <string name="settings.about.kelvi.tagline">Your audiobook companion</string>
@@ -985,8 +991,6 @@
     <string name="settings.playback.seek_time.summary">How far rewind and fast forward jump</string>
     <!-- Title for the setting that controls skip-forward and rewind duration. -->
     <string name="settings.playback.seek_time.title">Skip amount</string>
-    <!-- Playful subtitle below the settings title. -->
-    <string name="settings.subtitle">Make Voice yours</string>
     <!-- Settings support row for opening the FAQ. -->
     <string name="settings.support.faq.title">FAQ</string>
     <!-- Settings support row for getting help. -->

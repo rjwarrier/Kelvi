@@ -5,15 +5,12 @@ package voice.features.settings.views.sleeptimer
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -27,7 +24,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,15 +42,12 @@ import androidx.compose.ui.unit.sp
 import androidx.graphics.shapes.RoundedPolygon
 import java.time.LocalTime
 import voice.core.strings.R as StringsR
-import voice.core.ui.AuroraBackground
-import voice.core.ui.NightTheme
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
-import voice.core.ui.ThemeColorScheme
 import voice.core.ui.VoiceTheme
-import voice.core.ui.rememberAnimationClock
 import voice.features.settings.SettingsViewState
 import voice.features.settings.views.IslandSwitchRow
+import voice.features.settings.views.SettingsIcon
 import voice.features.settings.views.TimePickerDialog
 
 /**
@@ -63,97 +56,65 @@ import voice.features.settings.views.TimePickerDialog
 @Composable
 internal fun AutoSleepTimerSection(
   viewState: SettingsViewState.AutoSleepTimerViewState,
-  themeColorScheme: ThemeColorScheme,
   onEnabledChange: (Boolean) -> Unit,
   onStartChange: (LocalTime) -> Unit,
   onEndChange: (LocalTime) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val night = viewState.enabled
-  NightTheme(themeColorScheme = themeColorScheme, night = night) {
-    // read while drawing, so fading doesn't recompose everything with every frame
-    val skyAlpha =
-      animateFloatAsState(
-        targetValue = if (night) 1F else 0F,
-        animationSpec = tween(durationMillis = 1200),
-        label = "skyAlpha",
+  val enabled = viewState.enabled
+  val formatter = rememberLocalTimeFormatter()
+  Surface(
+    modifier = modifier.fillMaxWidth(),
+    shape = MaterialTheme.shapes.extraLarge,
+    color = MaterialTheme.colorScheme.surfaceContainerLow,
+    contentColor = MaterialTheme.colorScheme.onSurface,
+  ) {
+    Column(Modifier.padding(vertical = 12.dp)) {
+      IslandSwitchRow(
+        title = stringResource(StringsR.string.settings_auto_sleep_timer_title),
+        checked = enabled,
+        onCheckedChange = onEnabledChange,
+        leading = { SettingsIcon(UiR.drawable.ic_bedtime) },
+        summary = {
+          Text(
+            stringResource(
+              StringsR.string.settings_auto_sleep_timer_summary,
+              formatter.format(viewState.startTime),
+              formatter.format(viewState.endTime),
+            ),
+          )
+        },
       )
-    val showSky by remember { derivedStateOf { skyAlpha.value > 0F } }
-    val clock = rememberAnimationClock(running = night)
-    Surface(
-      modifier = modifier.fillMaxWidth(),
-      shape = MaterialTheme.shapes.extraLargeIncreased,
-      color = MaterialTheme.colorScheme.surfaceContainerHigh,
-      contentColor = MaterialTheme.colorScheme.onSurface,
-    ) {
-      Box {
-        if (showSky) {
-          AuroraBackground(
-            clock = { clock.value },
-            showStars = night,
-            modifier = Modifier.matchParentSize().graphicsLayer { alpha = skyAlpha.value },
-            starInsets = WindowInsets(0),
-          )
-        }
-        Column(Modifier.padding(vertical = 12.dp)) {
-          val timeFormatter = rememberLocalTimeFormatter()
-          IslandSwitchRow(
-            title = stringResource(StringsR.string.settings_auto_sleep_timer_title),
-            titleStyle = MaterialTheme.typography.titleLargeEmphasized,
-            checked = night,
-            onCheckedChange = onEnabledChange,
-            leading = {
-              ShapedIcon(
-                icon = UiR.drawable.ic_bedtime,
-                shape = MaterialShapes.Cookie7Sided,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-              )
-            },
-            summary = {
-              Text(
-                stringResource(
-                  StringsR.string.settings_auto_sleep_timer_summary,
-                  timeFormatter.format(viewState.startTime),
-                  timeFormatter.format(viewState.endTime),
-                ),
-              )
-            },
-          )
-          Spacer(Modifier.height(8.dp))
-          Row(
-            modifier = Modifier.padding(horizontal = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-          ) {
-            TimeTile(
-              modifier = Modifier.weight(1F),
-              icon = UiR.drawable.ic_bedtime,
-              shape = MaterialShapes.Circle,
-              iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
-              iconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-              time = viewState.startTime,
-              label = stringResource(StringsR.string.settings_auto_sleep_timer_start_label),
-              enabled = night,
-              onTimeChange = onStartChange,
-            )
-            TimeTile(
-              modifier = Modifier.weight(1F),
-              icon = UiR.drawable.ic_light_mode,
-              shape = MaterialShapes.Sunny,
-              iconContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-              iconContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-              time = viewState.endTime,
-              label = stringResource(StringsR.string.settings_auto_sleep_timer_end_label),
-              enabled = night,
-              onTimeChange = onEndChange,
-            )
-          }
-          AnimatedVisibility(visible = night) {
-            ShakeHint()
-          }
-          Spacer(Modifier.height(12.dp))
-        }
+      Spacer(Modifier.height(12.dp))
+      Row(
+        Modifier.padding(horizontal = 24.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+      ) {
+        TimeTile(
+          modifier = Modifier.weight(1F),
+          icon = UiR.drawable.ic_bedtime,
+          shape = MaterialShapes.Cookie7Sided,
+          iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
+          iconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+          time = viewState.startTime,
+          label = stringResource(StringsR.string.settings_auto_sleep_timer_start_label),
+          enabled = enabled,
+          onTimeChange = onStartChange,
+        )
+        TimeTile(
+          modifier = Modifier.weight(1F),
+          icon = UiR.drawable.ic_light_mode,
+          shape = MaterialShapes.Sunny,
+          iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
+          iconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+          time = viewState.endTime,
+          label = stringResource(StringsR.string.settings_auto_sleep_timer_end_label),
+          enabled = enabled,
+          onTimeChange = onEndChange,
+        )
       }
+      AnimatedVisibility(enabled) { ShakeHint() }
+      Spacer(Modifier.height(12.dp))
     }
   }
 }
@@ -182,7 +143,7 @@ private fun TimeTile(
       modifier
         .graphicsLayer { this.alpha = alpha }
         .clip(MaterialTheme.shapes.largeIncreased)
-        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.8F))
+        .background(MaterialTheme.colorScheme.surfaceContainer)
         .clickable(
           enabled = enabled,
           onClickLabel = label,
@@ -249,7 +210,6 @@ private fun AutoSleepTimerSectionPreview() {
   VoiceTheme {
     AutoSleepTimerSection(
       viewState = SettingsViewState.AutoSleepTimerViewState.preview().copy(enabled = true),
-      themeColorScheme = ThemeColorScheme.VoiceBlue,
       onEnabledChange = {},
       onStartChange = {},
       onEndChange = {},

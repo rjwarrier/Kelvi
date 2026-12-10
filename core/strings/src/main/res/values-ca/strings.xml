@@ -558,6 +558,9 @@
     <string name="series.start_book">Comença el llibre %s</string>
     <string name="series.up_next">A continuació</string>
     <string name="settings.about.app_version.title">Versió de l\'aplicació</string>
+    <string name="settings.about.title">Quant a</string>
+    <string name="settings.search">Cerca als paràmetres</string>
+    <string name="settings.search.no_results">No hi ha paràmetres coincidents</string>
     <string name="settings.about.kelvi.tagline">La vostra companyia per als audiollibres</string>
     <string name="settings.about.kelvi.summary">Audiollibres, punts de llibre, temporitzador de repòs i estadístiques d\'escolta amb Vayana.</string>
     <string name="settings.about.kelvi.source">Codi font</string>
@@ -603,7 +606,6 @@
     <string name="settings.playback.lock_screen_slider.title">Barra a la pantalla de bloqueig</string>
     <string name="settings.playback.seek_time.summary">Quant salten el rebobinat i l\'avançament ràpid</string>
     <string name="settings.playback.seek_time.title">Durada del salt</string>
-    <string name="settings.subtitle">Deixeu Voice al vostre gust</string>
     <string name="settings.support.faq.title">Preguntes freqüents</string>
     <string name="settings.support.get_support.title">Obtén ajuda</string>
     <string name="settings.support.report_issue.title">Informa d\'un problema</string>

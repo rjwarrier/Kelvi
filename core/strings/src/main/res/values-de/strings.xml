@@ -522,6 +522,9 @@
     <string name="series.start_book">Buch %s anhören</string>
     <string name="series.up_next">Als Nächstes</string>
     <string name="settings.about.app_version.title">App-Version</string>
+    <string name="settings.about.title">Über</string>
+    <string name="settings.search">Einstellungen durchsuchen</string>
+    <string name="settings.search.no_results">Keine passenden Einstellungen</string>
     <string name="settings.about.kelvi.tagline">Dein Begleiter für Hörbücher</string>
     <string name="settings.about.kelvi.summary">Hörbücher, Lesezeichen, Einschlaf-Timer und Einblicke in Deine Hörzeit mit Vayana.</string>
     <string name="settings.about.kelvi.source">Quellcode</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Regler auf dem Sperrbildschirm</string>
     <string name="settings.playback.seek_time.summary">Wie weit Zurück- und Vorspulen springen</string>
     <string name="settings.playback.seek_time.title">Vor- und zurückspulen</string>
-    <string name="settings.subtitle">Mach Voice zu Deinem</string>
     <string name="settings.support.faq.title">Häufige Fragen</string>
     <string name="settings.support.get_support.title">Hilfe erhalten</string>
     <string name="settings.support.report_issue.title">Ein Problem melden</string>

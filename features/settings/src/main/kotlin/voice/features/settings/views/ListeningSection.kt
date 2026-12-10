@@ -106,7 +106,6 @@ internal fun ListeningSection(
   SettingsIsland(
     modifier = modifier,
     title = stringResource(StringsR.string.settings_listening_title),
-    containerColor = MaterialTheme.colorScheme.secondaryContainer,
   ) {
     SecondsSetting(
       title = stringResource(StringsR.string.settings_playback_seek_time_title),

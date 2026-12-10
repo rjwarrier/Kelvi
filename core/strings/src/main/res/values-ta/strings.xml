@@ -522,6 +522,9 @@
     <string name="series.start_book">புத்தகம் %s-ஐத் தொடங்கு</string>
     <string name="series.up_next">அடுத்தது</string>
     <string name="settings.about.app_version.title">பயன்பாட்டு பதிப்பு</string>
+    <string name="settings.about.title">அறிமுகம்</string>
+    <string name="settings.search">அமைப்புகளில் தேடுங்கள்</string>
+    <string name="settings.search.no_results">பொருந்தும் அமைப்புகள் இல்லை</string>
     <string name="settings.about.kelvi.tagline">உங்கள் ஒலிநூல் துணை</string>
     <string name="settings.about.kelvi.summary">ஒலிநூல்கள், புத்தகக்குறிகள், உறக்க நேரக்கருவி மற்றும் Vayana உடன் கேட்கும் புள்ளிவிவரங்கள்.</string>
     <string name="settings.about.kelvi.source">மூலக் குறியீடு</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">பூட்டுத் திரை ஸ்லைடர்</string>
     <string name="settings.playback.seek_time.summary">பின்னோக்கியும் முன்னோக்கியும் எவ்வளவு தாவும்</string>
     <string name="settings.playback.seek_time.title">தாவும் நேரம்</string>
-    <string name="settings.subtitle">Voice-ஐ உங்களுடையதாக்குங்கள்</string>
     <string name="settings.support.faq.title">கேள்விகள்</string>
     <string name="settings.support.get_support.title">ஆதரவை பெறு</string>
     <string name="settings.support.report_issue.title">ஒரு சிக்கலைப் புகாரளிக்கவும்</string>

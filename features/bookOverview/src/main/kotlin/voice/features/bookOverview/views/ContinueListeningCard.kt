@@ -24,10 +24,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -58,23 +56,12 @@ internal fun ContinueListeningCard(
   CoverTheme(cover = book.cover) {
     val colors = MaterialTheme.colorScheme
     val percentFormat = remember { NumberFormat.getPercentInstance() }
-    // Dark containers can be bright for warm covers, so the tint is kept subtle there. Text and
-    // accents use surface / primary roles, which stay legible on either.
-    val tint = if (colors.surface.luminance() < 0.5F) 0.35F else 0.85F
     Box(
       modifier =
         modifier
           .fillMaxWidth()
           .clip(MaterialTheme.shapes.extraLargeIncreased)
           .background(colors.surfaceContainerHigh)
-          .background(
-            Brush.linearGradient(
-              listOf(
-                colors.primaryContainer.copy(alpha = tint),
-                colors.tertiaryContainer.copy(alpha = tint),
-              ),
-            ),
-          )
           .libraryItemClickable(selected, onClick = onClick, onLongClick = onLongClick)
           .testTag("continue_listening")
           .padding(20.dp),

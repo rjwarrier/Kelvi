@@ -558,6 +558,9 @@
     <string name="series.start_book">Începe cartea %s</string>
     <string name="series.up_next">Urmează</string>
     <string name="settings.about.app_version.title">Versiune aplicație</string>
+    <string name="settings.about.title">Despre</string>
+    <string name="settings.search">Caută în setări</string>
+    <string name="settings.search.no_results">Nicio setare corespunzătoare</string>
     <string name="settings.about.kelvi.tagline">Compania ta pentru cărți audio</string>
     <string name="settings.about.kelvi.summary">Cărți audio, semne de carte, oprire temporizată și statistici de ascultare cu Vayana.</string>
     <string name="settings.about.kelvi.source">Cod sursă</string>
@@ -603,7 +606,6 @@
     <string name="settings.playback.lock_screen_slider.title">Bara de pe ecranul de blocare</string>
     <string name="settings.playback.seek_time.summary">Cât de mult sar derularea înapoi și înainte</string>
     <string name="settings.playback.seek_time.title">Pas derulare</string>
-    <string name="settings.subtitle">Fă Voice al tău</string>
     <string name="settings.support.faq.title">Întrebări frecvente</string>
     <string name="settings.support.get_support.title">Obține ajutor</string>
     <string name="settings.support.report_issue.title">Raportează o problemă</string>

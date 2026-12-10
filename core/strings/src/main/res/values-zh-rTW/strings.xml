@@ -486,6 +486,9 @@
     <string name="series.start_book">開始收聽第 %s 卷</string>
     <string name="series.up_next">接下來</string>
     <string name="settings.about.app_version.title">應用程式版本</string>
+    <string name="settings.about.title">關於</string>
+    <string name="settings.search">搜尋設定</string>
+    <string name="settings.search.no_results">沒有符合的設定</string>
     <string name="settings.about.kelvi.tagline">你的有聲書夥伴</string>
     <string name="settings.about.kelvi.summary">有聲書、書籤、睡眠計時器，以及與 Vayana 整合的聆聽統計。</string>
     <string name="settings.about.kelvi.source">原始碼</string>
@@ -531,7 +534,6 @@
     <string name="settings.playback.lock_screen_slider.title">鎖定畫面進度列</string>
     <string name="settings.playback.seek_time.summary">倒轉和快轉一次跳多遠</string>
     <string name="settings.playback.seek_time.title">跳轉秒數</string>
-    <string name="settings.subtitle">打造屬於你的 Voice</string>
     <string name="settings.support.faq.title">常見問題</string>
     <string name="settings.support.get_support.title">取得協助</string>
     <string name="settings.support.report_issue.title">回報問題</string>

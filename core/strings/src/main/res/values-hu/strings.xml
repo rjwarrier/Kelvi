@@ -522,6 +522,9 @@
     <string name="series.start_book">%s. könyv elkezdése</string>
     <string name="series.up_next">Következő</string>
     <string name="settings.about.app_version.title">Alkalmazásverzió</string>
+    <string name="settings.about.title">Névjegy</string>
+    <string name="settings.search">Beállítások keresése</string>
+    <string name="settings.search.no_results">Nincs megfelelő beállítás</string>
     <string name="settings.about.kelvi.tagline">Az Ön hangoskönyves társa</string>
     <string name="settings.about.kelvi.summary">Hangoskönyvek, könyvjelzők, alvásidőzítő és hallgatási statisztikák a Vayana segítségével.</string>
     <string name="settings.about.kelvi.source">Forráskód</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Csúszka a lezárási képernyőn</string>
     <string name="settings.playback.seek_time.summary">Mennyit ugrik a visszatekerés és az előretekerés</string>
     <string name="settings.playback.seek_time.title">Kihagyás mértéke</string>
-    <string name="settings.subtitle">Tegye a Voice-t a sajátjává</string>
     <string name="settings.support.faq.title">GYIK</string>
     <string name="settings.support.get_support.title">Segítségkérés</string>
     <string name="settings.support.report_issue.title">Hibajelentés</string>

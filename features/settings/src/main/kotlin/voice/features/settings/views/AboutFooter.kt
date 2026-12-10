@@ -48,7 +48,6 @@ import voice.core.ui.ConfettiState
 import voice.core.ui.R as UiR
 import voice.core.ui.VoiceTheme
 import voice.core.ui.drawConfetti
-import voice.core.ui.rememberAnimationClock
 import voice.core.ui.rememberConfettiState
 
 /**
@@ -62,7 +61,6 @@ internal fun AboutFooter(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val clock = rememberAnimationClock(running = true)
   val scope = rememberCoroutineScope()
   val spin = remember { Animatable(0F) }
   val squish = remember { Animatable(1F) }
@@ -79,7 +77,7 @@ internal fun AboutFooter(
   Surface(
     modifier = modifier.fillMaxWidth(),
     shape = MaterialTheme.shapes.extraLargeIncreased,
-    color = colors.surfaceContainerHigh,
+    color = colors.surfaceContainerLow,
   ) {
     Column(
       modifier = Modifier.fillMaxWidth().padding(24.dp),
@@ -129,7 +127,7 @@ internal fun AboutFooter(
           Box(
             Modifier.matchParentSize()
               .graphicsLayer {
-                rotationZ = clock.value * 8F + spin.value
+                rotationZ = spin.value
                 scaleX = squish.value
                 scaleY = squish.value
               }

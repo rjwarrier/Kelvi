@@ -522,6 +522,9 @@
     <string name="series.start_book">شروع کتاب %s</string>
     <string name="series.up_next">بعدی</string>
     <string name="settings.about.app_version.title">ورژن اپلیکیشن</string>
+    <string name="settings.about.title">درباره</string>
+    <string name="settings.search">جستجو در تنظیمات</string>
+    <string name="settings.search.no_results">تنظیمات مطابقی یافت نشد</string>
     <string name="settings.about.kelvi.tagline">همراه کتاب‌های صوتی شما</string>
     <string name="settings.about.kelvi.summary">کتاب‌های صوتی، نشانک‌ها، زمان‌سنج خواب و آمار شنیدن با Vayana.</string>
     <string name="settings.about.kelvi.source">کد منبع</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">نوار پیشرفت در صفحه قفل</string>
     <string name="settings.playback.seek_time.summary">میزان پرش عقب و جلو بردن سریع</string>
     <string name="settings.playback.seek_time.title">میزان پرش</string>
-    <string name="settings.subtitle">Voice را مال خودتان کنید</string>
     <string name="settings.support.faq.title">سوالات متداول</string>
     <string name="settings.support.get_support.title">دریافت پشتیبانی</string>
     <string name="settings.support.report_issue.title">گزارش مشکل</string>

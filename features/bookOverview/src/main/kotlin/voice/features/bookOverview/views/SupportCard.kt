@@ -2,7 +2,6 @@
 
 package voice.features.bookOverview.views
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,8 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -148,8 +145,6 @@ private fun BookCard(
 ) {
   CoverTheme(cover = state.cover) {
     val colors = MaterialTheme.colorScheme
-    // the same tint as the Continue listening card, which stays legible on bright covers
-    val tint = if (colors.surface.luminance() < 0.5F) 0.35F else 0.85F
     val confetti = rememberConfettiState()
     // one time, not each time the card scrolls back in
     var celebrated by rememberSaveable { mutableStateOf(false) }
@@ -167,16 +162,7 @@ private fun BookCard(
       contentColor = colors.onSurface,
     ) {
       Column(
-        modifier =
-          Modifier.background(
-              Brush.verticalGradient(
-                listOf(
-                  colors.tertiaryContainer.copy(alpha = tint),
-                  colors.primaryContainer.copy(alpha = tint),
-                ),
-              ),
-            )
-            .padding(24.dp),
+        modifier = Modifier.padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         Box(

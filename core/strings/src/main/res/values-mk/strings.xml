@@ -522,6 +522,9 @@
     <string name="series.start_book">Почни со книга %s</string>
     <string name="series.up_next">Следно</string>
     <string name="settings.about.app_version.title">Верзија на апликацијата</string>
+    <string name="settings.about.title">За апликацијата</string>
+    <string name="settings.search">Пребарување во поставките</string>
+    <string name="settings.search.no_results">Нема соодветни поставки</string>
     <string name="settings.about.kelvi.tagline">Ваш придружник за аудио книги</string>
     <string name="settings.about.kelvi.summary">Аудио книги, обележувачи, тајмер за спиење и статистика за слушањето со Vayana.</string>
     <string name="settings.about.kelvi.source">Изворен код</string>
@@ -567,7 +570,6 @@
     <string name="settings.playback.lock_screen_slider.title">Лизгач на заклучениот екран</string>
     <string name="settings.playback.seek_time.summary">Колку далеку скокаат враќањето и брзото премотување</string>
     <string name="settings.playback.seek_time.title">Чекор на премотување</string>
-    <string name="settings.subtitle">Направете го Voice свој</string>
     <string name="settings.support.faq.title">ЧПП</string>
     <string name="settings.support.get_support.title">Побарај поддршка</string>
     <string name="settings.support.report_issue.title">Пријави проблем</string>
