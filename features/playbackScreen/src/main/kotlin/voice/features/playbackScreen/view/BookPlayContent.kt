@@ -188,10 +188,12 @@ internal fun BookPlayContent(
         }
       Control.Toolbar ->
         ActionToolbar(
+          showChapters = viewState.showPreviousNextButtons,
           sleepTimerState = viewState.sleepTimerState,
           playbackSpeed = viewState.playbackSpeed,
           skipSilence = viewState.skipSilence,
           volumeBoostActive = viewState.volumeBoostActive,
+          onChaptersClick = onCurrentChapterClick,
           onSleepTimerClick = onSleepTimerClick,
           onSpeedClick = onSpeedChangeClick,
           onBookmarkClick = onBookmarkClick,
@@ -216,10 +218,6 @@ internal fun BookPlayContent(
         Row(Modifier.fillMaxWidth()) {
           CloseButton(onClick = onCloseClick)
           Spacer(Modifier.weight(1F))
-          // the chapter switcher is the first to go when the window gets short
-          if (viewState.showPreviousNextButtons) {
-            ChaptersButton(onClick = onCurrentChapterClick)
-          }
           BookActionsButton(onClick = onBookActionsClick)
         }
         cover(

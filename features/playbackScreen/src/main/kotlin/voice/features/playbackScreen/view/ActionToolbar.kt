@@ -74,10 +74,12 @@ import voice.features.playbackScreen.BookPlayViewState
 
 @Composable
 internal fun ActionToolbar(
+  showChapters: Boolean,
   sleepTimerState: BookPlayViewState.SleepTimerViewState,
   playbackSpeed: Float,
   skipSilence: Boolean,
   volumeBoostActive: Boolean,
+  onChaptersClick: () -> Unit,
   onSleepTimerClick: () -> Unit,
   onSpeedClick: () -> Unit,
   onBookmarkClick: () -> Unit,
@@ -93,6 +95,16 @@ internal fun ActionToolbar(
     colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
   ) {
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+      if (showChapters) {
+        ToolbarAction(
+          active = false,
+          icon = UiR.drawable.ic_view_list,
+          contentDescription = stringResource(R.string.playback_chapters_title),
+          onClick = onChaptersClick,
+          selectable = false,
+          modifier = Modifier.testTag("chapters"),
+        )
+      }
       val sleepTimerActive = sleepTimerState is BookPlayViewState.SleepTimerViewState.Enabled
       ToolbarAction(
         active = sleepTimerActive,

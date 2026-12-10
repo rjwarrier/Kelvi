@@ -72,9 +72,7 @@ internal fun BookPlayView(
       topBar = {
         if (!sideBySide) {
           PlaybackTopBar(
-            showChapters = viewState.showPreviousNextButtons,
             onCloseClick = onCloseClick,
-            onChaptersClick = onCurrentChapterClick,
             onBookActionsClick = onBookActionsClick,
           )
         }
