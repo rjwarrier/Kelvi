@@ -32,13 +32,25 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/build_setup
       - name: Tests + Formatting + Build
-        run: ./gradlew voiceUnitTest spotlessCheck :app:assembleFossDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if ./gradlew voiceUnitTest spotlessCheck :app:assembleFossDebug 2>&1 | tee "$RUNNER_TEMP/kelvi-tests.log"; then
+              exit 0
+            fi
+            if ! grep -q 'Received status code 429' "$RUNNER_TEMP/kelvi-tests.log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 20))"
+          done
       - name: Publish JUnit Report
-        uses: mikepenz/action-junit-report@v6
+        uses: actions/upload-artifact@v7
         if: always()
         with:
-          report_paths: '**/test-results/**/TEST-*.xml'
-          check_name: "Unit Tests"
+          name: unit-test-results
+          path: '**/test-results/**/TEST-*.xml'
+          if-no-files-found: warn
   typecheck:
     runs-on: ubuntu-latest
     timeout-minutes: 10
