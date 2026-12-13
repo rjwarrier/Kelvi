@@ -46,7 +46,7 @@ class FindBooksFeatureFlag(flag: FeatureFlag<FindBooksGroup>) :
     factory.enum(
       key = "find_books",
       description =
-        "The group of a new listener: FindBooks adds folders without layouts, Voice finds the books.",
+        "The group of a new listener: FindBooks adds folders without layouts, Kelvi finds the books.",
       defaultValue = FindBooksGroup.None,
       entries = FindBooksGroup.entries,
     ),

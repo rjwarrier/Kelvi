@@ -65,7 +65,7 @@ private fun Context.follow(
       val body =
         listOf(
             "\n\n—",
-            "Voice $versionName",
+            "Kelvi $versionName",
             "Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT})",
             "${Build.MANUFACTURER} ${Build.MODEL}",
           )

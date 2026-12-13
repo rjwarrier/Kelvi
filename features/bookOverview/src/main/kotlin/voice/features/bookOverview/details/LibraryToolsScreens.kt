@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -256,13 +258,44 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
           OutlinedButton(onClick = { model.play(id) }, shape = MaterialTheme.shapes.small) {
             Text(stringResource(StringsR.string.playback_action_play))
           }
-          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(onClick = { fetching = true }) {
-              Text(stringResource(StringsR.string.goodreads_fetch))
-            }
-            TextButton(onClick = { model.findCover(id) }) {
-              Text(stringResource(StringsR.string.cover_search_hint))
-            }
+          val chipColors =
+            AssistChipDefaults.assistChipColors(
+              containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+              labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+              leadingIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+          ) {
+            AssistChip(
+              onClick = { fetching = true },
+              label = { Text(stringResource(StringsR.string.goodreads_fetch)) },
+              leadingIcon = {
+                Icon(
+                  painterResource(UiR.drawable.ic_library_books),
+                  contentDescription = null,
+                  modifier = Modifier.size(18.dp),
+                )
+              },
+              colors = chipColors,
+              border = null,
+              shape = MaterialTheme.shapes.small,
+            )
+            AssistChip(
+              onClick = { model.findCover(id) },
+              label = { Text(stringResource(StringsR.string.cover_search_hint)) },
+              leadingIcon = {
+                Icon(
+                  painterResource(UiR.drawable.ic_image_search),
+                  contentDescription = null,
+                  modifier = Modifier.size(18.dp),
+                )
+              },
+              colors = chipColors,
+              border = null,
+              shape = MaterialTheme.shapes.small,
+            )
           }
           metadata
             ?.genres

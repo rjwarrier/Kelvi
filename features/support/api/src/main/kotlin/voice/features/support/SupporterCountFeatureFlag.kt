@@ -22,7 +22,7 @@ class SupporterCountFeatureFlag(flag: FeatureFlag<Long>) : FeatureFlag<Long> by 
     factory.long(
       key = "supporter_count",
       description =
-        "How many listeners have supported Voice, rounded down. Shown on the support sheet. Hidden when 0.",
+        "How many listeners have supported Kelvi, rounded down. Shown on the support sheet. Hidden when 0.",
       defaultValue =
         when (appInfoProvider.variant) {
           AppVariant.Foss -> 200
