@@ -32,7 +32,7 @@ class GoodreadsMetadataTest {
 
   @Test
   fun `rejects unrelated pages and invalid data`() {
-    assertNull(parseGoodreadsMetadata(fixture, "https://www.goodreads.com/book/show/456"))
+    assertNull(parseGoodreadsMetadata(fixture, "https://www.goodreads.com/book/show/789"))
     assertNull(parseGoodreadsMetadata("not json", "https://www.goodreads.com/book/show/123"))
     assertNull(parseGoodreadsMetadata("{}", "https://www.goodreads.com/book/show/123"))
   }
