@@ -4,6 +4,7 @@ package voice.features.bookOverview.details
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -45,6 +47,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -227,96 +231,96 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
     LazyColumn(
       Modifier.padding(padding).widthIn(max = MaxContentWidth).fillMaxWidth(),
       contentPadding = PaddingValues(16.dp),
-      verticalArrangement = Arrangement.spacedBy(16.dp),
+      verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
       item {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          AsyncImage(
-            model = rememberFullSizeCoverRequest(current.coverUrl),
-            contentDescription = stringResource(StringsR.string.cover_title),
-            modifier = Modifier.size(180.dp).clip(MaterialTheme.shapes.small),
-          )
-          Text(current.name, style = MaterialTheme.typography.headlineSmall)
-          current.author?.let { Text(it) }
-          current.series?.let { Text(listOfNotNull(it, current.part).joinToString(" · ")) }
-          current.narrator?.let { Text(it) }
-          if (metadata?.genres.isNullOrEmpty()) current.genre?.let { Text(it) }
-          if (!id.isRemote)
-            Text(
-              id.value.toUri().lastPathSegment.orEmpty(),
-              style = MaterialTheme.typography.bodySmall,
-            )
-          Text(formatTime(current.duration))
-          LinearProgressIndicator(
-            progress = {
-              if (current.duration > 0)
-                (current.position.toFloat() / current.duration).coerceIn(0f, 1f)
-              else 0f
-            },
-            modifier = Modifier.fillMaxWidth(),
-          )
-          OutlinedButton(onClick = { model.play(id) }, shape = MaterialTheme.shapes.small) {
-            Text(stringResource(StringsR.string.playback_action_play))
-          }
-          val chipColors =
-            AssistChipDefaults.assistChipColors(
-              containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-              labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-              leadingIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-          ) {
-            AssistChip(
-              onClick = { fetching = true },
-              label = { Text(stringResource(StringsR.string.goodreads_fetch)) },
-              leadingIcon = {
-                Icon(
-                  painterResource(UiR.drawable.ic_library_books),
-                  contentDescription = null,
-                  modifier = Modifier.size(18.dp),
-                )
-              },
-              colors = chipColors,
-              border = null,
-              shape = MaterialTheme.shapes.small,
-            )
-            AssistChip(
-              onClick = { model.findCover(id) },
-              label = { Text(stringResource(StringsR.string.cover_search_hint)) },
-              leadingIcon = {
-                Icon(
-                  painterResource(UiR.drawable.ic_image_search),
-                  contentDescription = null,
-                  modifier = Modifier.size(18.dp),
-                )
-              },
-              colors = chipColors,
-              border = null,
-              shape = MaterialTheme.shapes.small,
-            )
-          }
-          metadata
-            ?.genres
-            ?.takeIf { it.isNotEmpty() }
-            ?.let {
+        Surface(
+          color = MaterialTheme.colorScheme.surfaceContainerLow,
+          shape = MaterialTheme.shapes.large,
+        ) {
+          Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            BookDetailsHeader(current)
+            if (metadata?.genres.isNullOrEmpty()) current.genre?.let { Text(it) }
+            if (!id.isRemote)
               Text(
-                stringResource(StringsR.string.goodreads_genres),
-                style = MaterialTheme.typography.titleSmall,
+                id.value.toUri().lastPathSegment.orEmpty(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
-              Text(it.joinToString(", "))
+            Text(formatTime(current.duration))
+            LinearProgressIndicator(
+              progress = {
+                if (current.duration > 0)
+                  (current.position.toFloat() / current.duration).coerceIn(0f, 1f)
+                else 0f
+              },
+              modifier = Modifier.fillMaxWidth(),
+              gapSize = 0.dp,
+              drawStopIndicator = {},
+            )
+            OutlinedButton(onClick = { model.play(id) }, shape = MaterialTheme.shapes.small) {
+              Text(stringResource(StringsR.string.playback_action_play))
             }
-          metadata
-            ?.takeIf { it.url.isNotBlank() }
-            ?.let {
-              Text(
-                stringResource(StringsR.string.goodreads_info),
-                style = MaterialTheme.typography.titleSmall,
+            val chipColors =
+              AssistChipDefaults.assistChipColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                leadingIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
               )
-              Text(it.infoText())
-              TextButton(onClick = { model.openGoodreads(it.url) }) { Text("Goodreads") }
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+              verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+              AssistChip(
+                onClick = { fetching = true },
+                label = { Text(stringResource(StringsR.string.goodreads_fetch)) },
+                leadingIcon = {
+                  Icon(
+                    painterResource(UiR.drawable.ic_library_books),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                  )
+                },
+                colors = chipColors,
+                border = null,
+                shape = MaterialTheme.shapes.small,
+              )
+              AssistChip(
+                onClick = { model.findCover(id) },
+                label = { Text(stringResource(StringsR.string.cover_search_hint)) },
+                leadingIcon = {
+                  Icon(
+                    painterResource(UiR.drawable.ic_image_search),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                  )
+                },
+                colors = chipColors,
+                border = null,
+                shape = MaterialTheme.shapes.small,
+              )
             }
+            metadata
+              ?.genres
+              ?.takeIf { it.isNotEmpty() }
+              ?.let {
+                Text(
+                  stringResource(StringsR.string.goodreads_genres),
+                  style = MaterialTheme.typography.titleSmall,
+                )
+                Text(it.joinToString(", "))
+              }
+            metadata
+              ?.takeIf { it.url.isNotBlank() }
+              ?.let {
+                Text(
+                  stringResource(StringsR.string.goodreads_info),
+                  style = MaterialTheme.typography.titleSmall,
+                )
+                Text(it.infoText())
+                TextButton(onClick = { model.openGoodreads(it.url) }) { Text("Goodreads") }
+              }
+          }
         }
       }
       item {
@@ -342,7 +346,12 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
             Text(stringResource(StringsR.string.common_action_save))
           }
         } else {
-          Text(description.ifBlank { stringResource(StringsR.string.history_empty_title) })
+          Text(
+            description.ifBlank { stringResource(StringsR.string.history_empty_title) },
+            modifier = Modifier.padding(top = 8.dp),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
           TextButton(onClick = { editing = true }) {
             Text(stringResource(StringsR.string.common_action_edit))
           }
@@ -446,3 +455,58 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
 }
 
 private data class LoadedBook(val book: Book?)
+
+@Composable
+private fun BookDetailsHeader(book: Book) {
+  val fontScale = LocalDensity.current.fontScale
+  BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val stacked = maxWidth < 320.dp || fontScale >= 1.5F
+    val cover: @Composable () -> Unit = {
+      AsyncImage(
+        model = rememberFullSizeCoverRequest(book.coverUrl),
+        contentDescription = stringResource(StringsR.string.cover_title),
+        contentScale = ContentScale.Crop,
+        modifier = Modifier.size(if (stacked) 96.dp else 108.dp).clip(MaterialTheme.shapes.small),
+      )
+    }
+    if (stacked) {
+      Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        cover()
+        BookDetailsHeading(book)
+      }
+    } else {
+      Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        cover()
+        BookDetailsHeading(book, Modifier.weight(1F))
+      }
+    }
+  }
+}
+
+@Composable
+private fun BookDetailsHeading(book: Book, modifier: Modifier = Modifier) {
+  Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Text(book.name, style = MaterialTheme.typography.titleLarge)
+    book.author?.let {
+      Text(
+        it,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+    }
+    book.series?.let {
+      Text(
+        listOfNotNull(it, book.part).joinToString(" · "),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+    }
+    book.narrator?.let {
+      Text(
+        it,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+    }
+  }
+}

@@ -219,19 +219,20 @@ internal fun SettingsHome(
               shadowElevation = 0.dp,
             ) {
               Row(
-                modifier = Modifier.heightIn(min = 88.dp).padding(16.dp),
+                modifier = Modifier.heightIn(min = 80.dp).padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
               ) {
                 Surface(
-                  shape = MaterialTheme.shapes.large,
-                  color = MaterialTheme.colorScheme.primaryContainer,
+                  shape = MaterialTheme.shapes.small,
+                  color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 ) {
-                  Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                  Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
                     Icon(
                       painterResource(page.icon),
                       contentDescription = null,
-                      tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                      modifier = Modifier.size(20.dp),
+                      tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                   }
                 }

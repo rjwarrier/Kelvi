@@ -35,17 +35,18 @@ internal fun Header(
   ) {
     Text(
       text = stringResource(id = category.nameRes),
-      style = MaterialTheme.typography.titleLargeEmphasized,
+      style = MaterialTheme.typography.titleMedium,
+      modifier = Modifier.weight(1f, fill = false),
     )
     Spacer(Modifier.width(10.dp))
     Text(
       modifier =
-        Modifier.background(MaterialTheme.colorScheme.secondaryContainer, CircleShape)
+        Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
           .padding(horizontal = 10.dp, vertical = 2.dp),
       // localized digits, like the counts in the other library texts
       text = remember(count) { NumberFormat.getIntegerInstance().format(count) },
       style = MaterialTheme.typography.labelLargeEmphasized,
-      color = MaterialTheme.colorScheme.onSecondaryContainer,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
   }
 }

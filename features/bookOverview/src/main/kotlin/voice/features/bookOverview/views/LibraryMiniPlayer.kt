@@ -44,13 +44,14 @@ internal fun LibraryMiniPlayer(
         Column(Modifier.weight(1f)) {
           Text(
             book.name,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.titleSmall,
           )
           Text(
             stringResource(StringsR.string.playback_book_progress_remaining, book.remainingTime),
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -66,7 +67,12 @@ internal fun LibraryMiniPlayer(
           )
         }
       }
-      LinearProgressIndicator(progress = { book.progress }, modifier = Modifier.fillMaxWidth())
+      LinearProgressIndicator(
+        progress = { book.progress },
+        modifier = Modifier.fillMaxWidth(),
+        gapSize = 0.dp,
+        drawStopIndicator = {},
+      )
     }
   }
 }

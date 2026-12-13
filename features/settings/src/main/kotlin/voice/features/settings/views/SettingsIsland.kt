@@ -10,7 +10,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,7 +65,7 @@ internal fun SettingsIsland(
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
   ) {
-    Column(Modifier.padding(vertical = 20.dp)) {
+    Column(Modifier.padding(vertical = 16.dp)) {
       IslandTitle(title)
       Spacer(Modifier.height(12.dp))
       content()
@@ -74,7 +73,7 @@ internal fun SettingsIsland(
   }
 }
 
-internal val IslandContentPadding = 24.dp
+internal val IslandContentPadding = 20.dp
 
 @Composable
 internal fun IslandTitle(
@@ -120,10 +119,9 @@ internal fun IslandRow(
         .padding(horizontal = 12.dp)
         .padding(vertical = 1.dp)
         .clip(MaterialTheme.shapes.largeIncreased)
-        .background(MaterialTheme.colorScheme.surfaceContainer)
         .clickable(onClick = onClick),
     title = title,
-    titleStyle = MaterialTheme.typography.titleMedium,
+    titleStyle = MaterialTheme.typography.bodyLarge,
     leading = leading,
     summary = summary,
     trailing = trailing,
@@ -139,7 +137,7 @@ internal fun IslandSwitchRow(
   leading: @Composable () -> Unit,
   modifier: Modifier = Modifier,
   summary: (@Composable () -> Unit)? = null,
-  titleStyle: TextStyle = MaterialTheme.typography.titleMedium,
+  titleStyle: TextStyle = MaterialTheme.typography.bodyLarge,
 ) {
   IslandRowLayout(
     modifier =
@@ -147,7 +145,6 @@ internal fun IslandSwitchRow(
         .padding(horizontal = 12.dp)
         .padding(vertical = 1.dp)
         .clip(MaterialTheme.shapes.largeIncreased)
-        .background(MaterialTheme.colorScheme.surfaceContainer)
         .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
     title = title,
     titleStyle = titleStyle,
@@ -187,7 +184,7 @@ private fun IslandRowLayout(
 ) {
   Row(
     modifier =
-      modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+      modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 8.dp, vertical = 10.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(16.dp),
   ) {
@@ -224,13 +221,16 @@ internal fun Chevron(modifier: Modifier = Modifier) {
 
 @Composable
 internal fun SettingsIcon(@DrawableRes icon: Int) {
-  Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primaryContainer) {
-    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+  Surface(
+    shape = MaterialTheme.shapes.small,
+    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+  ) {
+    Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
       Icon(
         painterResource(icon),
         contentDescription = null,
-        modifier = Modifier.size(24.dp),
-        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = Modifier.size(20.dp),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
       )
     }
   }

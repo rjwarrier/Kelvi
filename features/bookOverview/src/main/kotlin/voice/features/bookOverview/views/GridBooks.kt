@@ -18,7 +18,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 import voice.core.data.BookId
 import voice.core.ui.VoiceTheme
 import voice.core.ui.bookText
@@ -63,14 +62,15 @@ internal fun GridBook(
     Spacer(Modifier.height(8.dp))
     Text(
       text = book.name,
-      style = MaterialTheme.typography.titleSmallEmphasized.bookText(),
-      maxLines = 2,
+      style = MaterialTheme.typography.titleSmall.bookText(),
+      minLines = 2,
+      maxLines = 3,
       overflow = TextOverflow.Ellipsis,
     )
     if (book.author != null) {
       Text(
         text = book.author,
-        style = MaterialTheme.typography.labelMedium.bookText(),
+        style = MaterialTheme.typography.bodySmall.bookText(),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -84,7 +84,8 @@ internal object BookGridCells : GridCells {
     availableSize: Int,
     spacing: Int,
   ): List<Int> {
-    val columns = (availableSize / 137.dp.toPx()).roundToInt().coerceAtLeast(2)
+    val minimumWidth = 144.dp.toPx() * fontScale.coerceAtLeast(1F)
+    val columns = ((availableSize + spacing) / (minimumWidth + spacing)).toInt().coerceAtLeast(1)
     return with(GridCells.Fixed(columns)) { calculateCrossAxisCellSizes(availableSize, spacing) }
   }
 }

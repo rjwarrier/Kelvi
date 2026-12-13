@@ -3,8 +3,10 @@
 package voice.features.bookOverview.views
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,12 +17,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -89,10 +89,10 @@ internal fun ListBookRow(
           modifier =
             Modifier.padding(end = 8.dp)
               .size(PartWidth)
-              .background(colors.primary, MaterialShapes.Cookie9Sided.toShape()),
+              .background(colors.primaryContainer, MaterialTheme.shapes.small),
           contentAlignment = Alignment.Center,
         ) {
-          NowPlayingBars(playing = playing, color = colors.onPrimary)
+          NowPlayingBars(playing = playing, color = colors.onPrimaryContainer)
         }
       } else if (part != null) {
         Text(
@@ -117,7 +117,7 @@ internal fun ListBookRow(
       Column(Modifier.weight(1F)) {
         Text(
           text = book.name,
-          style = MaterialTheme.typography.titleMediumEmphasized.bookText(),
+          style = MaterialTheme.typography.titleMedium.bookText(),
           maxLines = 2,
           overflow = TextOverflow.Ellipsis,
         )
@@ -132,11 +132,15 @@ internal fun ListBookRow(
         }
         if (!finished) {
           Spacer(Modifier.height(6.dp))
-          Row(verticalAlignment = Alignment.CenterVertically) {
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+          ) {
             if (book.progress > 0F) {
               LinearProgressIndicator(
                 progress = { book.progress },
-                modifier = Modifier.weight(1F).padding(end = 12.dp),
+                modifier = Modifier.width(72.dp),
                 trackColor = progressTrackColor(selected),
                 gapSize = 0.dp,
                 drawStopIndicator = {},
@@ -146,7 +150,6 @@ internal fun ListBookRow(
               text = stringResource(R.string.playback_book_progress_remaining, book.remainingTime),
               style = MaterialTheme.typography.labelMedium,
               color = secondaryColor,
-              maxLines = 1,
             )
           }
         }
