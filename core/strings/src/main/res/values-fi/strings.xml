@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Etsi äänikirjan kansi ja lataa se pitämällä kuvaa painettuna.</string>
     <string name="cover.browser.confirm">Ladataanko tämä kansi?</string>
     <string name="cover.browser.download">Lataa kuva</string>
+    <string name="book.remove.library">Poista kirjastosta</string>
+    <string name="book.remove.keep_files">Tiedostot säilyvät levyllä. Palauta kirja piilotettujen kirjojen luettelosta.</string>
 </resources>

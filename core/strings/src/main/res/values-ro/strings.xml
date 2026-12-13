@@ -708,4 +708,6 @@
     <string name="cover.browser.hint">Găsește o copertă pentru cartea audio, apoi apasă lung pe imagine pentru a o descărca.</string>
     <string name="cover.browser.confirm">Descarci această copertă?</string>
     <string name="cover.browser.download">Descarcă imaginea</string>
+    <string name="book.remove.library">Elimină din bibliotecă</string>
+    <string name="book.remove.keep_files">Fișierele rămân pe disc. Restabilește cartea din Cărți ascunse.</string>
 </resources>

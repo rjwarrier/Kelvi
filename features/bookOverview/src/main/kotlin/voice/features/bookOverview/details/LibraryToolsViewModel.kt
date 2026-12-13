@@ -22,6 +22,7 @@ import voice.core.data.store.CurrentBookStore
 import voice.core.playback.PlayerController
 import voice.core.scanner.MediaScanTrigger
 import voice.features.bookOverview.di.BookOverviewScope
+import voice.features.bookOverview.hideBook.BookHider
 import voice.navigation.Destination
 import voice.navigation.Navigator
 
@@ -57,6 +58,7 @@ class LibraryToolsViewModel(
   private val navigator: Navigator,
   private val currentBook: CurrentBookStore,
   private val player: PlayerController,
+  private val bookHider: BookHider,
 ) {
   private val scope = MainScope()
 
@@ -70,6 +72,15 @@ class LibraryToolsViewModel(
 
   fun details(id: BookId) {
     navigator.goTo(Destination.BookDetails(id))
+  }
+
+  internal suspend fun removeFromLibrary(id: BookId) {
+    bookHider.hide(listOf(id))
+    navigator.goBack()
+  }
+
+  internal suspend fun restoreToLibrary(id: BookId) {
+    bookHider.show(listOf(id))
   }
 
   fun scan() {
@@ -102,8 +113,9 @@ class LibraryToolsViewModel(
           else custom.part,
       )
     }
-    if (GoodreadsField.Description in fields && metadata.description != null) {
-      descriptions.updateData { it + (id.value to metadata.description) }
+    val description = metadata.description
+    if (GoodreadsField.Description in fields && description != null) {
+      descriptions.updateData { it + (id.value to description) }
     }
     goodreads.updateData { stored ->
       val previous = stored[id.value]
@@ -111,6 +123,13 @@ class LibraryToolsViewModel(
         (id.value to
           GoodreadsMetadata(
             url = if (GoodreadsField.Info in fields) metadata.url else previous?.url.orEmpty(),
+            title = if (GoodreadsField.Title in fields) metadata.title else previous?.title,
+            author = if (GoodreadsField.Author in fields) metadata.author else previous?.author,
+            series = if (GoodreadsField.Series in fields) metadata.series else previous?.series,
+            part = if (GoodreadsField.Series in fields) metadata.part else previous?.part,
+            description =
+              if (GoodreadsField.Description in fields) metadata.description
+              else previous?.description,
             genres =
               if (GoodreadsField.Genres in fields) metadata.genres else previous?.genres.orEmpty(),
             year = if (GoodreadsField.Info in fields) metadata.year else previous?.year,

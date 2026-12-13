@@ -45,6 +45,7 @@ class GoodreadsImportTest {
         navigator = mockk(),
         currentBook = mockk(),
         player = mockk(),
+        bookHider = mockk(),
       )
     val metadata =
       GoodreadsMetadata(
@@ -64,6 +65,9 @@ class GoodreadsImportTest {
     assertEquals(original.copy(author = "New author", series = "Series", part = "3"), saved)
     assertEquals("My description", descriptions.data.first()[id.value])
     assertEquals(listOf("Fantasy"), details.data.first()[id.value]?.genres)
+    assertEquals("New author", details.data.first()[id.value]?.author)
+    assertEquals("Series", details.data.first()[id.value]?.series)
+    assertEquals(null, details.data.first()[id.value]?.title)
     assertEquals("", details.data.first()[id.value]?.url)
     coVerify(exactly = 0) { books.updateBook(any(), any()) }
   }

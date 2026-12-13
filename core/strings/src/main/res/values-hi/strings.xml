@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">ऑडियोबुक का कवर खोजें, फिर डाउनलोड करने के लिए तस्वीर को दबाकर रखें।</string>
     <string name="cover.browser.confirm">यह कवर डाउनलोड करें?</string>
     <string name="cover.browser.download">तस्वीर डाउनलोड करें</string>
+    <string name="book.remove.library">लाइब्रेरी से हटाएँ</string>
+    <string name="book.remove.keep_files">आपकी फ़ाइलें डिस्क पर रहेंगी। छिपी हुई पुस्तकों से इस पुस्तक को वापस लाएँ।</string>
 </resources>

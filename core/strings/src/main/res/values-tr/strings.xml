@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Bir sesli kitap kapağı bulun, ardından indirmek için resme uzun basın.</string>
     <string name="cover.browser.confirm">Bu kapak indirilsin mi?</string>
     <string name="cover.browser.download">Resmi indir</string>
+    <string name="book.remove.library">Kitaplıktan kaldır</string>
+    <string name="book.remove.keep_files">Dosyalarınız diskte kalır. Kitabı Gizli kitaplar bölümünden geri yükleyebilirsiniz.</string>
 </resources>

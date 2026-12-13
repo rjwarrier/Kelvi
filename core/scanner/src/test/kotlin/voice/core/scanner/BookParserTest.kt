@@ -2,17 +2,25 @@ package voice.core.scanner
 
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockk
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
+import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import voice.core.data.BookId
 import voice.core.data.Chapter
 import voice.core.data.ChapterId
+import voice.core.data.CustomMetadata
+import voice.core.data.GoodreadsDetailsStore
+import voice.core.data.GoodreadsMetadata
+import voice.core.data.repo.BookContentRepo
+import voice.core.data.repo.CustomMetadataRepo
 import voice.core.documentfile.FileBasedDocumentFile
 
 @RunWith(AndroidJUnit4::class)
@@ -26,7 +34,35 @@ class BookParserTest {
       customMetadataRepo = mockk(),
       mediaAnalyzer = mockk(),
       fileFactory = mockk(),
+      goodreads = mockk(),
     )
+
+  @Test
+  fun `rescanning imported books preserves manual details even when source names match`() =
+    runTest {
+      val folder = testFolder.newFolder("Manual title")
+      val found = FoundBook(FileBasedDocumentFile(folder))
+      val chapters = listOf(chapter(File(folder, "track.mp3").apply { createNewFile() }))
+      val analyzed = metadata(album = "Manual title", title = "Chapter")
+      val original = parser.parse(chapters, BookId(folder.toUri()), analyzed, found)
+      val contentRepo = mockk<BookContentRepo>(relaxUnitFun = true)
+      val customs = mockk<CustomMetadataRepo>(relaxUnitFun = true)
+      coEvery { contentRepo.get(original.id) } returns original
+      coEvery { customs.get(original.id) } returns
+        CustomMetadata(original.id, name = "Manual title")
+      val details =
+        GoodreadsDetailsStore(
+          MemoryDataStore(
+            mapOf(
+              original.id.value to GoodreadsMetadata(url = "", title = "Goodreads title"),
+            ),
+          ),
+        )
+      val scanning = BookParser(contentRepo, customs, mockk(), mockk(), details)
+      val rescanned = scanning.parseAndStore(chapters, found, analyzed)
+      assertEquals(original.id, rescanned.id)
+      coVerify(exactly = 0) { customs.put(any()) }
+    }
 
   @Test
   fun folderBookUsesFolderNameWhenAlbumMissing() {

@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Keressen hangoskönyvborítót, majd a letöltéshez tartsa nyomva a képet.</string>
     <string name="cover.browser.confirm">Letölti ezt a borítót?</string>
     <string name="cover.browser.download">Kép letöltése</string>
+    <string name="book.remove.library">Eltávolítás a könyvtárból</string>
+    <string name="book.remove.keep_files">A fájlok a lemezen maradnak. A könyvet a Rejtett könyvek közül állíthatod vissza.</string>
 </resources>

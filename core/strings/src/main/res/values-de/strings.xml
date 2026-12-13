@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Suche ein Hörbuchcover und halte das Bild gedrückt, um es herunterzuladen.</string>
     <string name="cover.browser.confirm">Dieses Cover herunterladen?</string>
     <string name="cover.browser.download">Bild herunterladen</string>
+    <string name="book.remove.library">Aus Bibliothek entfernen</string>
+    <string name="book.remove.keep_files">Deine Dateien bleiben auf dem Gerät. Stelle das Buch unter Ausgeblendete Bücher wieder her.</string>
 </resources>

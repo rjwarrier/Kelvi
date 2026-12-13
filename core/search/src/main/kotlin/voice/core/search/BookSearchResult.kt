@@ -35,8 +35,8 @@ enum class BookSearchField {
           book.series?.let { series ->
             listOfNotNull(series, book.part?.takeIf { it.isNotBlank() }).joinToString(" ")
           }
-        Narrator -> book.content.metadata.narrator
-        Genre -> book.content.metadata.genre
+        Narrator -> book.narrator
+        Genre -> book.genre
         Chapters -> null
       }
     return text?.takeIf { it.isNotBlank() }

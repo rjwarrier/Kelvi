@@ -636,4 +636,6 @@
     <string name="cover.browser.hint">オーディオブックの表紙を探し、画像を長押ししてダウンロードしてください。</string>
     <string name="cover.browser.confirm">この表紙をダウンロードしますか？</string>
     <string name="cover.browser.download">画像をダウンロード</string>
+    <string name="book.remove.library">ライブラリから削除</string>
+    <string name="book.remove.keep_files">ファイルは端末に残ります。「非表示の本」から元に戻せます。</string>
 </resources>

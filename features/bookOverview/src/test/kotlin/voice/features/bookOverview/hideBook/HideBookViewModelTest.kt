@@ -50,7 +50,8 @@ class HideBookViewModelTest {
     }
     val update = slot<(CustomMetadata) -> CustomMetadata>()
     coVerify { repo.updateCustomMetadata(book.id, capture(update)) }
-    assertEquals(true, update.captured(book.custom).hidden)
+    assertEquals(book.custom.copy(hidden = true), update.captured(book.custom))
+    coVerify(exactly = 0) { repo.updateBook(any(), any()) }
   }
 
   @Test

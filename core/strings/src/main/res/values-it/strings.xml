@@ -708,4 +708,6 @@
     <string name="cover.browser.hint">Cerca una copertina di audiolibro, poi tieni premuta l\'immagine per scaricarla.</string>
     <string name="cover.browser.confirm">Scaricare questa copertina?</string>
     <string name="cover.browser.download">Scarica immagine</string>
+    <string name="book.remove.library">Rimuovi dalla libreria</string>
+    <string name="book.remove.keep_files">I file restano sul disco. Ripristina il libro da Libri nascosti.</string>
 </resources>

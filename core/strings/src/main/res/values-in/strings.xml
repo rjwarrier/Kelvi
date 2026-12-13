@@ -636,4 +636,6 @@
     <string name="cover.browser.hint">Cari sampul buku audio, lalu tekan lama gambar untuk mengunduhnya.</string>
     <string name="cover.browser.confirm">Unduh sampul ini?</string>
     <string name="cover.browser.download">Unduh gambar</string>
+    <string name="book.remove.library">Hapus dari pustaka</string>
+    <string name="book.remove.keep_files">File Anda tetap tersimpan di disk. Pulihkan buku ini dari Buku tersembunyi.</string>
 </resources>

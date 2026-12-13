@@ -6,6 +6,7 @@ public data class Book(
   val content: BookContent,
   val chapters: List<Chapter>,
   val custom: CustomMetadata,
+  val goodreads: GoodreadsMetadata? = null,
 ) {
 
   val id: BookId = content.id
@@ -23,19 +24,26 @@ public data class Book(
   }
 
   val name: String
-    get() = custom.name ?: content.metadata.name
+    get() = custom.name ?: goodreads?.title ?: content.metadata.name
 
   val author: String?
-    get() = custom.author ?: content.metadata.author
+    get() = custom.author ?: goodreads?.author ?: content.metadata.author
 
   val cover: File?
     get() = custom.cover ?: content.metadata.cover
 
   val series: String?
-    get() = custom.series ?: content.metadata.series
+    get() = custom.series ?: goodreads?.series ?: content.metadata.series
 
   val part: String?
-    get() = custom.part ?: content.metadata.part
+    get() = custom.part ?: if (goodreads?.series != null) goodreads.part else content.metadata.part
+
+  val genre: String?
+    get() =
+      goodreads?.genres?.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: content.metadata.genre
+
+  val narrator: String?
+    get() = content.metadata.narrator
 
   val coverUrl: String?
     get() = cover?.toURI()?.toString() ?: serverCoverUrl

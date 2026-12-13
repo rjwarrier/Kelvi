@@ -1184,4 +1184,8 @@
     <string name="cover.browser.confirm">Download this cover?</string>
     <!-- Button that downloads a selected cover image. -->
     <string name="cover.browser.download">Download image</string>
+    <!-- Removes a book from the visible library without deleting its audio files. -->
+    <string name="book.remove.library">Remove from library</string>
+    <!-- Explanation below the remove action and in its confirmation. -->
+    <string name="book.remove.keep_files">Your files stay on disk. Restore this book from Hidden books.</string>
 </resources>

@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Zoek een luisterboekomslag en houd de afbeelding ingedrukt om deze te downloaden.</string>
     <string name="cover.browser.confirm">Deze omslag downloaden?</string>
     <string name="cover.browser.download">Afbeelding downloaden</string>
+    <string name="book.remove.library">Verwijderen uit bibliotheek</string>
+    <string name="book.remove.keep_files">Je bestanden blijven op de schijf. Zet het boek terug via Verborgen boeken.</string>
 </resources>

@@ -616,6 +616,7 @@ private fun BottomSheetItem.supportingText(
           }
       }
     }
+    BottomSheetItem.Hide -> stringResource(StringsR.string.book_remove_keep_files)
     BottomSheetItem.RetryDownload -> stringResource(StringsR.string.book_download_failed)
     BottomSheetItem.RemoveDownload ->
       (download as? BookDownloadState.Downloaded)?.let {

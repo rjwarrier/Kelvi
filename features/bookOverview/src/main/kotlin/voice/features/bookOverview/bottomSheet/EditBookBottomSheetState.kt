@@ -45,7 +45,7 @@ enum class BottomSheetItem(
   InternetCover(StringsR.string.book_edit_cover_internet, UiR.drawable.ic_image_search),
   FileCover(StringsR.string.book_edit_cover_file, UiR.drawable.ic_image),
   SplitOrJoin(StringsR.string.book_split_or_join, UiR.drawable.ic_folder),
-  Hide(StringsR.string.book_hide, UiR.drawable.ic_visibility_off),
+  Hide(StringsR.string.book_remove_library, UiR.drawable.ic_visibility_off),
   Show(StringsR.string.book_show, UiR.drawable.ic_visibility),
   Select(StringsR.string.book_select, UiR.drawable.ic_check_circle),
   Download(StringsR.string.book_download_action, UiR.drawable.ic_download),

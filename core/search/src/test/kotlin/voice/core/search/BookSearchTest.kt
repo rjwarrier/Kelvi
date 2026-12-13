@@ -3,15 +3,19 @@ package voice.core.search
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.mockk.every
+import io.mockk.mockk
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.runner.RunWith
 import voice.core.common.DispatcherProvider
 import voice.core.data.Book
 import voice.core.data.BookId
+import voice.core.data.GoodreadsMetadata
 import voice.core.data.MarkData
 import voice.core.data.repo.BookContentRepoImpl
 import voice.core.data.repo.BookRepositoryImpl
@@ -21,6 +25,27 @@ import voice.core.data.repo.internals.AppDb
 
 @RunWith(AndroidJUnit4::class)
 class BookSearchTest {
+
+  @Test
+  fun `search uses the imported title author series and genres`() {
+    val imported =
+      book(name = "File title", author = "File author", genre = "Old genre")
+        .copy(
+          goodreads =
+            GoodreadsMetadata(
+              url = "https://www.goodreads.com/book/show/123",
+              title = "Dune",
+              author = "Frank Herbert",
+              series = "Dune Chronicles",
+              genres = listOf("Science Fiction"),
+            ),
+        )
+    test(imported) {
+      listOf("Dune", "Herbert", "Chronicles", "Science Fiction").forEach { query ->
+        assertEquals(listOf(imported.id), search.search(query).map { it.book.id })
+      }
+    }
+  }
 
   @Suppress("SpellCheckingInspection")
   private val commendatore =
@@ -610,13 +635,16 @@ class BookSearchTest {
         .build()
     val contentRepo = BookContentRepoImpl(db.bookContentDao())
     val customMetadataRepo = CustomMetadataRepoImpl(db.customMetadataDao())
+    val imported = MutableStateFlow<Map<String, GoodreadsMetadata>>(emptyMap())
     val repo =
       BookRepositoryImpl(
         chapterRepo = ChapterRepoImpl(db.chapterDao()),
         contentRepo = contentRepo,
         customMetadataRepo = customMetadataRepo,
+        goodreads = mockk { every { data } returns imported },
       )
     suspend fun addBook(book: Book) {
+      book.goodreads?.let { imported.value = imported.value + (book.id.value to it) }
       db.bookContentDao().insertAll(listOf(book.content))
       customMetadataRepo.put(book.custom)
       db.chapterDao().insertAll(book.chapters)

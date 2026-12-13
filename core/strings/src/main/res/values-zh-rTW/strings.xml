@@ -636,4 +636,6 @@
     <string name="cover.browser.hint">找到有聲書封面後，長按圖片即可下載。</string>
     <string name="cover.browser.confirm">要下載這個封面嗎？</string>
     <string name="cover.browser.download">下載圖片</string>
+    <string name="book.remove.library">從書庫移除</string>
+    <string name="book.remove.keep_files">檔案仍保留在磁碟上。你可以從「隱藏的書籍」中還原這本書。</string>
 </resources>

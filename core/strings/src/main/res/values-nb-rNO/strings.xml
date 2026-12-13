@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Finn et lydbokomslag, og trykk og hold på bildet for å laste det ned.</string>
     <string name="cover.browser.confirm">Last ned dette omslaget?</string>
     <string name="cover.browser.download">Last ned bilde</string>
+    <string name="book.remove.library">Fjern fra biblioteket</string>
+    <string name="book.remove.keep_files">Filene dine blir på disken. Gjenopprett boka fra Skjulte bøker.</string>
 </resources>

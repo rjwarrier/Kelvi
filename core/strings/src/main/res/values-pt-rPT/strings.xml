@@ -708,4 +708,6 @@
     <string name="cover.browser.hint">Procure uma capa de audiobook e mantenha a imagem premida para a transferir.</string>
     <string name="cover.browser.confirm">Transferir esta capa?</string>
     <string name="cover.browser.download">Transferir imagem</string>
+    <string name="book.remove.library">Remover da biblioteca</string>
+    <string name="book.remove.keep_files">Os teus ficheiros ficam no disco. Restaura o livro em Livros ocultos.</string>
 </resources>

@@ -708,4 +708,6 @@
     <string name="cover.browser.hint">Cerqueu una portada d\'audiollibre i manteniu premuda la imatge per baixar-la.</string>
     <string name="cover.browser.confirm">Voleu baixar aquesta portada?</string>
     <string name="cover.browser.download">Baixa la imatge</string>
+    <string name="book.remove.library">Suprimeix de la biblioteca</string>
+    <string name="book.remove.keep_files">Els fitxers es conserven al disc. Restaura el llibre des de Llibres ocults.</string>
 </resources>

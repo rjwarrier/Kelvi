@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Βρείτε ένα εξώφυλλο ηχητικού βιβλίου και πατήστε παρατεταμένα την εικόνα για λήψη.</string>
     <string name="cover.browser.confirm">Λήψη αυτού του εξωφύλλου;</string>
     <string name="cover.browser.download">Λήψη εικόνας</string>
+    <string name="book.remove.library">Αφαίρεση από τη βιβλιοθήκη</string>
+    <string name="book.remove.keep_files">Τα αρχεία παραμένουν στον δίσκο. Επαναφέρετε το βιβλίο από τα Κρυμμένα βιβλία.</string>
 </resources>

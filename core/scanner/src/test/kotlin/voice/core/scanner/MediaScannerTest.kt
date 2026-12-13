@@ -29,6 +29,7 @@ import voice.core.data.Bookmark
 import voice.core.data.Chapter
 import voice.core.data.ChapterId
 import voice.core.data.CustomMetadata
+import voice.core.data.GoodreadsDetailsStore
 import voice.core.data.MAX_CHAPTER_IDS_BYTES
 import voice.core.data.MarkData
 import voice.core.data.folders.FolderContent
@@ -1318,6 +1319,7 @@ class MediaScannerTest {
             customMetadataRepo = customMetadataRepo,
             mediaAnalyzer = mediaAnalyzer,
             fileFactory = FileBasedDocumentFactory,
+            goodreads = GoodreadsDetailsStore(MemoryDataStore(emptyMap())),
           ),
         deviceHasPermissionBug = mockk(),
         progressCarryOver =
@@ -1332,7 +1334,13 @@ class MediaScannerTest {
         bookFinder = BookFinder(folderContents),
       )
 
-    val bookRepo = BookRepositoryImpl(chapterRepo, bookContentRepo, customMetadataRepo)
+    val bookRepo =
+      BookRepositoryImpl(
+        chapterRepo,
+        bookContentRepo,
+        customMetadataRepo,
+        GoodreadsDetailsStore(MemoryDataStore(emptyMap())),
+      )
 
     // with its own chapter repo like in the app, so only the database is shared with the scanner
     val previewer =
@@ -1350,6 +1358,7 @@ class MediaScannerTest {
             customMetadataRepo = customMetadataRepo,
             mediaAnalyzer = mediaAnalyzer,
             fileFactory = FileBasedDocumentFactory,
+            goodreads = GoodreadsDetailsStore(MemoryDataStore(emptyMap())),
           ),
       )
 

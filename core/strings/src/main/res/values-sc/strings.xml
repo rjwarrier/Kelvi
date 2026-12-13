@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Chirca una cobertedda de audiolibru e mantene s\'immàgine carcada pro la iscarrigare.</string>
     <string name="cover.browser.confirm">Boles iscarrigare custa cobertedda?</string>
     <string name="cover.browser.download">Iscàrriga s\'immàgine</string>
+    <string name="book.remove.library">Boga dae sa biblioteca</string>
+    <string name="book.remove.keep_files">Sos archìvios abarrant in su discu. Torra a mustrare su libru dae Libros cuados.</string>
 </resources>

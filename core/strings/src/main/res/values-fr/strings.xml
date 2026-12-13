@@ -708,4 +708,6 @@
     <string name="cover.browser.hint">Cherchez une couverture de livre audio, puis appuyez longuement sur l\'image pour la télécharger.</string>
     <string name="cover.browser.confirm">Télécharger cette couverture ?</string>
     <string name="cover.browser.download">Télécharger l\'image</string>
+    <string name="book.remove.library">Retirer de la bibliothèque</string>
+    <string name="book.remove.keep_files">Vos fichiers restent sur le disque. Restaurez ce livre depuis Livres masqués.</string>
 </resources>

@@ -744,4 +744,6 @@
     <string name="cover.browser.hint">Знайдіть обкладинку аудіокниги, а потім натисніть і утримуйте зображення, щоб завантажити його.</string>
     <string name="cover.browser.confirm">Завантажити цю обкладинку?</string>
     <string name="cover.browser.download">Завантажити зображення</string>
+    <string name="book.remove.library">Прибрати з бібліотеки</string>
+    <string name="book.remove.keep_files">Файли залишаться на диску. Повернути книгу можна з розділу «Приховані книги».</string>
 </resources>

@@ -816,4 +816,6 @@
     <string name="cover.browser.hint">يمكنك البحث عن غلاف كتاب صوتي، ثم الضغط مطوّلًا على الصورة لتنزيلها.</string>
     <string name="cover.browser.confirm">هل تريد تنزيل هذا الغلاف؟</string>
     <string name="cover.browser.download">تنزيل الصورة</string>
+    <string name="book.remove.library">إزالة من المكتبة</string>
+    <string name="book.remove.keep_files">تبقى ملفاتك على القرص. يمكن استعادة الكتاب من الكتب المخفية.</string>
 </resources>

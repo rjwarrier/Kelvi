@@ -75,21 +75,22 @@ class EditBookViewModel(
       saveOnServer(state)
       return
     }
-    scope.launch {
-      // only what the listener changed, so the other name keeps following the files
-      repo.updateCustomMetadata(state.bookId) { custom ->
-        var edited = custom
-        if (state.title != state.initialTitle) edited = edited.copy(name = state.title.trim())
-        if (state.author != state.initialAuthor)
-          edited = edited.copy(author = state.author.trim().ifEmpty { null })
-        if (state.series != state.initialSeries)
-          edited = edited.copy(series = state.series.trim().ifEmpty { null })
-        if (state.part != state.initialPart)
-          edited = edited.copy(part = state.part.trim().ifEmpty { null })
-        edited
-      }
-    }
+    scope.launch { saveLocalChanges(state) }
     _state.value = null
+  }
+
+  private suspend fun saveLocalChanges(state: EditBookState) {
+    repo.updateCustomMetadata(state.bookId) { custom ->
+      var edited = custom
+      if (state.title != state.initialTitle) edited = edited.copy(name = state.title.trim())
+      if (state.author != state.initialAuthor)
+        edited = edited.copy(author = state.author.trim().ifEmpty { null })
+      if (state.series != state.initialSeries)
+        edited = edited.copy(series = state.series.trim().ifEmpty { null })
+      if (state.part != state.initialPart)
+        edited = edited.copy(part = state.part.trim().ifEmpty { null })
+      edited
+    }
   }
 
   private fun saveOnServer(state: EditBookState) {
@@ -110,6 +111,7 @@ class EditBookViewModel(
     _state.value = state.copy(saving = true, serverResult = null)
     scope.launch {
       val result = serverLibrary.updateBook(state.bookId, edit)
+      if (result == ServerEdit.Saved) saveLocalChanges(state)
       _state.value = _state.value?.copy(saving = false, serverResult = result)
     }
   }

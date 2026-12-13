@@ -744,4 +744,6 @@
     <string name="cover.browser.hint">Найдите обложку аудиокниги, затем нажмите и удерживайте изображение, чтобы скачать его.</string>
     <string name="cover.browser.confirm">Скачать эту обложку?</string>
     <string name="cover.browser.download">Скачать изображение</string>
+    <string name="book.remove.library">Убрать из библиотеки</string>
+    <string name="book.remove.keep_files">Файлы останутся на диске. Вернуть книгу можно из раздела «Скрытые книги».</string>
 </resources>

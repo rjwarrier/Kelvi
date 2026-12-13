@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Најдете корица за аудио книга, па притиснете и задржете ја сликата за да ја преземете.</string>
     <string name="cover.browser.confirm">Да се преземе оваа корица?</string>
     <string name="cover.browser.download">Преземи слика</string>
+    <string name="book.remove.library">Отстрани од библиотеката</string>
+    <string name="book.remove.keep_files">Датотеките остануваат на дискот. Врати ја книгата од Скриени книги.</string>
 </resources>

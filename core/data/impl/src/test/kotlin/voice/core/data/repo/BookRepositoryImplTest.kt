@@ -3,6 +3,7 @@ package voice.core.data.repo
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.cash.turbine.test
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
@@ -17,6 +18,9 @@ import voice.core.data.BookMetadata
 import voice.core.data.Chapter
 import voice.core.data.ChapterId
 import voice.core.data.CustomMetadata
+import voice.core.data.GoodreadsDetailsStore
+import voice.core.data.GoodreadsMetadata
+import voice.core.data.folders.MemoryDataStore
 import voice.core.data.repo.internals.AppDb
 
 @RunWith(AndroidJUnit4::class)
@@ -29,11 +33,75 @@ class BookRepositoryImplTest {
   private val contentRepo = BookContentRepoImpl(db.bookContentDao())
   private val customMetadataRepo = CustomMetadataRepoImpl(db.customMetadataDao())
   private val chapterRepo = ChapterRepoImpl(db.chapterDao())
-  private val repo = BookRepositoryImpl(chapterRepo, contentRepo, customMetadataRepo)
+  private val goodreads = GoodreadsDetailsStore(MemoryDataStore(emptyMap()))
+  private val repo = BookRepositoryImpl(chapterRepo, contentRepo, customMetadataRepo, goodreads)
 
   @After
   fun tearDown() {
     db.close()
+  }
+
+  @Test
+  fun `imported details refresh every repository view and survive a source rescan`() = runTest {
+    chapterRepo.put(chapter())
+    val source =
+      content(name = "Filename title", author = "File author", series = "Old series", part = "9")
+    contentRepo.put(source)
+    val imported =
+      GoodreadsMetadata(
+        url = "https://www.goodreads.com/book/show/123",
+        title = "Book title",
+        author = "Book author",
+        series = "Book series",
+        part = "2",
+        genres = listOf("Fantasy", "Adventure"),
+      )
+    repo.flow(source.id).test {
+      assertEquals("Filename title", awaitItem()?.name)
+      goodreads.updateData { mapOf(source.id.value to imported) }
+      val updated = requireNotNull(awaitItem())
+      assertEquals("Book title", updated.name)
+      assertEquals("Book author", updated.author)
+      assertEquals("Book series", updated.series)
+      assertEquals("2", updated.part)
+      assertEquals("Fantasy, Adventure", updated.genre)
+      assertEquals(updated, repo.get(source.id))
+      assertEquals(updated, repo.all().single())
+      assertEquals(updated, repo.flow().first().single())
+      contentRepo.put(
+        source.copy(metadata = source.metadata.copy(name = "Changed file", genre = "Wrong genre")),
+      )
+      val rescanned = requireNotNull(awaitItem())
+      assertEquals("Book title", rescanned.name)
+      assertEquals("Fantasy, Adventure", rescanned.genre)
+      assertEquals(source.id, rescanned.id)
+    }
+  }
+
+  @Test
+  fun `manual details can override Goodreads even when they match the source file`() = runTest {
+    chapterRepo.put(chapter())
+    val source = content(name = "File title", author = "File author")
+    contentRepo.put(source)
+    goodreads.updateData {
+      mapOf(source.id.value to GoodreadsMetadata(url = "", title = "Fetched title"))
+    }
+    repo.updateCustomMetadata(source.id) { it.copy(name = "File title") }
+    assertEquals("File title", repo.get(source.id)?.name)
+    assertEquals("File title", customMetadataRepo.get(source.id).name)
+  }
+
+  @Test
+  fun `imported series without an order does not show the source series order`() = runTest {
+    chapterRepo.put(chapter())
+    val source =
+      content(name = "File title", author = "File author", series = "File series", part = "9")
+    contentRepo.put(source)
+    goodreads.updateData {
+      mapOf(source.id.value to GoodreadsMetadata(url = "", series = "Fetched series"))
+    }
+    assertEquals("Fetched series", repo.get(source.id)?.series)
+    assertEquals(null, repo.get(source.id)?.part)
   }
 
   @Test

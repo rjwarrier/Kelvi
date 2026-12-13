@@ -708,4 +708,6 @@
     <string name="cover.browser.hint">Encontre uma capa de audiobook e mantenha a imagem pressionada para baixá-la.</string>
     <string name="cover.browser.confirm">Baixar esta capa?</string>
     <string name="cover.browser.download">Baixar imagem</string>
+    <string name="book.remove.library">Remover da biblioteca</string>
+    <string name="book.remove.keep_files">Seus arquivos ficam no disco. Restaure o livro em Livros ocultos.</string>
 </resources>

@@ -708,4 +708,6 @@
     <string name="cover.browser.hint">Busca una portada de audiolibro y mantén pulsada la imagen para descargarla.</string>
     <string name="cover.browser.confirm">¿Descargar esta portada?</string>
     <string name="cover.browser.download">Descargar imagen</string>
+    <string name="book.remove.library">Quitar de la biblioteca</string>
+    <string name="book.remove.keep_files">Tus archivos se conservan en el disco. Recupera el libro desde Libros ocultos.</string>
 </resources>

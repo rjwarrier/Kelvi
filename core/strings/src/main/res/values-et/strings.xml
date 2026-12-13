@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Leia heliraamatu kaanepilt ja hoia selle allalaadimiseks sõrme pildil.</string>
     <string name="cover.browser.confirm">Kas laadida see kaanepilt alla?</string>
     <string name="cover.browser.download">Laadi pilt alla</string>
+    <string name="book.remove.library">Eemalda kogust</string>
+    <string name="book.remove.keep_files">Failid jäävad kettale. Taasta raamat peidetud raamatute hulgast.</string>
 </resources>

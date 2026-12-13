@@ -744,4 +744,6 @@
     <string name="cover.browser.hint">Znajdź okładkę audiobooka, a następnie naciśnij i przytrzymaj obraz, aby go pobrać.</string>
     <string name="cover.browser.confirm">Pobrać tę okładkę?</string>
     <string name="cover.browser.download">Pobierz obraz</string>
+    <string name="book.remove.library">Usuń z biblioteki</string>
+    <string name="book.remove.keep_files">Pliki pozostaną na dysku. Przywróć książkę z listy Ukryte książki.</string>
 </resources>

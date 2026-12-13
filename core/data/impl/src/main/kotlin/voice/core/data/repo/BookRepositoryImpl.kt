@@ -6,12 +6,15 @@ import dev.zacsweers.metro.SingleIn
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import voice.core.data.Book
 import voice.core.data.BookContent
 import voice.core.data.BookId
 import voice.core.data.CustomMetadata
+import voice.core.data.GoodreadsDetailsStore
+import voice.core.data.GoodreadsMetadata
 import voice.core.logging.api.Logger
 
 @SingleIn(AppScope::class)
@@ -20,6 +23,7 @@ public class BookRepositoryImpl(
   private val chapterRepo: ChapterRepoImpl,
   private val contentRepo: BookContentRepo,
   private val customMetadataRepo: CustomMetadataRepo,
+  private val goodreads: GoodreadsDetailsStore,
 ) : BookRepository {
 
   private var warmedUp = false
@@ -37,30 +41,37 @@ public class BookRepositoryImpl(
   }
 
   override fun flow(): Flow<List<Book>> {
-    return combine(contentRepo.flow(), customMetadataRepo.flow()) { contents, customs ->
+    return combine(contentRepo.flow(), customMetadataRepo.flow(), goodreads.data) {
+      contents,
+      customs,
+      details ->
       contents
         .filter { it.isActive }
         .mapNotNull { content ->
-          content.book(customs[content.id] ?: CustomMetadata(content.id))
+          content.book(customs[content.id] ?: CustomMetadata(content.id), details[content.id.value])
         }
     }
   }
 
   override suspend fun all(): List<Book> {
+    val details = goodreads.data.first()
     return contentRepo
       .all()
       .filter { it.isActive }
-      .mapNotNull { it.book(customMetadataRepo.get(it.id)) }
+      .mapNotNull { it.book(customMetadataRepo.get(it.id), details[it.id.value]) }
   }
 
   override fun flow(id: BookId): Flow<Book?> {
-    return combine(contentRepo.flow(id), customMetadataRepo.flow(id)) { content, custom ->
-      content?.book(custom)
+    return combine(contentRepo.flow(id), customMetadataRepo.flow(id), goodreads.data) {
+      content,
+      custom,
+      details ->
+      content?.book(custom, details[id.value])
     }
   }
 
   override suspend fun get(id: BookId): Book? {
-    return contentRepo.get(id)?.book(customMetadataRepo.get(id))
+    return contentRepo.get(id)?.book(customMetadataRepo.get(id), goodreads.data.first()[id.value])
   }
 
   override suspend fun updateBook(
@@ -90,20 +101,33 @@ public class BookRepositoryImpl(
     mutex.withLock {
       val content = contentRepo.get(id) ?: return
       val custom = customMetadataRepo.get(id)
-      val updated = update(custom).followingFiles(content.metadata)
+      val details = goodreads.data.first()[id.value]
+      val updated =
+        update(custom)
+          .followingFiles(
+            content.metadata.copy(
+              name = details?.title ?: content.metadata.name,
+              author = details?.author ?: content.metadata.author,
+              series = details?.series ?: content.metadata.series,
+              part = if (details?.series != null) details.part else content.metadata.part,
+            ),
+          )
       if (updated != custom) {
         customMetadataRepo.put(updated)
       }
     }
   }
 
-  private suspend fun BookContent.book(custom: CustomMetadata): Book? {
+  private suspend fun BookContent.book(custom: CustomMetadata, details: GoodreadsMetadata?): Book? {
     warmUp()
     val chapterVersion = chapterRepo.version
     // a position save replaces one content, so the others are the same objects as before
     built[id]?.let {
       if (
-        it.book.content === this && it.book.custom == custom && it.chapterVersion == chapterVersion
+        it.book.content === this &&
+          it.book.custom == custom &&
+          it.book.goodreads == details &&
+          it.chapterVersion == chapterVersion
       ) {
         return it.book
       }
@@ -121,6 +145,7 @@ public class BookRepositoryImpl(
             chapter
           },
         custom = custom,
+        goodreads = details,
       )
     built[id] = BuiltBook(book, chapterVersion)
     return book

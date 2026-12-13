@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -35,6 +36,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -55,6 +57,7 @@ import dev.zacsweers.metro.Provides
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import voice.core.common.rootGraphAs
 import voice.core.data.Book
 import voice.core.data.BookId
@@ -202,6 +205,9 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
   val imported by model.goodreads.data.collectAsState(emptyMap())
   val metadata = imported[id.value]
   var fetching by rememberSaveable(id.value) { mutableStateOf(false) }
+  var removing by rememberSaveable(id.value) { mutableStateOf(false) }
+  var savingRemoval by remember { mutableStateOf(false) }
+  val scope = rememberCoroutineScope()
   var editing by rememberSaveable(id.value) { mutableStateOf(false) }
   var draft by rememberSaveable(id.value, description) { mutableStateOf(description) }
   ToolsScaffold(stringResource(StringsR.string.book_details_title), model::close) { padding ->
@@ -231,8 +237,8 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
           Text(current.name, style = MaterialTheme.typography.headlineSmall)
           current.author?.let { Text(it) }
           current.series?.let { Text(listOfNotNull(it, current.part).joinToString(" · ")) }
-          current.content.metadata.narrator?.let { Text(it) }
-          if (metadata?.genres.isNullOrEmpty()) current.content.metadata.genre?.let { Text(it) }
+          current.narrator?.let { Text(it) }
+          if (metadata?.genres.isNullOrEmpty()) current.genre?.let { Text(it) }
           if (!id.isRemote)
             Text(
               id.value.toUri().lastPathSegment.orEmpty(),
@@ -350,9 +356,60 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
           "${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(session.startedAtMillis))} · ${formatTime(session.listenedMillis)}",
         )
       }
+      item {
+        HorizontalDivider()
+        TextButton(
+          onClick = {
+            if (current.custom.hidden) scope.launch { model.restoreToLibrary(id) }
+            else removing = true
+          },
+        ) {
+          Text(
+            stringResource(
+              if (current.custom.hidden) StringsR.string.book_show
+              else StringsR.string.book_remove_library,
+            ),
+          )
+        }
+        if (!current.custom.hidden)
+          Text(
+            stringResource(StringsR.string.book_remove_keep_files),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+      }
     }
   }
   if (fetching && book != null) GoodreadsDialog(book, model, onClose = { fetching = false })
+  if (removing)
+    AlertDialog(
+      onDismissRequest = { if (!savingRemoval) removing = false },
+      title = { Text(stringResource(StringsR.string.book_remove_library)) },
+      text = { Text(stringResource(StringsR.string.book_remove_keep_files)) },
+      confirmButton = {
+        TextButton(
+          enabled = !savingRemoval,
+          onClick = {
+            savingRemoval = true
+            scope.launch {
+              try {
+                model.removeFromLibrary(id)
+                removing = false
+              } finally {
+                savingRemoval = false
+              }
+            }
+          },
+        ) {
+          Text(stringResource(StringsR.string.book_remove_library))
+        }
+      },
+      dismissButton = {
+        TextButton(enabled = !savingRemoval, onClick = { removing = false }) {
+          Text(stringResource(StringsR.string.common_dialog_cancel))
+        }
+      },
+    )
 }
 
 private data class LoadedBook(val book: Book?)

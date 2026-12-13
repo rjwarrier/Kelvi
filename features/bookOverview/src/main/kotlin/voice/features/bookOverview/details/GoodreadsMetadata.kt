@@ -1,33 +1,15 @@
 package voice.features.bookOverview.details
 
 import androidx.core.text.HtmlCompat
-import androidx.datastore.core.DataStore
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.Inject
-import dev.zacsweers.metro.SingleIn
 import java.net.URI
 import java.net.URLEncoder
 import java.time.Instant
 import java.time.ZoneOffset
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.builtins.MapSerializer
-import kotlinx.serialization.builtins.serializer
 import org.json.JSONObject
-import voice.core.datastore.VoiceDataStoreFactory
 
-@Serializable
-data class GoodreadsMetadata(
-  val url: String,
-  val title: String? = null,
-  val author: String? = null,
-  val series: String? = null,
-  val part: String? = null,
-  val description: String? = null,
-  val genres: List<String> = emptyList(),
-  val year: Int? = null,
-  val rating: Double? = null,
-  val ratingsCount: Int? = null,
-)
+typealias GoodreadsMetadata = voice.core.data.GoodreadsMetadata
+
+typealias GoodreadsDetailsStore = voice.core.data.GoodreadsDetailsStore
 
 internal enum class GoodreadsField {
   Title,
@@ -140,18 +122,3 @@ internal fun parseGoodreadsMetadata(json: String, url: String): GoodreadsMetadat
 
 private fun JSONObject.text(key: String): String? =
   if (isNull(key)) null else optString(key).trim().takeIf { it.isNotEmpty() && it != "null" }
-
-@SingleIn(AppScope::class)
-class GoodreadsDetailsStore(store: DataStore<Map<String, GoodreadsMetadata>>) :
-  DataStore<Map<String, GoodreadsMetadata>> by store {
-  @Inject
-  constructor(
-    factory: VoiceDataStoreFactory,
-  ) : this(
-    factory.create(
-      MapSerializer(String.serializer(), GoodreadsMetadata.serializer()),
-      emptyMap(),
-      "goodreadsDetails",
-    ),
-  )
-}

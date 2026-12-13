@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Hitta ett ljudboksomslag och tryck länge på bilden för att ladda ned den.</string>
     <string name="cover.browser.confirm">Ladda ned det här omslaget?</string>
     <string name="cover.browser.download">Ladda ned bild</string>
+    <string name="book.remove.library">Ta bort från biblioteket</string>
+    <string name="book.remove.keep_files">Dina filer finns kvar på disken. Återställ boken från Dolda böcker.</string>
 </resources>

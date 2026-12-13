@@ -229,6 +229,7 @@ class CoverScannerTest {
           customMetadataRepo = mockk(),
           mediaAnalyzer = mockk(),
           fileFactory = mockk(),
+          goodreads = mockk(),
         )
         .parse(
           chapters,

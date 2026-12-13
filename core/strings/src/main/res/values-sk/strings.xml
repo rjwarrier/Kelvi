@@ -744,4 +744,6 @@
     <string name="cover.browser.hint">Nájdite obálku audioknihy a potom podržte obrázok, aby ste ho stiahli.</string>
     <string name="cover.browser.confirm">Stiahnuť túto obálku?</string>
     <string name="cover.browser.download">Stiahnuť obrázok</string>
+    <string name="book.remove.library">Odobrať z knižnice</string>
+    <string name="book.remove.keep_files">Súbory zostanú na disku. Knihu obnovíte zo Skrytých kníh.</string>
 </resources>

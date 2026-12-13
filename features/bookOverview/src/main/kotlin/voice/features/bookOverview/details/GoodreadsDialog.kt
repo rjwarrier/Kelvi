@@ -241,7 +241,7 @@ private fun GoodreadsPreview(
               GoodreadsField.Series -> listOfNotNull(book.series, book.part).joinToString(" · ")
               GoodreadsField.Description -> descriptions[book.id.value]
               GoodreadsField.Genres ->
-                previous?.genres?.joinToString(", ") ?: book.content.metadata.genre
+                previous?.genres?.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: book.genre
               GoodreadsField.Info -> previous?.infoText()
             }.orEmpty()
           val after =

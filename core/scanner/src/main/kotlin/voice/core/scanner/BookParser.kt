@@ -3,12 +3,14 @@ package voice.core.scanner
 import dev.zacsweers.metro.Inject
 import kotlin.time.Clock
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.first
 import voice.core.data.Book
 import voice.core.data.BookContent
 import voice.core.data.BookId
 import voice.core.data.BookMetadata
 import voice.core.data.Chapter
 import voice.core.data.CustomMetadata
+import voice.core.data.GoodreadsDetailsStore
 import voice.core.data.repo.BookContentRepo
 import voice.core.data.repo.CustomMetadataRepo
 import voice.core.data.toUri
@@ -22,6 +24,7 @@ internal class BookParser(
   private val customMetadataRepo: CustomMetadataRepo,
   private val mediaAnalyzer: MediaAnalyzer,
   private val fileFactory: CachedDocumentFileFactory,
+  private val goodreads: GoodreadsDetailsStore,
 ) {
 
   suspend fun parseAndStore(
@@ -50,7 +53,9 @@ internal class BookParser(
           noEmbeddedCover = stored.metadata.noEmbeddedCover && sameFirstFile,
         )
     val custom = customMetadataRepo.get(stored.id)
-    val updatedCustom = custom.followingFiles(metadata)
+    val updatedCustom =
+      if (goodreads.data.first().containsKey(stored.id.value)) custom
+      else custom.followingFiles(metadata)
     if (updatedCustom != custom) customMetadataRepo.put(updatedCustom)
     val updated = stored.copy(metadata = metadata)
     if (updated != stored) contentRepo.put(updated)

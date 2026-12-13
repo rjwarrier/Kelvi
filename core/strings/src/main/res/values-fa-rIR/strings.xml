@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">جلد یک کتاب صوتی را پیدا کنید، سپس برای دانلود، تصویر را لمس کنید و نگه دارید.</string>
     <string name="cover.browser.confirm">این جلد دانلود شود؟</string>
     <string name="cover.browser.download">دانلود تصویر</string>
+    <string name="book.remove.library">حذف از کتابخانه</string>
+    <string name="book.remove.keep_files">فایل‌ها روی دیسک می‌مانند. کتاب را از بخش کتاب‌های پنهان بازیابی کنید.</string>
 </resources>

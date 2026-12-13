@@ -39,7 +39,7 @@ class EditBookViewModelTest {
     mockk<BookRepository> {
       coEvery { get(book.id) } returns book
       coEvery { all() } returns listOf(book)
-      coEvery { updateCustomMetadata(book.id, capture(update)) } returns Unit
+      coEvery { updateCustomMetadata(any(), capture(update)) } returns Unit
     }
   private val serverLibrary =
     mockk<ServerLibrary> {
@@ -261,6 +261,8 @@ class EditBookViewModelTest {
       }
       assertEquals(ServerEdit.Saved, viewModel.state.value?.serverResult)
       assertFalse(viewModel.state.value!!.saving)
+      assertEquals("Expanse", update.captured(serverBook.custom).series)
+      assertEquals("2", update.captured(serverBook.custom).part)
     }
 
   @Test

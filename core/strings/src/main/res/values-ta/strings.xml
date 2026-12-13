@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">ஒலிப்புத்தக அட்டைப் படத்தைத் தேடி, பதிவிறக்கப் படத்தை நீண்ட நேரம் அழுத்துங்கள்.</string>
     <string name="cover.browser.confirm">இந்த அட்டைப் படத்தைப் பதிவிறக்கவா?</string>
     <string name="cover.browser.download">படத்தைப் பதிவிறக்கு</string>
+    <string name="book.remove.library">நூலகத்திலிருந்து அகற்று</string>
+    <string name="book.remove.keep_files">உங்கள் கோப்புகள் வட்டில் இருக்கும். மறைக்கப்பட்ட புத்தகங்களிலிருந்து இந்தப் புத்தகத்தை மீட்டெடுக்கலாம்.</string>
 </resources>

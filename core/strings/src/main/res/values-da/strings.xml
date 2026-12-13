@@ -672,4 +672,6 @@
     <string name="cover.browser.hint">Find et lydbogscover, og hold fingeren på billedet for at downloade det.</string>
     <string name="cover.browser.confirm">Download dette cover?</string>
     <string name="cover.browser.download">Download billede</string>
+    <string name="book.remove.library">Fjern fra bibliotek</string>
+    <string name="book.remove.keep_files">Dine filer bliver på disken. Gendan bogen fra Skjulte bøger.</string>
 </resources>
