@@ -661,4 +661,15 @@
     <string name="library_health_scan">Etsi uudelleen</string>
     <string name="book_details_title">Kirjan tiedot</string>
     <string name="book_details_description">Kuvaus</string>
+    <string name="goodreads.fetch">Hae Goodreadsista</string>
+    <string name="goodreads.search">Kirjan nimi, kirjailija tai Goodreads-linkki</string>
+    <string name="goodreads.capture">Käytä tätä kirjaa</string>
+    <string name="goodreads.preview">Tarkista kirjan tiedot</string>
+    <string name="goodreads.failed">Tietoja ei voitu lukea tai tallentaa. Avaa kirjan sivu ja yritä uudelleen.</string>
+    <string name="goodreads.genres">Tyylilajit</string>
+    <string name="goodreads.info">Goodreads-tiedot</string>
+    <string name="goodreads.hint">Valitse päivitettävät tiedot. Lainaukset ja kannet pysyvät ennallaan.</string>
+    <string name="cover.browser.hint">Etsi äänikirjan kansi ja lataa se pitämällä kuvaa painettuna.</string>
+    <string name="cover.browser.confirm">Ladataanko tämä kansi?</string>
+    <string name="cover.browser.download">Lataa kuva</string>
 </resources>

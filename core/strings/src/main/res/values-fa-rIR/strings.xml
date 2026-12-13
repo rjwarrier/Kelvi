@@ -661,4 +661,15 @@
     <string name="library_health_scan">پویش دوباره</string>
     <string name="book_details_title">جزئیات کتاب</string>
     <string name="book_details_description">توضیحات</string>
+    <string name="goodreads.fetch">دریافت از Goodreads</string>
+    <string name="goodreads.search">عنوان کتاب، نویسنده یا پیوند Goodreads</string>
+    <string name="goodreads.capture">استفاده از این کتاب</string>
+    <string name="goodreads.preview">بررسی جزئیات کتاب</string>
+    <string name="goodreads.failed">خواندن یا ذخیرهٔ این جزئیات ممکن نشد. صفحهٔ کتاب را باز کنید و دوباره تلاش کنید.</string>
+    <string name="goodreads.genres">ژانرها</string>
+    <string name="goodreads.info">اطلاعات Goodreads</string>
+    <string name="goodreads.hint">جزئیاتی را که می‌خواهید به‌روز شوند انتخاب کنید. نقل‌قول‌ها و جلدها تغییری نمی‌کنند.</string>
+    <string name="cover.browser.hint">جلد یک کتاب صوتی را پیدا کنید، سپس برای دانلود، تصویر را لمس کنید و نگه دارید.</string>
+    <string name="cover.browser.confirm">این جلد دانلود شود؟</string>
+    <string name="cover.browser.download">دانلود تصویر</string>
 </resources>

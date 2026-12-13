@@ -5,49 +5,39 @@ package voice.features.playbackScreen.view
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FloatingToolbarDefaults
-import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.material3.ripple
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -89,12 +79,15 @@ internal fun ActionToolbar(
   modifier: Modifier = Modifier,
 ) {
   val speedFormat = remember { DecimalFormat("0.0#") }
-  HorizontalFloatingToolbar(
-    expanded = true,
+  Surface(
     modifier = modifier,
-    colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
+    shape = MaterialTheme.shapes.large,
+    color = MaterialTheme.colorScheme.surfaceContainerLow,
   ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(
+      modifier = Modifier.horizontalScroll(rememberScrollState()).padding(4.dp),
+      horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
       if (showChapters) {
         ToolbarAction(
           active = false,
@@ -115,8 +108,6 @@ internal fun ActionToolbar(
           (sleepTimerState as? BookPlayViewState.SleepTimerViewState.Enabled.WithDuration)?.let {
             formatTime(it.leftDuration.inWholeMilliseconds)
           },
-        // it counts down every second, rolling would keep it moving the whole time
-        rollLabel = false,
         onClick = onSleepTimerClick,
         modifier = Modifier.testTag("sleep_timer"),
       )
@@ -158,47 +149,19 @@ private fun BookmarkAction(
   modifier: Modifier = Modifier,
 ) {
   val haptics = LocalHapticFeedback.current
-  var burstCount by remember { mutableIntStateOf(0) }
-  val burst = remember { Animatable(1F) }
-  LaunchedEffect(burstCount) {
-    if (burstCount > 0) {
-      burst.snapTo(0F)
-      burst.animateTo(1F, tween(durationMillis = 700, easing = FastOutSlowInEasing))
-    }
-  }
-  val burstShape = MaterialShapes.SoftBurst.toShape()
-  val burstColor = MaterialTheme.colorScheme.tertiary
-  Box(modifier = modifier, contentAlignment = Alignment.Center) {
-    if (burst.value < 1F) {
-      Box(
-        modifier =
-          Modifier.size(48.dp)
-            .graphicsLayer {
-              val p = burst.value
-              scaleX = 0.4F + 1.2F * p
-              scaleY = 0.4F + 1.2F * p
-              rotationZ = 120F * p
-              alpha = 1F - p
-            }
-            .background(burstColor, burstShape),
-      )
-    }
-    ToolbarAction(
-      active = burst.value < 0.5F,
-      icon =
-        if (burst.value < 1F) UiR.drawable.ic_bookmark_add
-        else UiR.drawable.ic_collections_bookmark,
-      contentDescription = stringResource(R.string.bookmark_title),
-      onClick = onClick,
-      onLongClick = {
-        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-        burstCount++
-        onLongClick()
-      },
-      onLongClickLabel = stringResource(R.string.bookmark_save_moment),
-      selectable = false,
-    )
-  }
+  ToolbarAction(
+    active = false,
+    icon = UiR.drawable.ic_collections_bookmark,
+    modifier = modifier,
+    contentDescription = stringResource(R.string.bookmark_title),
+    onClick = onClick,
+    onLongClick = {
+      haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+      onLongClick()
+    },
+    onLongClickLabel = stringResource(R.string.bookmark_save_moment),
+    selectable = false,
+  )
 }
 
 @Composable
@@ -209,7 +172,6 @@ private fun ToolbarAction(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
   label: String? = null,
-  rollLabel: Boolean = true,
   onLongClick: (() -> Unit)? = null,
   onLongClickLabel: String? = null,
   selectable: Boolean = true,
@@ -230,7 +192,6 @@ private fun ToolbarAction(
       icon = icon,
       contentDescription = contentDescription,
       label = label,
-      rollLabel = rollLabel,
       selectable = selectable,
       toggle = toggle,
       onClick = {
@@ -252,7 +213,6 @@ private fun ToolbarActionContent(
   @DrawableRes icon: Int,
   contentDescription: String,
   label: String?,
-  rollLabel: Boolean,
   selectable: Boolean,
   toggle: Boolean,
   onClick: () -> Unit,
@@ -264,27 +224,20 @@ private fun ToolbarActionContent(
   val pressed by interactionSource.collectIsPressedAsState()
   val colors = MaterialTheme.colorScheme
   val inactiveContent = LocalContentColor.current
-  // The vibrant toolbar sits on primaryContainer, so active items invert it for maximum contrast.
   val container by
     animateColorAsState(
-      targetValue = if (active) colors.onPrimaryContainer else Color.Transparent,
+      targetValue = if (active) colors.secondaryContainer else Color.Transparent,
       label = "toolbarContainer",
     )
   val content by
     animateColorAsState(
-      targetValue = if (active) colors.primaryContainer else inactiveContent,
+      targetValue = if (active) colors.onSecondaryContainer else inactiveContent,
       label = "toolbarContent",
-    )
-  val corner by
-    animateDpAsState(
-      targetValue = if (pressed) 12.dp else 24.dp,
-      animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMedium),
-      label = "toolbarCorner",
     )
   val scale by
     animateFloatAsState(
-      targetValue = if (pressed) 0.9F else 1F,
-      animationSpec = spring(dampingRatio = 0.4F, stiffness = Spring.StiffnessMedium),
+      targetValue = if (pressed) 0.98F else 1F,
+      animationSpec = spring(dampingRatio = 1F, stiffness = Spring.StiffnessMedium),
       label = "toolbarScale",
     )
   Row(
@@ -294,10 +247,10 @@ private fun ToolbarActionContent(
           scaleX = scale
           scaleY = scale
         }
-        .animateContentSize(spring(dampingRatio = 0.6F, stiffness = Spring.StiffnessMediumLow))
+        .animateContentSize(tween(150))
         .height(48.dp)
         .widthIn(min = 48.dp)
-        .clip(RoundedCornerShape(corner))
+        .clip(MaterialTheme.shapes.medium)
         .background(container)
         .combinedClickable(
           interactionSource = interactionSource,
@@ -321,19 +274,11 @@ private fun ToolbarActionContent(
     Icon(painter = painterResource(icon), contentDescription = null, tint = content)
     if (label != null) {
       Spacer(Modifier.width(4.dp))
-      if (rollLabel) {
-        RollingText(
-          text = label,
-          style = MaterialTheme.typography.labelLargeEmphasized,
-          color = content,
-        )
-      } else {
-        Text(
-          text = label,
-          style = MaterialTheme.typography.labelLargeEmphasized.copy(fontFeatureSettings = "tnum"),
-          color = content,
-        )
-      }
+      Text(
+        text = label,
+        style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+        color = content,
+      )
     }
   }
 }

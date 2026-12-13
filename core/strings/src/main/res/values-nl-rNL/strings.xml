@@ -661,4 +661,15 @@
     <string name="library_health_scan">Opnieuw scannen</string>
     <string name="book_details_title">Boekgegevens</string>
     <string name="book_details_description">Beschrijving</string>
+    <string name="goodreads.fetch">Ophalen van Goodreads</string>
+    <string name="goodreads.search">Boektitel, auteur of Goodreads-link</string>
+    <string name="goodreads.capture">Dit boek gebruiken</string>
+    <string name="goodreads.preview">Boekgegevens controleren</string>
+    <string name="goodreads.failed">Deze gegevens konden niet worden gelezen of opgeslagen. Open de boekpagina en probeer het opnieuw.</string>
+    <string name="goodreads.genres">Genres</string>
+    <string name="goodreads.info">Goodreads-info</string>
+    <string name="goodreads.hint">Kies welke gegevens je wilt bijwerken. Citaten en omslagen blijven ongewijzigd.</string>
+    <string name="cover.browser.hint">Zoek een luisterboekomslag en houd de afbeelding ingedrukt om deze te downloaden.</string>
+    <string name="cover.browser.confirm">Deze omslag downloaden?</string>
+    <string name="cover.browser.download">Afbeelding downloaden</string>
 </resources>

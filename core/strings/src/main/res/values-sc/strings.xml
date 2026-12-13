@@ -661,4 +661,15 @@
     <string name="library_health_scan">Torra a chircare</string>
     <string name="book_details_title">Detàllios de su libru</string>
     <string name="book_details_description">Descritzione</string>
+    <string name="goodreads.fetch">Otène dae Goodreads</string>
+    <string name="goodreads.search">Tìtulu de su libru, autore o ligòngiu de Goodreads</string>
+    <string name="goodreads.capture">Imprea custu libru</string>
+    <string name="goodreads.preview">Controlla sos detàllios de su libru</string>
+    <string name="goodreads.failed">Non at fatu a lèghere o sarvare custos detàllios. Aberi sa pàgina de su libru e torra a proare.</string>
+    <string name="goodreads.genres">Gèneros</string>
+    <string name="goodreads.info">Informatziones de Goodreads</string>
+    <string name="goodreads.hint">Sèbera sos detàllios de atualizare. Sas tzitatziones e sas coberteddas abarrant comente sunt.</string>
+    <string name="cover.browser.hint">Chirca una cobertedda de audiolibru e mantene s\'immàgine carcada pro la iscarrigare.</string>
+    <string name="cover.browser.confirm">Boles iscarrigare custa cobertedda?</string>
+    <string name="cover.browser.download">Iscàrriga s\'immàgine</string>
 </resources>

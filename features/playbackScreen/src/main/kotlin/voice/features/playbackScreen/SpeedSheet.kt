@@ -4,23 +4,22 @@ package voice.features.playbackScreen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
@@ -43,7 +42,6 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
-import voice.features.playbackScreen.view.RollingText
 
 private const val MIN_SPEED = 0.5F
 private const val MAX_SPEED = 3.5F
@@ -75,20 +73,19 @@ internal fun SpeedSheet(
       Text(
         modifier = Modifier.fillMaxWidth(),
         text = title,
-        style = MaterialTheme.typography.headlineSmallEmphasized,
+        style = MaterialTheme.typography.headlineSmall,
         textAlign = TextAlign.Center,
       )
       Spacer(Modifier.height(16.dp))
-      RollingText(
+      Text(
         text = speedText,
-        style = MaterialTheme.typography.displayLargeEmphasized,
-        color = MaterialTheme.colorScheme.primary,
+        style = MaterialTheme.typography.headlineLarge,
+        color = MaterialTheme.colorScheme.onSurface,
       )
       Spacer(Modifier.height(16.dp))
       Row(verticalAlignment = Alignment.CenterVertically) {
-        FilledTonalIconButton(
+        IconButton(
           onClick = { onSpeedChange((speed - SPEED_STEP).snapToStep()) },
-          shapes = IconButtonDefaults.shapes(),
           enabled = speed > MIN_SPEED,
         ) {
           Icon(
@@ -112,9 +109,8 @@ internal fun SpeedSheet(
             onSpeedChange(snapped)
           },
         )
-        FilledTonalIconButton(
+        IconButton(
           onClick = { onSpeedChange((speed + SPEED_STEP).snapToStep()) },
-          shapes = IconButtonDefaults.shapes(),
           enabled = speed < MAX_SPEED,
         ) {
           Icon(
@@ -124,24 +120,17 @@ internal fun SpeedSheet(
         }
       }
       Spacer(Modifier.height(16.dp))
-      Row(
+      FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
-        SPEED_PRESETS.forEachIndexed { index, preset ->
-          ToggleButton(
-            checked = abs(speed - preset) < 0.01F,
-            onCheckedChange = { onSpeedChange(preset) },
-            modifier = Modifier.weight(1F).semantics { role = Role.RadioButton },
-            shapes =
-              when (index) {
-                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                SPEED_PRESETS.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-              },
-          ) {
-            Text(speedFormat.format(preset), maxLines = 1)
-          }
+        SPEED_PRESETS.forEach { preset ->
+          FilterChip(
+            selected = abs(speed - preset) < 0.01F,
+            onClick = { onSpeedChange(preset) },
+            modifier = Modifier.semantics { role = Role.RadioButton },
+            label = { Text(speedFormat.format(preset), maxLines = 1) },
+          )
         }
       }
     }

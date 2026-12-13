@@ -697,4 +697,15 @@
     <string name="library_health_scan">סריקה מחדש</string>
     <string name="book_details_title">פרטי הספר</string>
     <string name="book_details_description">תיאור</string>
+    <string name="goodreads.fetch">ייבוא מ־Goodreads</string>
+    <string name="goodreads.search">שם הספר, המחבר או קישור ל־Goodreads</string>
+    <string name="goodreads.capture">בחירת הספר הזה</string>
+    <string name="goodreads.preview">סקירת פרטי הספר</string>
+    <string name="goodreads.failed">לא ניתן לקרוא או לשמור את הפרטים האלה. פתחו את דף הספר ונסו שוב.</string>
+    <string name="goodreads.genres">סוגות</string>
+    <string name="goodreads.info">מידע מ־Goodreads</string>
+    <string name="goodreads.hint">בחרו את הפרטים לעדכון. הציטוטים והעטיפות יישארו ללא שינוי.</string>
+    <string name="cover.browser.hint">חפשו עטיפה לספר השמע, ואז לחצו לחיצה ארוכה על התמונה כדי להוריד אותה.</string>
+    <string name="cover.browser.confirm">להוריד את העטיפה הזו?</string>
+    <string name="cover.browser.download">הורדת תמונה</string>
 </resources>

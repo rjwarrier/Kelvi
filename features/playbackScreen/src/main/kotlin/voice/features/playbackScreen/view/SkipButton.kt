@@ -45,7 +45,6 @@ import voice.core.strings.R
 import voice.core.ui.R as UiR
 import voice.core.ui.animationsEnabled
 
-/** Pressing stretches the button, nudging its neighbours aside. */
 @Composable
 internal fun SkipButton(
   forward: Boolean,
@@ -60,14 +59,14 @@ internal fun SkipButton(
   val pressed by interactionSource.collectIsPressedAsState()
   val widthRatio by
     animateFloatAsState(
-      targetValue = if (pressed && animate) 1.3F else 1F,
-      animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMedium),
+      targetValue = if (pressed && animate) 1.04F else 1F,
+      animationSpec = spring(dampingRatio = 1F, stiffness = Spring.StiffnessMedium),
       label = "skipWidth",
     )
   val cornerPercent by
     animateFloatAsState(
-      targetValue = if (pressed && animate) 25F else 50F,
-      animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMedium),
+      targetValue = if (pressed && animate) 20F else 24F,
+      animationSpec = spring(dampingRatio = 1F, stiffness = Spring.StiffnessMedium),
       label = "skipCorner",
     )
   val nudge = remember { Animatable(0F) }
@@ -83,15 +82,15 @@ internal fun SkipButton(
           scope.launch {
             nudge.snapTo(0F)
             nudge.animateTo(1F, tween(durationMillis = 90, easing = FastOutSlowInEasing))
-            nudge.animateTo(0F, spring(dampingRatio = 0.35F, stiffness = Spring.StiffnessMediumLow))
+            nudge.animateTo(0F, spring(dampingRatio = 1F, stiffness = Spring.StiffnessMediumLow))
           }
         }
       },
       modifier =
         Modifier.fillMaxHeight().aspectRatio(widthRatio, matchHeightConstraintsFirst = true),
       shape = RoundedCornerShape(percent = cornerPercent.roundToInt()),
-      color = MaterialTheme.colorScheme.secondaryContainer,
-      contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+      color = MaterialTheme.colorScheme.surfaceContainerLow,
+      contentColor = MaterialTheme.colorScheme.onSurface,
       interactionSource = interactionSource,
     ) {
       Box(contentAlignment = Alignment.Center) {
@@ -100,7 +99,7 @@ internal fun SkipButton(
             Modifier.fillMaxHeight(0.5F)
               .aspectRatio(1F, matchHeightConstraintsFirst = true)
               .graphicsLayer {
-                rotationZ = nudge.value * if (forward) 40F else -40F
+                rotationZ = nudge.value * if (forward) 8F else -8F
                 // the same circular arrows media3 uses in the notification, forward is the mirrored
                 // replay symbol
                 scaleX = if (forward) -1F else 1F
@@ -136,7 +135,7 @@ private fun SkipBurst(
   val progress = remember { Animatable(0F) }
   val currentOnFinish by rememberUpdatedState(onFinish)
   LaunchedEffect(progress) {
-    progress.animateTo(1F, tween(durationMillis = 750, easing = FastOutSlowInEasing))
+    progress.animateTo(1F, tween(durationMillis = 450, easing = FastOutSlowInEasing))
     currentOnFinish()
   }
   Text(
@@ -145,13 +144,13 @@ private fun SkipBurst(
         .clearAndSetSemantics {}
         .graphicsLayer {
           val p = progress.value
-          translationY = -p * 56.dp.toPx()
+          translationY = -p * 12.dp.toPx()
           alpha = 1F - p
-          scaleX = 0.8F + 0.5F * p
-          scaleY = 0.8F + 0.5F * p
+          scaleX = 1F
+          scaleY = 1F
         },
     text = text,
-    style = MaterialTheme.typography.titleMediumEmphasized,
-    color = MaterialTheme.colorScheme.primary,
+    style = MaterialTheme.typography.labelLarge,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
   )
 }

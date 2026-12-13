@@ -625,4 +625,15 @@
     <string name="library_health_scan">Pindai lagi</string>
     <string name="book_details_title">Detail buku</string>
     <string name="book_details_description">Deskripsi</string>
+    <string name="goodreads.fetch">Ambil dari Goodreads</string>
+    <string name="goodreads.search">Judul buku, penulis, atau tautan Goodreads</string>
+    <string name="goodreads.capture">Gunakan buku ini</string>
+    <string name="goodreads.preview">Tinjau detail buku</string>
+    <string name="goodreads.failed">Detail ini tidak dapat dibaca atau disimpan. Buka halaman buku dan coba lagi.</string>
+    <string name="goodreads.genres">Genre</string>
+    <string name="goodreads.info">Info Goodreads</string>
+    <string name="goodreads.hint">Pilih detail yang ingin diperbarui. Kutipan dan sampul tetap seperti semula.</string>
+    <string name="cover.browser.hint">Cari sampul buku audio, lalu tekan lama gambar untuk mengunduhnya.</string>
+    <string name="cover.browser.confirm">Unduh sampul ini?</string>
+    <string name="cover.browser.download">Unduh gambar</string>
 </resources>

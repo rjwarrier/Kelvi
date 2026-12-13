@@ -50,6 +50,7 @@ class LibraryToolsViewModel(
   val books: BookRepository,
   val stats: ListeningStatsRepo,
   val descriptions: BookDescriptionsStore,
+  val goodreads: GoodreadsDetailsStore,
   private val folders: AudiobookFolders,
   private val application: Application,
   private val scanner: MediaScanTrigger,
@@ -77,6 +78,51 @@ class LibraryToolsViewModel(
 
   fun saveDescription(id: BookId, description: String) {
     scope.launch { descriptions.updateData { it + (id.value to description.trim().take(10_000)) } }
+  }
+
+  fun findCover(id: BookId) {
+    navigator.goTo(Destination.CoverBrowser(id))
+  }
+
+  internal suspend fun importGoodreads(
+    id: BookId,
+    metadata: GoodreadsMetadata,
+    fields: Set<GoodreadsField>,
+  ) {
+    if (books.get(id) == null) return
+    books.updateCustomMetadata(id) { custom ->
+      custom.copy(
+        name = if (GoodreadsField.Title in fields) metadata.title ?: custom.name else custom.name,
+        author =
+          if (GoodreadsField.Author in fields) metadata.author ?: custom.author else custom.author,
+        series =
+          if (GoodreadsField.Series in fields) metadata.series ?: custom.series else custom.series,
+        part =
+          if (GoodreadsField.Series in fields && metadata.series != null) metadata.part
+          else custom.part,
+      )
+    }
+    if (GoodreadsField.Description in fields && metadata.description != null) {
+      descriptions.updateData { it + (id.value to metadata.description) }
+    }
+    goodreads.updateData { stored ->
+      val previous = stored[id.value]
+      stored +
+        (id.value to
+          GoodreadsMetadata(
+            url = if (GoodreadsField.Info in fields) metadata.url else previous?.url.orEmpty(),
+            genres =
+              if (GoodreadsField.Genres in fields) metadata.genres else previous?.genres.orEmpty(),
+            year = if (GoodreadsField.Info in fields) metadata.year else previous?.year,
+            rating = if (GoodreadsField.Info in fields) metadata.rating else previous?.rating,
+            ratingsCount =
+              if (GoodreadsField.Info in fields) metadata.ratingsCount else previous?.ratingsCount,
+          ))
+    }
+  }
+
+  fun openGoodreads(url: String) {
+    if (goodreadsBookId(url) != null) navigator.goTo(Destination.Website(url))
   }
 
   fun play(id: BookId) {

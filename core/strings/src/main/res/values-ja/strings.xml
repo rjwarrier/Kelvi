@@ -625,4 +625,15 @@
     <string name="library_health_scan">再スキャン</string>
     <string name="book_details_title">本の詳細</string>
     <string name="book_details_description">説明</string>
+    <string name="goodreads.fetch">Goodreads から取得</string>
+    <string name="goodreads.search">本のタイトル、著者、または Goodreads のリンク</string>
+    <string name="goodreads.capture">この本を選択</string>
+    <string name="goodreads.preview">本の詳細を確認</string>
+    <string name="goodreads.failed">詳細を読み取るか保存できませんでした。本のページを開いて、もう一度お試しください。</string>
+    <string name="goodreads.genres">ジャンル</string>
+    <string name="goodreads.info">Goodreads の情報</string>
+    <string name="goodreads.hint">更新する詳細を選んでください。引用と表紙は変更されません。</string>
+    <string name="cover.browser.hint">オーディオブックの表紙を探し、画像を長押ししてダウンロードしてください。</string>
+    <string name="cover.browser.confirm">この表紙をダウンロードしますか？</string>
+    <string name="cover.browser.download">画像をダウンロード</string>
 </resources>

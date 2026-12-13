@@ -1162,4 +1162,26 @@
     <string name="library_health_scan">Scan again</string>
     <string name="book_details_title">Book details</string>
     <string name="book_details_description">Description</string>
+    <!-- Action in book details. Opens Goodreads search or a pasted book link. -->
+    <string name="goodreads.fetch">Fetch from Goodreads</string>
+    <!-- Editable search field in the Goodreads browser. -->
+    <string name="goodreads.search">Book title, author, or Goodreads link</string>
+    <!-- Reads metadata from the Goodreads book page currently open. -->
+    <string name="goodreads.capture">Use this book</string>
+    <!-- Title of the dialog for selecting which metadata to import. -->
+    <string name="goodreads.preview">Review book details</string>
+    <!-- Shown when the page has no readable book metadata or saving fails. -->
+    <string name="goodreads.failed">Couldn\'t read or save these details. Open the book page and try again.</string>
+    <!-- Genre label in the import preview and book details. -->
+    <string name="goodreads.genres">Genres</string>
+    <!-- Label for rating, rating count, publication year, and Goodreads link. -->
+    <string name="goodreads.info">Goodreads info</string>
+    <!-- Explains which data the Goodreads import includes. -->
+    <string name="goodreads.hint">Choose the details to update. Quotes and covers stay as they are.</string>
+    <!-- Instructions below the browser for audiobook cover image search. -->
+    <string name="cover.browser.hint">Find an audiobook cover, then press and hold the image to download it.</string>
+    <!-- Confirmation before downloading an image and opening the crop editor. -->
+    <string name="cover.browser.confirm">Download this cover?</string>
+    <!-- Button that downloads a selected cover image. -->
+    <string name="cover.browser.download">Download image</string>
 </resources>

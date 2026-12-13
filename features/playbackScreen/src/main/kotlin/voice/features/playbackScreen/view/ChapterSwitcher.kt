@@ -19,8 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -51,9 +51,8 @@ internal fun ChapterSwitcher(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
-    FilledTonalIconButton(
+    IconButton(
       onClick = onSkipToPrevious,
-      shapes = IconButtonDefaults.shapes(),
       modifier =
         Modifier.size(IconButtonDefaults.mediumContainerSize()).testTag("previous_chapter"),
     ) {
@@ -65,8 +64,8 @@ internal fun ChapterSwitcher(
     Surface(
       onClick = onChapterClick,
       modifier = Modifier.weight(1F).heightIn(min = 56.dp),
-      shape = MaterialTheme.shapes.largeIncreased,
-      color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85F),
+      shape = MaterialTheme.shapes.medium,
+      color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
       Row(
         modifier = Modifier.padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
@@ -109,9 +108,8 @@ internal fun ChapterSwitcher(
         )
       }
     }
-    FilledTonalIconButton(
+    IconButton(
       onClick = onSkipToNext,
-      shapes = IconButtonDefaults.shapes(),
       modifier = Modifier.size(IconButtonDefaults.mediumContainerSize()),
     ) {
       Icon(

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,8 +47,8 @@ internal fun UpNextCard(
   Surface(
     onClick = onClick,
     modifier = modifier,
-    shape = MaterialTheme.shapes.extraLarge,
-    color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85F),
+    shape = MaterialTheme.shapes.medium,
+    color = MaterialTheme.colorScheme.surfaceContainerLow,
   ) {
     if (LocalDensity.current.fontScale >= 1.5F) {
       Column(Modifier.padding(12.dp)) {
@@ -88,7 +87,7 @@ private fun Cover(upNext: BookPlayViewState.UpNextViewState) {
       contentDescription = null,
       modifier =
         Modifier.size(56.dp)
-          .clip(RoundedCornerShape(percent = 28))
+          .clip(MaterialTheme.shapes.small)
           .alpha(if (upNext.unavailable) 0.4F else 1F),
     )
     if (upNext.unavailable) {
@@ -122,8 +121,7 @@ private fun Words(
     )
     Text(
       text = upNext.title,
-      style =
-        MaterialTheme.typography.titleMediumEmphasized.bookText().copy(hyphens = Hyphens.Auto),
+      style = MaterialTheme.typography.titleMedium.bookText().copy(hyphens = Hyphens.Auto),
       maxLines = 2,
       overflow = TextOverflow.Ellipsis,
     )
@@ -143,14 +141,13 @@ private fun Words(
 @Composable
 private fun PlayCircle() {
   Box(
-    modifier =
-      Modifier.size(48.dp).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+    modifier = Modifier.size(48.dp),
     contentAlignment = Alignment.Center,
   ) {
     Icon(
       painter = painterResource(UiR.drawable.ic_play_arrow_rounded_filled),
       contentDescription = stringResource(StringsR.string.playback_action_play),
-      tint = MaterialTheme.colorScheme.onSecondaryContainer,
+      tint = MaterialTheme.colorScheme.onSurface,
     )
   }
 }

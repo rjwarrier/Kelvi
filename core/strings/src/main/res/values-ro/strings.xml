@@ -697,4 +697,15 @@
     <string name="library_health_scan">Scanează din nou</string>
     <string name="book_details_title">Detaliile cărții</string>
     <string name="book_details_description">Descriere</string>
+    <string name="goodreads.fetch">Preia de pe Goodreads</string>
+    <string name="goodreads.search">Titlul cărții, autorul sau un link Goodreads</string>
+    <string name="goodreads.capture">Folosește această carte</string>
+    <string name="goodreads.preview">Verifică detaliile cărții</string>
+    <string name="goodreads.failed">Nu s-au putut citi sau salva aceste detalii. Deschide pagina cărții și încearcă din nou.</string>
+    <string name="goodreads.genres">Genuri</string>
+    <string name="goodreads.info">Date Goodreads</string>
+    <string name="goodreads.hint">Alege detaliile de actualizat. Citatele și coperțile rămân neschimbate.</string>
+    <string name="cover.browser.hint">Găsește o copertă pentru cartea audio, apoi apasă lung pe imagine pentru a o descărca.</string>
+    <string name="cover.browser.confirm">Descarci această copertă?</string>
+    <string name="cover.browser.download">Descarcă imaginea</string>
 </resources>

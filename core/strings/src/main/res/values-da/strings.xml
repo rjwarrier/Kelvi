@@ -661,4 +661,15 @@
     <string name="library_health_scan">Scan igen</string>
     <string name="book_details_title">Bogoplysninger</string>
     <string name="book_details_description">Beskrivelse</string>
+    <string name="goodreads.fetch">Hent fra Goodreads</string>
+    <string name="goodreads.search">Bogtitel, forfatter eller Goodreads-link</string>
+    <string name="goodreads.capture">Brug denne bog</string>
+    <string name="goodreads.preview">Gennemgå bogoplysninger</string>
+    <string name="goodreads.failed">Kunne ikke læse eller gemme oplysningerne. Åbn bogens side, og prøv igen.</string>
+    <string name="goodreads.genres">Genrer</string>
+    <string name="goodreads.info">Goodreads-oplysninger</string>
+    <string name="goodreads.hint">Vælg de oplysninger, du vil opdatere. Citater og covers forbliver uændrede.</string>
+    <string name="cover.browser.hint">Find et lydbogscover, og hold fingeren på billedet for at downloade det.</string>
+    <string name="cover.browser.confirm">Download dette cover?</string>
+    <string name="cover.browser.download">Download billede</string>
 </resources>

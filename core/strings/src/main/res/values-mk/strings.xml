@@ -661,4 +661,15 @@
     <string name="library_health_scan">Скенирај повторно</string>
     <string name="book_details_title">Детали за книгата</string>
     <string name="book_details_description">Опис</string>
+    <string name="goodreads.fetch">Преземи од Goodreads</string>
+    <string name="goodreads.search">Наслов на книга, автор или врска од Goodreads</string>
+    <string name="goodreads.capture">Користи ја оваа книга</string>
+    <string name="goodreads.preview">Преглед на деталите за книгата</string>
+    <string name="goodreads.failed">Деталите не може да се прочитаат или зачуваат. Отворете ја страницата на книгата и обидете се повторно.</string>
+    <string name="goodreads.genres">Жанрови</string>
+    <string name="goodreads.info">Податоци од Goodreads</string>
+    <string name="goodreads.hint">Изберете кои детали да се ажурираат. Цитатите и кориците остануваат непроменети.</string>
+    <string name="cover.browser.hint">Најдете корица за аудио книга, па притиснете и задржете ја сликата за да ја преземете.</string>
+    <string name="cover.browser.confirm">Да се преземе оваа корица?</string>
+    <string name="cover.browser.download">Преземи слика</string>
 </resources>

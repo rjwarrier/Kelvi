@@ -661,4 +661,15 @@
     <string name="library_health_scan">Skanna igen</string>
     <string name="book_details_title">Bokinformation</string>
     <string name="book_details_description">Beskrivning</string>
+    <string name="goodreads.fetch">Hämta från Goodreads</string>
+    <string name="goodreads.search">Boktitel, författare eller Goodreads-länk</string>
+    <string name="goodreads.capture">Använd den här boken</string>
+    <string name="goodreads.preview">Granska bokinformation</string>
+    <string name="goodreads.failed">Det gick inte att läsa eller spara informationen. Öppna bokens sida och försök igen.</string>
+    <string name="goodreads.genres">Genrer</string>
+    <string name="goodreads.info">Goodreads-info</string>
+    <string name="goodreads.hint">Välj vilka uppgifter du vill uppdatera. Citat och omslag ändras inte.</string>
+    <string name="cover.browser.hint">Hitta ett ljudboksomslag och tryck länge på bilden för att ladda ned den.</string>
+    <string name="cover.browser.confirm">Ladda ned det här omslaget?</string>
+    <string name="cover.browser.download">Ladda ned bild</string>
 </resources>

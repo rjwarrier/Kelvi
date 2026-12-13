@@ -805,4 +805,15 @@
     <string name="library_health_scan">إعادة الفحص</string>
     <string name="book_details_title">تفاصيل الكتاب</string>
     <string name="book_details_description">الوصف</string>
+    <string name="goodreads.fetch">جلب من Goodreads</string>
+    <string name="goodreads.search">عنوان الكتاب أو المؤلف أو رابط Goodreads</string>
+    <string name="goodreads.capture">استخدام هذا الكتاب</string>
+    <string name="goodreads.preview">مراجعة تفاصيل الكتاب</string>
+    <string name="goodreads.failed">تعذّرت قراءة هذه التفاصيل أو حفظها. يرجى فتح صفحة الكتاب والمحاولة مجددًا.</string>
+    <string name="goodreads.genres">الأنواع الأدبية</string>
+    <string name="goodreads.info">معلومات Goodreads</string>
+    <string name="goodreads.hint">يمكنك اختيار التفاصيل لتحديثها. تبقى الاقتباسات والأغلفة كما هي.</string>
+    <string name="cover.browser.hint">يمكنك البحث عن غلاف كتاب صوتي، ثم الضغط مطوّلًا على الصورة لتنزيلها.</string>
+    <string name="cover.browser.confirm">هل تريد تنزيل هذا الغلاف؟</string>
+    <string name="cover.browser.download">تنزيل الصورة</string>
 </resources>

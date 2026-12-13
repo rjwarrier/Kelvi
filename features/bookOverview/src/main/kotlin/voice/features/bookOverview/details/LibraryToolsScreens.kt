@@ -5,7 +5,9 @@ package voice.features.bookOverview.details
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,13 +17,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -128,7 +131,7 @@ private fun LibraryHealthScreen(model: LibraryToolsViewModel) {
     LazyColumn(
       Modifier.padding(padding).widthIn(max = MaxContentWidth).fillMaxWidth(),
       contentPadding = PaddingValues(16.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
+      verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
       item {
         Button(
@@ -196,6 +199,9 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
   val sessions by remember { model.stats.sessions() }.collectAsState(emptyList())
   val descriptions by model.descriptions.data.collectAsState(emptyMap())
   val description = descriptions[id.value].orEmpty()
+  val imported by model.goodreads.data.collectAsState(emptyMap())
+  val metadata = imported[id.value]
+  var fetching by rememberSaveable(id.value) { mutableStateOf(false) }
   var editing by rememberSaveable(id.value) { mutableStateOf(false) }
   var draft by rememberSaveable(id.value, description) { mutableStateOf(description) }
   ToolsScaffold(stringResource(StringsR.string.book_details_title), model::close) { padding ->
@@ -213,35 +219,65 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
     LazyColumn(
       Modifier.padding(padding).widthIn(max = MaxContentWidth).fillMaxWidth(),
       contentPadding = PaddingValues(16.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
+      verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
       item {
-        AsyncImage(
-          model = rememberFullSizeCoverRequest(current.coverUrl),
-          contentDescription = stringResource(StringsR.string.cover_title),
-          modifier = Modifier.size(180.dp).clip(MaterialTheme.shapes.small),
-        )
-        Text(current.name, style = MaterialTheme.typography.headlineSmall)
-        current.author?.let { Text(it) }
-        current.series?.let { Text(it) }
-        current.content.metadata.narrator?.let { Text(it) }
-        current.content.metadata.genre?.let { Text(it) }
-        if (!id.isRemote)
-          Text(
-            id.value.toUri().lastPathSegment.orEmpty(),
-            style = MaterialTheme.typography.bodySmall,
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          AsyncImage(
+            model = rememberFullSizeCoverRequest(current.coverUrl),
+            contentDescription = stringResource(StringsR.string.cover_title),
+            modifier = Modifier.size(180.dp).clip(MaterialTheme.shapes.small),
           )
-        Text(formatTime(current.duration))
-        LinearProgressIndicator(
-          progress = {
-            if (current.duration > 0)
-              (current.position.toFloat() / current.duration).coerceIn(0f, 1f)
-            else 0f
-          },
-          modifier = Modifier.fillMaxWidth(),
-        )
-        Button(onClick = { model.play(id) }) {
-          Text(stringResource(StringsR.string.playback_action_play))
+          Text(current.name, style = MaterialTheme.typography.headlineSmall)
+          current.author?.let { Text(it) }
+          current.series?.let { Text(listOfNotNull(it, current.part).joinToString(" · ")) }
+          current.content.metadata.narrator?.let { Text(it) }
+          if (metadata?.genres.isNullOrEmpty()) current.content.metadata.genre?.let { Text(it) }
+          if (!id.isRemote)
+            Text(
+              id.value.toUri().lastPathSegment.orEmpty(),
+              style = MaterialTheme.typography.bodySmall,
+            )
+          Text(formatTime(current.duration))
+          LinearProgressIndicator(
+            progress = {
+              if (current.duration > 0)
+                (current.position.toFloat() / current.duration).coerceIn(0f, 1f)
+              else 0f
+            },
+            modifier = Modifier.fillMaxWidth(),
+          )
+          OutlinedButton(onClick = { model.play(id) }, shape = MaterialTheme.shapes.small) {
+            Text(stringResource(StringsR.string.playback_action_play))
+          }
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = { fetching = true }) {
+              Text(stringResource(StringsR.string.goodreads_fetch))
+            }
+            TextButton(onClick = { model.findCover(id) }) {
+              Text(stringResource(StringsR.string.cover_search_hint))
+            }
+          }
+          metadata
+            ?.genres
+            ?.takeIf { it.isNotEmpty() }
+            ?.let {
+              Text(
+                stringResource(StringsR.string.goodreads_genres),
+                style = MaterialTheme.typography.titleSmall,
+              )
+              Text(it.joinToString(", "))
+            }
+          metadata
+            ?.takeIf { it.url.isNotBlank() }
+            ?.let {
+              Text(
+                stringResource(StringsR.string.goodreads_info),
+                style = MaterialTheme.typography.titleSmall,
+              )
+              Text(it.infoText())
+              TextButton(onClick = { model.openGoodreads(it.url) }) { Text("Goodreads") }
+            }
         }
       }
       item {
@@ -281,14 +317,25 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
       }
       items(current.chapters.size) { index ->
         val chapter = current.chapters[index]
-        Surface(
-          shape = MaterialTheme.shapes.medium,
-          color = MaterialTheme.colorScheme.surfaceContainerLow,
-        ) {
-          Column(Modifier.fillMaxWidth().padding(12.dp)) {
-            Text(chapter.name ?: stringResource(StringsR.string.bookmark_chapter, index + 1))
-            Text(formatTime(chapter.duration), style = MaterialTheme.typography.bodySmall)
+        Column(Modifier.fillMaxWidth()) {
+          Row(
+            Modifier.fillMaxWidth().padding(vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              chapter.name ?: stringResource(StringsR.string.bookmark_chapter, index + 1),
+              modifier = Modifier.weight(1f),
+              style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+              formatTime(chapter.duration),
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
           }
+          if (index < current.chapters.lastIndex)
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
       }
       item {
@@ -305,6 +352,7 @@ private fun BookDetailsScreen(id: BookId, model: LibraryToolsViewModel) {
       }
     }
   }
+  if (fetching && book != null) GoodreadsDialog(book, model, onClose = { fetching = false })
 }
 
 private data class LoadedBook(val book: Book?)

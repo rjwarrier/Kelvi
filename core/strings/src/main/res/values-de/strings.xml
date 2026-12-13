@@ -661,4 +661,15 @@
     <string name="library_health_scan">Erneut suchen</string>
     <string name="book_details_title">Buchdetails</string>
     <string name="book_details_description">Beschreibung</string>
+    <string name="goodreads.fetch">Von Goodreads abrufen</string>
+    <string name="goodreads.search">Buchtitel, Autor oder Goodreads-Link</string>
+    <string name="goodreads.capture">Dieses Buch verwenden</string>
+    <string name="goodreads.preview">Buchdetails prüfen</string>
+    <string name="goodreads.failed">Diese Details konnten nicht gelesen oder gespeichert werden. Öffne die Buchseite und versuche es erneut.</string>
+    <string name="goodreads.genres">Genres</string>
+    <string name="goodreads.info">Goodreads-Infos</string>
+    <string name="goodreads.hint">Wähle die Details aus, die Du ändern möchtest. Zitate und Cover bleiben unverändert.</string>
+    <string name="cover.browser.hint">Suche ein Hörbuchcover und halte das Bild gedrückt, um es herunterzuladen.</string>
+    <string name="cover.browser.confirm">Dieses Cover herunterladen?</string>
+    <string name="cover.browser.download">Bild herunterladen</string>
 </resources>

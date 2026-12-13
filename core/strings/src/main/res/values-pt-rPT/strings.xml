@@ -697,4 +697,15 @@
     <string name="library_health_scan">Verificar novamente</string>
     <string name="book_details_title">Detalhes do livro</string>
     <string name="book_details_description">Descrição</string>
+    <string name="goodreads.fetch">Obter do Goodreads</string>
+    <string name="goodreads.search">Título, autor ou ligação do Goodreads</string>
+    <string name="goodreads.capture">Usar este livro</string>
+    <string name="goodreads.preview">Rever os detalhes do livro</string>
+    <string name="goodreads.failed">Não foi possível ler ou guardar estes detalhes. Abra a página do livro e tente novamente.</string>
+    <string name="goodreads.genres">Géneros</string>
+    <string name="goodreads.info">Informações do Goodreads</string>
+    <string name="goodreads.hint">Escolha os detalhes a atualizar. As citações e as capas ficam inalteradas.</string>
+    <string name="cover.browser.hint">Procure uma capa de audiobook e mantenha a imagem premida para a transferir.</string>
+    <string name="cover.browser.confirm">Transferir esta capa?</string>
+    <string name="cover.browser.download">Transferir imagem</string>
 </resources>

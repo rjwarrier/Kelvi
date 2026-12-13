@@ -733,4 +733,15 @@
     <string name="library_health_scan">Skanuj ponownie</string>
     <string name="book_details_title">Szczegóły książki</string>
     <string name="book_details_description">Opis</string>
+    <string name="goodreads.fetch">Pobierz z Goodreads</string>
+    <string name="goodreads.search">Tytuł książki, autor lub link do Goodreads</string>
+    <string name="goodreads.capture">Użyj tej książki</string>
+    <string name="goodreads.preview">Sprawdź szczegóły książki</string>
+    <string name="goodreads.failed">Nie udało się odczytać lub zapisać tych danych. Otwórz stronę książki i spróbuj ponownie.</string>
+    <string name="goodreads.genres">Gatunki</string>
+    <string name="goodreads.info">Dane z Goodreads</string>
+    <string name="goodreads.hint">Wybierz dane do aktualizacji. Cytaty i okładki pozostaną bez zmian.</string>
+    <string name="cover.browser.hint">Znajdź okładkę audiobooka, a następnie naciśnij i przytrzymaj obraz, aby go pobrać.</string>
+    <string name="cover.browser.confirm">Pobrać tę okładkę?</string>
+    <string name="cover.browser.download">Pobierz obraz</string>
 </resources>

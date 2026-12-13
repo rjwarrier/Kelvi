@@ -733,4 +733,15 @@
     <string name="library_health_scan">Сканировать снова</string>
     <string name="book_details_title">Сведения о книге</string>
     <string name="book_details_description">Описание</string>
+    <string name="goodreads.fetch">Загрузить из Goodreads</string>
+    <string name="goodreads.search">Название книги, автор или ссылка Goodreads</string>
+    <string name="goodreads.capture">Выбрать эту книгу</string>
+    <string name="goodreads.preview">Проверить сведения о книге</string>
+    <string name="goodreads.failed">Не удалось прочитать или сохранить эти сведения. Откройте страницу книги и попробуйте ещё раз.</string>
+    <string name="goodreads.genres">Жанры</string>
+    <string name="goodreads.info">Сведения из Goodreads</string>
+    <string name="goodreads.hint">Выберите сведения для обновления. Цитаты и обложки останутся без изменений.</string>
+    <string name="cover.browser.hint">Найдите обложку аудиокниги, затем нажмите и удерживайте изображение, чтобы скачать его.</string>
+    <string name="cover.browser.confirm">Скачать эту обложку?</string>
+    <string name="cover.browser.download">Скачать изображение</string>
 </resources>

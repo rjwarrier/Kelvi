@@ -661,4 +661,15 @@
     <string name="library_health_scan">Νέα σάρωση</string>
     <string name="book_details_title">Στοιχεία βιβλίου</string>
     <string name="book_details_description">Περιγραφή</string>
+    <string name="goodreads.fetch">Λήψη από το Goodreads</string>
+    <string name="goodreads.search">Τίτλος βιβλίου, συγγραφέας ή σύνδεσμος Goodreads</string>
+    <string name="goodreads.capture">Χρήση αυτού του βιβλίου</string>
+    <string name="goodreads.preview">Έλεγχος στοιχείων βιβλίου</string>
+    <string name="goodreads.failed">Δεν ήταν δυνατή η ανάγνωση ή η αποθήκευση αυτών των στοιχείων. Ανοίξτε τη σελίδα του βιβλίου και δοκιμάστε ξανά.</string>
+    <string name="goodreads.genres">Είδη</string>
+    <string name="goodreads.info">Στοιχεία Goodreads</string>
+    <string name="goodreads.hint">Επιλέξτε τα στοιχεία για ενημέρωση. Τα αποσπάσματα και τα εξώφυλλα παραμένουν ως έχουν.</string>
+    <string name="cover.browser.hint">Βρείτε ένα εξώφυλλο ηχητικού βιβλίου και πατήστε παρατεταμένα την εικόνα για λήψη.</string>
+    <string name="cover.browser.confirm">Λήψη αυτού του εξωφύλλου;</string>
+    <string name="cover.browser.download">Λήψη εικόνας</string>
 </resources>

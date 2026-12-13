@@ -661,4 +661,15 @@
     <string name="library_health_scan">फिर से स्कैन करें</string>
     <string name="book_details_title">किताब का विवरण</string>
     <string name="book_details_description">विवरण</string>
+    <string name="goodreads.fetch">Goodreads से लाएँ</string>
+    <string name="goodreads.search">पुस्तक का शीर्षक, लेखक या Goodreads लिंक</string>
+    <string name="goodreads.capture">यह पुस्तक चुनें</string>
+    <string name="goodreads.preview">पुस्तक का विवरण जाँचें</string>
+    <string name="goodreads.failed">यह विवरण पढ़ा या सहेजा नहीं जा सका। पुस्तक का पेज खोलें और फिर से कोशिश करें।</string>
+    <string name="goodreads.genres">विधाएँ</string>
+    <string name="goodreads.info">Goodreads की जानकारी</string>
+    <string name="goodreads.hint">बदलने के लिए विवरण चुनें। उद्धरण और कवर वैसे ही रहेंगे।</string>
+    <string name="cover.browser.hint">ऑडियोबुक का कवर खोजें, फिर डाउनलोड करने के लिए तस्वीर को दबाकर रखें।</string>
+    <string name="cover.browser.confirm">यह कवर डाउनलोड करें?</string>
+    <string name="cover.browser.download">तस्वीर डाउनलोड करें</string>
 </resources>

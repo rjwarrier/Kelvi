@@ -661,4 +661,15 @@
     <string name="library_health_scan">மீண்டும் தேடு</string>
     <string name="book_details_title">புத்தக விவரங்கள்</string>
     <string name="book_details_description">விளக்கம்</string>
+    <string name="goodreads.fetch">Goodreads-இலிருந்து பெறு</string>
+    <string name="goodreads.search">புத்தகத் தலைப்பு, ஆசிரியர் அல்லது Goodreads இணைப்பு</string>
+    <string name="goodreads.capture">இந்தப் புத்தகத்தைத் தேர்ந்தெடு</string>
+    <string name="goodreads.preview">புத்தக விவரங்களைச் சரிபார்</string>
+    <string name="goodreads.failed">இந்த விவரங்களைப் படிக்கவோ சேமிக்கவோ முடியவில்லை. புத்தகப் பக்கத்தைத் திறந்து மீண்டும் முயலுங்கள்.</string>
+    <string name="goodreads.genres">வகைகள்</string>
+    <string name="goodreads.info">Goodreads தகவல்கள்</string>
+    <string name="goodreads.hint">புதுப்பிக்க வேண்டிய விவரங்களைத் தேர்ந்தெடுங்கள். மேற்கோள்களும் அட்டைப் படங்களும் மாறாது.</string>
+    <string name="cover.browser.hint">ஒலிப்புத்தக அட்டைப் படத்தைத் தேடி, பதிவிறக்கப் படத்தை நீண்ட நேரம் அழுத்துங்கள்.</string>
+    <string name="cover.browser.confirm">இந்த அட்டைப் படத்தைப் பதிவிறக்கவா?</string>
+    <string name="cover.browser.download">படத்தைப் பதிவிறக்கு</string>
 </resources>

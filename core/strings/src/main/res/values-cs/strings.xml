@@ -733,4 +733,15 @@
     <string name="library_health_scan">Znovu prohledat</string>
     <string name="book_details_title">Podrobnosti knihy</string>
     <string name="book_details_description">Popis</string>
+    <string name="goodreads.fetch">Načíst z Goodreads</string>
+    <string name="goodreads.search">Název knihy, autor nebo odkaz na Goodreads</string>
+    <string name="goodreads.capture">Použít tuto knihu</string>
+    <string name="goodreads.preview">Zkontrolovat podrobnosti knihy</string>
+    <string name="goodreads.failed">Tyto údaje se nepodařilo načíst nebo uložit. Otevřete stránku knihy a zkuste to znovu.</string>
+    <string name="goodreads.genres">Žánry</string>
+    <string name="goodreads.info">Údaje z Goodreads</string>
+    <string name="goodreads.hint">Vyberte údaje k aktualizaci. Citáty a obálky zůstanou beze změny.</string>
+    <string name="cover.browser.hint">Najděte obálku audioknihy a pak podržte obrázek pro stažení.</string>
+    <string name="cover.browser.confirm">Stáhnout tuto obálku?</string>
+    <string name="cover.browser.download">Stáhnout obrázek</string>
 </resources>

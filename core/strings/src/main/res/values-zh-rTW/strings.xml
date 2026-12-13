@@ -625,4 +625,15 @@
     <string name="library_health_scan">重新掃描</string>
     <string name="book_details_title">書籍詳細資料</string>
     <string name="book_details_description">簡介</string>
+    <string name="goodreads.fetch">從 Goodreads 取得</string>
+    <string name="goodreads.search">書名、作者或 Goodreads 連結</string>
+    <string name="goodreads.capture">選取這本書</string>
+    <string name="goodreads.preview">核對書籍詳細資料</string>
+    <string name="goodreads.failed">無法讀取或儲存這些詳細資料。請開啟書籍頁面後再試一次。</string>
+    <string name="goodreads.genres">類型</string>
+    <string name="goodreads.info">Goodreads 資訊</string>
+    <string name="goodreads.hint">請選取要更新的詳細資料。引文和封面將保持不變。</string>
+    <string name="cover.browser.hint">找到有聲書封面後，長按圖片即可下載。</string>
+    <string name="cover.browser.confirm">要下載這個封面嗎？</string>
+    <string name="cover.browser.download">下載圖片</string>
 </resources>

@@ -697,4 +697,15 @@
     <string name="library_health_scan">Torna a cercar</string>
     <string name="book_details_title">Detalls del llibre</string>
     <string name="book_details_description">Descripció</string>
+    <string name="goodreads.fetch">Obtén dades de Goodreads</string>
+    <string name="goodreads.search">Títol del llibre, autor o enllaç de Goodreads</string>
+    <string name="goodreads.capture">Fes servir aquest llibre</string>
+    <string name="goodreads.preview">Revisa els detalls del llibre</string>
+    <string name="goodreads.failed">No s\'han pogut llegir o desar aquestes dades. Obriu la pàgina del llibre i torneu-ho a provar.</string>
+    <string name="goodreads.genres">Gèneres</string>
+    <string name="goodreads.info">Informació de Goodreads</string>
+    <string name="goodreads.hint">Trieu les dades que voleu actualitzar. Les citacions i les portades no canviaran.</string>
+    <string name="cover.browser.hint">Cerqueu una portada d\'audiollibre i manteniu premuda la imatge per baixar-la.</string>
+    <string name="cover.browser.confirm">Voleu baixar aquesta portada?</string>
+    <string name="cover.browser.download">Baixa la imatge</string>
 </resources>

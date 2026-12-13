@@ -661,4 +661,15 @@
     <string name="library_health_scan">Otsi uuesti</string>
     <string name="book_details_title">Raamatu andmed</string>
     <string name="book_details_description">Kirjeldus</string>
+    <string name="goodreads.fetch">Too Goodreadsist</string>
+    <string name="goodreads.search">Raamatu pealkiri, autor või Goodreadsi link</string>
+    <string name="goodreads.capture">Kasuta seda raamatut</string>
+    <string name="goodreads.preview">Vaata raamatu andmed üle</string>
+    <string name="goodreads.failed">Andmeid ei saanud lugeda ega salvestada. Ava raamatu leht ja proovi uuesti.</string>
+    <string name="goodreads.genres">Žanrid</string>
+    <string name="goodreads.info">Goodreadsi teave</string>
+    <string name="goodreads.hint">Vali andmed, mida soovid uuendada. Tsitaadid ja kaanepildid ei muutu.</string>
+    <string name="cover.browser.hint">Leia heliraamatu kaanepilt ja hoia selle allalaadimiseks sõrme pildil.</string>
+    <string name="cover.browser.confirm">Kas laadida see kaanepilt alla?</string>
+    <string name="cover.browser.download">Laadi pilt alla</string>
 </resources>

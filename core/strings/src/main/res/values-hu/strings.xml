@@ -661,4 +661,15 @@
     <string name="library_health_scan">Új keresés</string>
     <string name="book_details_title">Könyv adatai</string>
     <string name="book_details_description">Leírás</string>
+    <string name="goodreads.fetch">Lekérés a Goodreads oldaláról</string>
+    <string name="goodreads.search">Könyvcím, szerző vagy Goodreads-hivatkozás</string>
+    <string name="goodreads.capture">E könyv használata</string>
+    <string name="goodreads.preview">Könyvadatok ellenőrzése</string>
+    <string name="goodreads.failed">Nem sikerült beolvasni vagy menteni az adatokat. Nyissa meg a könyv oldalát, és próbálja újra.</string>
+    <string name="goodreads.genres">Műfajok</string>
+    <string name="goodreads.info">Goodreads-adatok</string>
+    <string name="goodreads.hint">Válassza ki a frissítendő adatokat. Az idézetek és a borítók nem változnak.</string>
+    <string name="cover.browser.hint">Keressen hangoskönyvborítót, majd a letöltéshez tartsa nyomva a képet.</string>
+    <string name="cover.browser.confirm">Letölti ezt a borítót?</string>
+    <string name="cover.browser.download">Kép letöltése</string>
 </resources>

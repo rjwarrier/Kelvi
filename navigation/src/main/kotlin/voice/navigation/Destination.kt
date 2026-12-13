@@ -39,6 +39,11 @@ sealed interface Destination {
       get() = "CoverFromInternet"
   }
 
+  @Serializable
+  data class CoverBrowser(val bookId: BookId) : Compose {
+    override val trackingName: String = "CoverBrowser"
+  }
+
   data class Website(val url: String) : Destination
 
   @Serializable

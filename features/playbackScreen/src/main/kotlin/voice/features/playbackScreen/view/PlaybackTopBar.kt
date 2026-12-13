@@ -13,11 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonColors
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -83,11 +80,9 @@ private fun TopBarButton(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  FilledTonalIconButton(
+  IconButton(
     onClick = onClick,
     modifier = modifier,
-    shapes = IconButtonDefaults.shapes(),
-    colors = topBarButtonColors(),
   ) {
     Icon(
       painter = painterResource(icon),
@@ -95,9 +90,3 @@ private fun TopBarButton(
     )
   }
 }
-
-@Composable
-private fun topBarButtonColors(): IconButtonColors =
-  IconButtonDefaults.filledTonalIconButtonColors(
-    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.9F),
-  )

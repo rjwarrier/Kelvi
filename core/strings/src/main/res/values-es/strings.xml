@@ -697,4 +697,15 @@
     <string name="library_health_scan">Volver a buscar</string>
     <string name="book_details_title">Detalles del libro</string>
     <string name="book_details_description">Descripción</string>
+    <string name="goodreads.fetch">Obtener de Goodreads</string>
+    <string name="goodreads.search">Título, autor o enlace de Goodreads</string>
+    <string name="goodreads.capture">Usar este libro</string>
+    <string name="goodreads.preview">Revisar los detalles del libro</string>
+    <string name="goodreads.failed">No se pudieron leer o guardar estos datos. Abre la página del libro y vuelve a intentarlo.</string>
+    <string name="goodreads.genres">Géneros</string>
+    <string name="goodreads.info">Información de Goodreads</string>
+    <string name="goodreads.hint">Elige los datos que quieres actualizar. Las citas y las portadas no cambiarán.</string>
+    <string name="cover.browser.hint">Busca una portada de audiolibro y mantén pulsada la imagen para descargarla.</string>
+    <string name="cover.browser.confirm">¿Descargar esta portada?</string>
+    <string name="cover.browser.download">Descargar imagen</string>
 </resources>

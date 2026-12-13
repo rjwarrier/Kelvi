@@ -661,4 +661,15 @@
     <string name="library_health_scan">Yeniden tara</string>
     <string name="book_details_title">Kitap ayrıntıları</string>
     <string name="book_details_description">Açıklama</string>
+    <string name="goodreads.fetch">Goodreads\'ten getir</string>
+    <string name="goodreads.search">Kitap adı, yazar veya Goodreads bağlantısı</string>
+    <string name="goodreads.capture">Bu kitabı kullan</string>
+    <string name="goodreads.preview">Kitap ayrıntılarını gözden geçir</string>
+    <string name="goodreads.failed">Bu ayrıntılar okunamadı veya kaydedilemedi. Kitabın sayfasını açıp yeniden deneyin.</string>
+    <string name="goodreads.genres">Türler</string>
+    <string name="goodreads.info">Goodreads bilgileri</string>
+    <string name="goodreads.hint">Güncellenecek ayrıntıları seçin. Alıntılar ve kapaklar değişmez.</string>
+    <string name="cover.browser.hint">Bir sesli kitap kapağı bulun, ardından indirmek için resme uzun basın.</string>
+    <string name="cover.browser.confirm">Bu kapak indirilsin mi?</string>
+    <string name="cover.browser.download">Resmi indir</string>
 </resources>
