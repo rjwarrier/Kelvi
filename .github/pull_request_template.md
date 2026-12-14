@@ -1,5 +1,12 @@
-<!-- Pull requests only on request: link to where the maintainer asked for this one. See https://github.com/PaulWoitaschek/Voice/blob/main/CONTRIBUTING.md#pull-requests -->
-
 ## Summary
 
-<!-- A short, high-level summary. -->
+Describe what changes for listeners.
+
+## Related issue
+
+Link the Kelvi issue where the maintainer agreed to this change.
+See [Contributing](../CONTRIBUTING.md).
+
+## Checks
+
+List the checks you ran and their results.

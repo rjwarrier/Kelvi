@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this bug report!
+        Report Kelvi bugs here. Ranjith Jayadevan (@rjwarrier) maintains this fork of Voice.
   - type: textarea
     attributes:
       label: Overview
@@ -15,7 +15,7 @@ body:
   - type: textarea
     attributes:
       label: File check
-      description: If a book doesn't play right, check its file at https://voice.woitaschek.de/check/ and paste the details here.
+      description: Check the file from Kelvi's book actions. Share error details without private paths or book names.
   - type: textarea
     attributes:
       label: How to reproduce
@@ -23,14 +23,14 @@ body:
         Describe step by step, how to reproduce the bug. For example:
         1. Open the App
         2. Click on Play
-        3. Voice crashes
+        3. Kelvi crashes
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Version
-      description: On which version of Voice did this bug appear? Please write the exact version as often time multiple versions are live at the same time.
+      description: Enter the exact Kelvi version from Settings > About. Include the commit if you built it yourself.
     validations:
       required: true
   - type: input

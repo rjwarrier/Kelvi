@@ -1,17 +1,22 @@
-## What's New
+## What's new
 
-## Which APK? 📦
+## APK builds
 
-- **voice-release.apk** helps me make Voice better. It sends crash reports, and anonymous usage data if you agree. If you switch from the FOSS APK, turn on Settings › Analytics. It is the same build as on Google Play.
-- **voice-foss-release.apk** has no Google libraries and sends nothing.
+- **voice-foss-release.apk** is Kelvi without Google libraries.
+- **voice-release.apk** is Kelvi's Play variant, with Firebase and Google Play dependencies.
 
-Both have the same signature. You can switch between them, or to Google Play, and keep your library.
+The filenames come from the inherited build workflow. Both APKs use Kelvi's package, `com.mj.kelvi`.
+See [privacy information](https://github.com/rjwarrier/Kelvi/blob/main/PRIVACY.md) for network features and build differences.
 
-## Support Voice ❤️
+An update must use the same signing key as your installed build.
+Vayana integration also requires both apps to use the same signing key.
+Do not uninstall Kelvi to solve a signing error, as this deletes your library data.
 
-Voice has no ads, no investors and no company behind it. It's made by one developer and kept going by its listeners. Monthly support is what lets me plan the next release, not just the next fix. Ko-fi needs no account:
+## Developer and credits
 
-<a href="https://ko-fi.com/paul_voice"><img alt="Support on Ko-fi" height="40" src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_dark.png" /></a>
+[Ranjith Jayadevan (@rjwarrier)](https://github.com/rjwarrier) maintains Kelvi.
+Contact: [ranjithj@proton.me](mailto:ranjithj@proton.me).
 
-Or [sponsor monthly on GitHub](https://github.com/sponsors/PaulWoitaschek). A one-time tip helps too.
-
+Kelvi builds on [Voice by Paul Woitaschek and contributors](https://github.com/PaulWoitaschek/Voice).
+It retains the [GNU GPLv3 license](https://github.com/rjwarrier/Kelvi/blob/main/LICENSE.md).
+Report problems in [Kelvi issues](https://github.com/rjwarrier/Kelvi/issues).

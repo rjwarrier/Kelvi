@@ -2,7 +2,10 @@
 
 ## Overview
 
-Voice is built on a **modular, layered architecture**. The design separates infrastructure, shared domain logic, and user-facing features.
+Kelvi inherits its modular architecture from [Voice by Paul Woitaschek and contributors](https://github.com/PaulWoitaschek/Voice).
+The design separates infrastructure, shared domain logic, and features.
+Existing Kotlin packages and module names retain the `voice` name.
+Kelvi adds saved book details, library tools, and a [local Vayana connection](vayana-integration.md).
 This modularization improves build times, testability, and maintainability, while keeping feature ownership clear.
 
 At a high level:

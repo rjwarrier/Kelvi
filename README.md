@@ -1,59 +1,64 @@
-# Voice
+# Kelvi
 
-[![CI](https://github.com/PaulWoitaschek/Voice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PaulWoitaschek/Voice/actions/workflows/ci.yml)
+[![CI](https://github.com/rjwarrier/Kelvi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rjwarrier/Kelvi/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE.md)
 
-**A clean, user-focused audiobook player for Android, built to be reliable and a joy to use.**
+An Android audiobook player by [Ranjith Jayadevan (@rjwarrier)](https://github.com/rjwarrier).
 
-Voice turns your own audiobook files into a calm, focused listening library. It remembers where you stopped, keeps playback controls close, and includes the audiobook-specific details that generic music players miss: chapter navigation, sleep timer, bookmarks, playback speed, silence skipping, and auto-rewind after pauses.
+**From the Labs of RJ | Vibe Coded | Made in India 🇮🇳**
 
-<p align="center">
-  <img alt="Voice library view" width="30%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" />
-  <img alt="Voice player view" width="30%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" />
-  <img alt="Voice sleep timer" width="30%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" />
-</p>
+Kelvi plays your audiobook files, remembers your place, and shares listening statistics with Vayana on your device.
+It builds on [Voice](https://github.com/PaulWoitaschek/Voice), created by Paul Woitaschek and the Voice contributors.
 
-## Why Voice?
+## Features
 
-- **Made for your files:** Add a folder once and Voice organizes your local M4B, MP3, M4A, OGG, OGA, and OPUS audiobooks.
-- **Built for listening:** Resume positions, bookmarks, sleep timer fade-out, volume boost, speed control, and Android Auto support are part of the core experience.
-- **Private and uncluttered:** No account, no ads, no forced cloud sync. Your library stays on your device.
+- Play local audiobooks, or connect to your own Audiobookshelf server.
+- Resume playback, navigate chapters, and save bookmarks.
+- Set a sleep timer, change playback speed, skip silence, and adjust volume gain.
+- Listen through Android Auto or control playback with the home screen widget.
+- View listening statistics and share recorded usage with Vayana through a local connection.
 
-## Download
+## Recent Kelvi changes
 
-<a href="https://play.google.com/store/apps/details?id=de.ph1b.audiobook">
-  <img alt="Get it on Google Play"
-       height="70"
-       src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" />
-</a>
-<a href="https://f-droid.org/packages/de.ph1b.audiobook/">
-  <img alt="Get it on F-Droid"
-       height="70"
-       src="https://f-droid.org/badge/get-it-on.png" />
-</a>
+- Updated library, player, book details, and settings layouts.
+- Added Vayana colors, JetBrains Mono, and the Kelvi headband icon.
+- Added saved book details, Goodreads metadata lookup, and cover browsing.
+- Added book actions, file health checks, and removal from the library.
+- Moved chapter access to the player toolbar and simplified listening controls.
+- Improved settings search, accessibility, and toolbar layout.
+- Added Vayana usage transfer, with incremental updates to avoid duplicate listening time.
 
-## Learn more
+See the [changelog](CHANGELOG.md) and [Vayana integration guide](docs/vayana-integration.md) for details.
 
-The [website](https://voice.woitaschek.de) shows what Voice can do, where to get it, and answers common questions in the [FAQ](https://voice.woitaschek.de/faq/).
+## Get Kelvi
 
-## Contributing
+Check [Kelvi releases](https://github.com/rjwarrier/Kelvi/releases) for available builds, or build the app yourself.
+Kelvi uses the Android package `com.mj.kelvi` and requires Android 9 or newer.
+Voice downloads from Google Play and F-Droid are the original app, with a separate package.
 
-Bug reports and feature requests are very welcome, see the [Contributing guide](CONTRIBUTING.md). Pull requests only on request.
+```sh
+git clone https://github.com/rjwarrier/Kelvi.git
+cd Kelvi
+./gradlew :app:assembleFossDebug
+```
 
-To find your way around the code, start with [Development](docs/development.md) and [Architecture](docs/architecture.md).
+On Windows, use `.\gradlew.bat :app:assembleFossDebug`.
+The APK is written to `app/build/outputs/apk/foss/debug/`.
+See [Development](docs/development.md) for setup and checks.
 
-## Support Voice
+## Developer and feedback
 
-Voice has no ads, no investors and no company behind it. It's made by one developer and kept going by its listeners. Monthly support is what lets me plan the next release, not just the next fix. Ko-fi needs no account:
+- Developer: [Ranjith Jayadevan (@rjwarrier)](https://github.com/rjwarrier).
+- Email: [ranjithj@proton.me](mailto:ranjithj@proton.me).
+- Bugs, feature requests, and questions: [Kelvi issues](https://github.com/rjwarrier/Kelvi/issues).
 
-<a href="https://ko-fi.com/paul_voice">
-  <img alt="Support on Ko-fi"
-       height="50"
-       src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_dark.png" />
-</a>
+Read the [contribution guide](CONTRIBUTING.md), [architecture guide](docs/architecture.md), and [privacy information](PRIVACY.md).
 
-Or [sponsor monthly on GitHub](https://github.com/sponsors/PaulWoitaschek). A one-time tip helps too.
+## Credits and license
 
-## License
+Kelvi is a fork of [Voice by Paul Woitaschek and contributors](https://github.com/PaulWoitaschek/Voice).
+Their work provides the player, library, playback services, integrations, and modular Android foundation.
+Ranjith Jayadevan maintains the Kelvi changes described above.
 
-Voice is licensed under [GNU GPLv3](LICENSE.md). By contributing, you agree to license your code under the same terms.
+Kelvi retains the [GNU GPLv3 license](LICENSE.md) and the original copyright notices.
+You can support the original project through [Paul Woitaschek's GitHub Sponsors page](https://github.com/sponsors/PaulWoitaschek).

@@ -1,14 +1,27 @@
-# Contributing
+# Contributing to Kelvi
 
-Thanks for wanting to help with Voice!
+[Ranjith Jayadevan (@rjwarrier)](https://github.com/rjwarrier) maintains this fork.
+Kelvi builds on [Voice by Paul Woitaschek and contributors](https://github.com/PaulWoitaschek/Voice).
 
-- **Found a bug?** [Open a bug report](https://github.com/PaulWoitaschek/Voice/issues/new?template=bug.yml) with steps to reproduce.
-- **Have an idea?** [Open a feature request](https://github.com/PaulWoitaschek/Voice/discussions/new?category=ideas). Describe the problem you want solved, not only the solution.
+## Bugs, ideas, and questions
 
-Search the existing [issues](https://github.com/PaulWoitaschek/Voice/issues) and [discussions](https://github.com/PaulWoitaschek/Voice/discussions) first and upvote what's already there.
+Search [Kelvi issues](https://github.com/rjwarrier/Kelvi/issues) before opening a new report.
+
+- For bugs, [open a bug report](https://github.com/rjwarrier/Kelvi/issues/new?template=bug.yml).
+- For ideas or questions, [open an issue](https://github.com/rjwarrier/Kelvi/issues/new).
+
+Describe the problem, steps to reproduce, expected result, app version, and Android version.
+Do not include credentials, signing files, private server addresses, or personal library data.
 
 ## Pull requests
 
-Pull requests only on request. I don't have the time to review outside code, and it's fairer to say so than to let pull requests go stale.
+Open an issue first and ask the Kelvi maintainer to agree on the change.
+Link that agreement when you open a pull request against `rjwarrier/Kelvi`.
+Keep changes small and follow [Development](docs/development.md) for build and check commands.
+Contributions use the same [GNU GPLv3 license](LICENSE.md).
 
-If I asked for one in an issue or discussion, link to my request in the pull request. I close the others without review.
+## Original Voice project
+
+Report Kelvi problems here, so the Voice maintainer does not receive reports for this fork.
+Voice accepts pull requests only when its maintainer asks for them.
+Read [Voice's contribution guide](https://github.com/PaulWoitaschek/Voice/blob/main/CONTRIBUTING.md) before contributing upstream.

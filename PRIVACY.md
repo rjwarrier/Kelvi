@@ -1,81 +1,65 @@
-# Privacy Policy
+# Kelvi privacy information
 
-Voice is an audiobook player made by Paul Woitaschek. Your audiobooks, your progress, your bookmarks and your listening
-history stay on your device and in your own folders. I run no server for Voice. This page describes what leaves your
-device, who gets it and why.
+[Ranjith Jayadevan (@rjwarrier)](https://github.com/rjwarrier) maintains Kelvi.
+Contact: [ranjithj@proton.me](mailto:ranjithj@proton.me).
+Kelvi builds on [Voice by Paul Woitaschek and contributors](https://github.com/PaulWoitaschek/Voice).
+Paul Woitaschek is the original developer, not the contact for this fork.
+
+## Local data
+
+Kelvi stores your library, progress, bookmarks, saved book details, and listening history on your device.
+Audio files stay in your selected folders or on your Audiobookshelf server.
+
+If Android backup is enabled, app data can be included in your device backup.
+Audiobookshelf login credentials are excluded from backup.
 
 ## Features that use the internet
 
-Some features need the internet, like the cover search, Audiobookshelf, or a link to help or a survey. Voice then
-sends the service behind the feature only what the feature needs. For example, that is your search for a cover, or
-your login and progress for your Audiobookshelf server. A link can add your app version and how and when you installed
-Voice. Like every website, the service sees your IP address, and its own privacy policy applies.
+These features contact external services when you use them:
 
-These are the services:
+- Audiobookshelf connects to the server you select and exchanges login details, library data, and playback progress.
+- Author lookup uses Wikipedia and Wikidata.
+- Cover search uses DuckDuckGo or Google Images and the websites whose images you open or select.
+- Goodreads lookup and cover browsing contact the pages you open to find book details or images.
+- External links open the selected website in your browser.
 
-- Audiobookshelf: only the server you connect Voice to.
-- Authors: Wikipedia and Wikidata, from the Wikimedia Foundation.
-- Cover search: DuckDuckGo, and the website of the cover you pick.
-- Links: the website that opens in your browser.
+These services can receive your search text, page requests, and IP address.
+Your selected Audiobookshelf server also receives your credentials and playback data.
+Each service applies its own privacy policy.
 
-## Backups
+## Vayana integration
 
-If backups are on on your phone, Android backs up Voice's data, like your library, progress and bookmarks, to your
-backup account, on most phones your Google account. The login to an Audiobookshelf server isn't backed up.
+Kelvi can share book details, listening sessions, playback history, and daily counters with Vayana on the same device.
+This transfer uses a local Android provider and needs no account or network connection.
+Only Vayana with a matching signing key can read it.
 
-## Google Play build
+The shared data includes book titles and authors. Book and chapter identifiers use SHA-256 hashes.
+The export excludes file paths, server addresses, credentials, and audio files.
+Vayana stores imported data under its own app storage.
+See [Vayana integration](docs/vayana-integration.md) for the complete data fields and access rules.
 
-The Google Play build includes Firebase from Google. On GitHub, it is the APK voice-release.apk. The F-Droid build, the
-IzzyOnDroid build and voice-foss-release.apk from GitHub contain no Google libraries, and nothing in this section applies
-to them.
+## Build differences
 
-### Crash reports
+The FOSS variant contains no Google Firebase, Google Analytics, or Google Play billing libraries.
+Its optional network features still contact the services described above.
 
-When Voice crashes or runs into an error, it sends a report to Firebase Crashlytics, so I can fix it. A report contains
-what went wrong, your device model, your Android and app version, a random ID for this installation, and the last lines
-of Voice's log, like when a scan started or playback paused. Voice keeps the names of your books and files out of
-its log, but an error from Android itself can name the file it happened with.
+The Play variant inherits Firebase Crashlytics, consent-based analytics, Remote Config, billing, and review features from Voice.
+It needs a separate Firebase configuration for the build.
+Its data recipients and access depend on the Firebase project configured by the build distributor.
 
-Crash reports are always on in the Google Play build. Crashlytics deletes them after 90 days.
+- Crashlytics can receive error details, device information, app version, and recent logs.
+- Analytics stays off until you agree during setup. You can turn it off in settings.
+- Remote Config requests settings from the configured Firebase project.
+- Billing and review features use Google Play services.
 
-### Usage analytics, only if you agree
+Logs must exclude book names, file names, private addresses, and credentials.
+Android exceptions can still contain file details.
+See [Firebase privacy information](https://firebase.google.com/support/privacy) for details about Google's services.
 
-When you set up Voice, it asks if it may collect anonymous usage data. Analytics stays off until you agree, and you can
-turn it off anytime in the settings.
+## Questions
 
-With analytics on, Voice sends Google Analytics for Firebase which screens you open and which features you use, like
-play and pause, the sleep timer or adding a folder. It never sends the names of your books or files. Google adds your
-device model, your Android and app version, your language and an approximate location, like your country, taken from
-your IP address. Google keeps this data for at most 14 months.
+Contact [ranjithj@proton.me](mailto:ranjithj@proton.me) about this fork or its data handling.
+For a build from another distributor, also contact that distributor about its Firebase configuration.
+Do not include private library data or credentials in public GitHub issues.
 
-### Remote settings
-
-When Voice starts, it asks Firebase Remote Config for settings, like whether a new feature is turned on. The request
-includes a random ID for this installation and the app version.
-
-### Support and ratings
-
-Supporting Voice runs through Google Play's billing, and the rating prompt opens Google Play's review dialog. Google
-handles both under its own privacy policy.
-
-## Who sees the data
-
-Only I see the crash reports and analytics, in the Firebase console. I use them to fix bugs and to decide what to work
-on next. I don't sell data, show ads or use data for marketing. Google stores the data for me and may process it
-outside the EU. See [Firebase's privacy information](https://firebase.google.com/support/privacy).
-
-Analytics runs on your consent (Art. 6(1)(a) GDPR). Crash reports and remote settings rely on my legitimate interest in
-keeping Voice working (Art. 6(1)(f) GDPR).
-
-## Your rights
-
-You can turn analytics off anytime, and uninstalling Voice stops everything. You can ask me what data I have about you,
-and have it corrected or deleted. You can also object to its use and complain to a data protection authority.
-
-## Contact
-
-Paul Woitaschek, [woitaschek@gmail.com](mailto:woitaschek@gmail.com)
-
-When Voice starts sending a new kind of data, this page changes with that release.
-
-Last updated: 2026-11-18
+Last updated: 2026-12-14

@@ -1,11 +1,25 @@
 # Development
 
+This guide covers [Kelvi](https://github.com/rjwarrier/Kelvi), maintained by [Ranjith Jayadevan](https://github.com/rjwarrier).
+Kelvi builds on [Voice by Paul Woitaschek and contributors](https://github.com/PaulWoitaschek/Voice).
+Some module names, Gradle properties, scripts, and APK names still use `voice`.
+
 ## Project Setup
 
 To run the project, open it in the latest Version of Android Studio and build the project as usual.
 The default local development variant is `fossDebug`, which does not require Google services credentials.
 Play variants include Firebase, Crashlytics, Remote Config, and Play review dependencies.
 Play builds require `app/src/play/google-services.json`; CI writes this file from the release secret.
+
+Build the default variant:
+
+```sh
+./gradlew :app:assembleFossDebug
+```
+
+On Windows, use `.\gradlew.bat :app:assembleFossDebug`.
+Kelvi uses package `com.mj.kelvi` and requires Android 9 or newer.
+See [Vayana integration](vayana-integration.md) for the shared signing key and local usage transfer.
 
 ## Tests
 
@@ -69,13 +83,18 @@ Compose rules come from Slack's [compose-lints](https://slackhq.github.io/compos
 
 ## Releasing
 
-To release a new version, trigger the [Release Workflow](https://github.com/PaulWoitaschek/Voice/actions/workflows/release.yml)
+The release workflows come from Voice. Kelvi needs its own credentials, signing keys, and distribution setup.
+The Google Play, F-Droid, and IzzyOnDroid instructions below describe the inherited Voice release process.
+They do not establish Kelvi listings on those services.
+Keep signing keys stable between updates. Never uninstall an existing app to bypass a signing error.
+
+To create a Kelvi release after setup, trigger the [Release Workflow](https://github.com/rjwarrier/Kelvi/actions/workflows/release.yml).
 
 This creates a draft GitHub release with the FOSS and the Play APK. It also uploads the Play AAB to the Play Store's
 internal track. Publishing the draft creates the tag, and F-Droid builds from the tag.
 
 Google Play has its own pace, because its review takes days. To send the latest published release to review, trigger the
-[Promote to Play Workflow](https://github.com/PaulWoitaschek/Voice/actions/workflows/play_promote.yml). It starts a 0.1%
+[Promote to Play Workflow](https://github.com/rjwarrier/Kelvi/actions/workflows/play_promote.yml). It starts a 0.1%
 production rollout. A release that was never promoted is skipped on Play.
 
 The app ships a baseline profile, so it starts faster. The profile is checked in, because F-Droid can't run an emulator.
@@ -135,7 +154,7 @@ F-Droid takes a release in three steps:
 ### Tester Builds
 
 To send a build to testers, trigger the
-[Firebase App Distribution Workflow](https://github.com/PaulWoitaschek/Voice/actions/workflows/firebase_app_distribution.yml)
+[Firebase App Distribution Workflow](https://github.com/rjwarrier/Kelvi/actions/workflows/firebase_app_distribution.yml)
 on the branch to test. Testers install the build through the Firebase App Tester app.
 
 The workflow builds a `playRelease` APK with a version code below the next release and a version name suffixed
@@ -212,8 +231,9 @@ installs over every release from Play so far, and Play replaces it with a releas
 
 ## Website
 
-The [website](https://voice.woitaschek.de/) is an Astro project in `website/`, for listeners only. Contributor docs
-like this one stay in `docs/` and are read on GitHub.
+The Astro project in `website/` is inherited from [Voice's website](https://voice.woitaschek.de/).
+Its content and store links still describe Voice. Review them before publishing a Kelvi website.
+Contributor docs stay in `docs/` and are read on GitHub.
 
 ```sh
 npm ci
@@ -226,5 +246,5 @@ npm run dev -w website
   `PRIVACY.md`.
 - Old URLs redirect in `website/astro.config.mjs`.
 
-The [Pages workflow](https://github.com/PaulWoitaschek/Voice/actions/workflows/deploy_pages.yml) builds the website on
+The [Pages workflow](https://github.com/rjwarrier/Kelvi/actions/workflows/deploy_pages.yml) builds the website on
 pull requests that touch it and deploys it when such a change lands on `main`.

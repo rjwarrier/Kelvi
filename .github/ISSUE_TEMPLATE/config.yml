@@ -1,8 +1,8 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
   - name: Feature Request
-    url: https://github.com/PaulWoitaschek/Voice/discussions/new?category=ideas
+    url: https://github.com/rjwarrier/Kelvi/issues/new
     about: Suggest a feature or change.
   - name: Question
-    url: https://github.com/PaulWoitaschek/Voice/discussions/categories/q-a
+    url: https://github.com/rjwarrier/Kelvi/issues/new
     about: Ask for help or ask a question.
